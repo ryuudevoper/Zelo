@@ -24,7 +24,7 @@ public partial class FeedbackPage : UserControl
         FileList.ItemsSource = _files;
         foreach (var (code, name) in Feedback.Kinds)
         {
-            var rb = new RadioButton { Content = name, GroupName = "kind", Margin = new Thickness(0, 0, 18, 6), IsChecked = code == _kind };
+            var rb = new RadioButton { Content = name, GroupName = "kind", Margin = new Thickness(0, 0, 18, 6), IsChecked = code == _kind, Style = (Style)FindResource(typeof(RadioButton)) };
             rb.Checked += (_, _) => _kind = code;
             KindPanel.Children.Add(rb);
         }

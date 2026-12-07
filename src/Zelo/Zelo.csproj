@@ -14,7 +14,7 @@
     <DefineConstants Condition="'$(SemAdmin)' == 'true'">$(DefineConstants);SEM_ADMIN</DefineConstants>
     <AssemblyName>Zelo</AssemblyName>
     <RootNamespace>Zelo</RootNamespace>
-    <Version>0.3.0</Version>
+    <Version>0.3.1</Version>
     <Product>Zelo</Product>
     <Description>Diagnóstico, saúde, limpeza e otimização do PC com Windows.</Description>
     <Copyright>Contribuidores do Zelo · Licença MIT</Copyright>

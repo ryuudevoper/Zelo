@@ -41,7 +41,8 @@ public partial class MainWindow : Window
         };
         SizeChanged += (_, _) => MoveIndicator(false);
         // O menu rola em telas baixas: o marcador acompanha o item.
-        Nav.AddHandler(ScrollViewer.ScrollChangedEvent, new ScrollChangedEventHandler((_, _) => MoveIndicator(false)));
+        Nav.AddHandler(ScrollViewer.ScrollChangedEvent, new ScrollChangedEventHandler((_, _) =>
+            Dispatcher.BeginInvoke(() => MoveIndicator(false), System.Windows.Threading.DispatcherPriority.Loaded)));
     }
 
     readonly System.Windows.Threading.DispatcherTimer _history = new() { Interval = TimeSpan.FromMinutes(1) };
@@ -95,6 +96,7 @@ public partial class MainWindow : Window
     void Nav_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         if (Nav.SelectedItem is not ListBoxItem { Tag: string tag }) return;
+        Nav.ScrollIntoView(Nav.SelectedItem);
         if (!_pages.TryGetValue(tag, out var page))
         {
             page = tag switch
