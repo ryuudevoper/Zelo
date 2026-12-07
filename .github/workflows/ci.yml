@@ -1,0 +1,29 @@
+# Validação contínua: compila o Zelo em todo push e pull request para a main.
+name: Validação contínua
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", "docs/**"]
+  pull_request:
+    paths-ignore: ["**.md", "docs/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compilar:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Compilar (Release)
+        run: dotnet build src/Zelo -c Release
+
+      - name: Compilar sem administrador (modo de interface)
+        run: dotnet build src/Zelo -c Debug -p:SemAdmin=true

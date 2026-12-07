@@ -1,0 +1,52 @@
+<UserControl x:Class="Zelo.Pages.TweaksPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:core="clr-namespace:Zelo.Core"
+             xmlns:c="clr-namespace:Zelo.Controls">
+    <DockPanel>
+        <c:PageHeader DockPanel.Dock="Top" Glyph="&#xE945;" Title="Otimizações" Subtitle="Cada ajuste diz o que muda, o ganho e o efeito colateral. O valor original é guardado antes, e &quot;Desfazer&quot; devolve exatamente como estava. O Zelo não desliga antivírus, firewall, UAC nem Windows Update, e não inclui &quot;truques&quot; sem efeito comprovado."/>
+        <StackPanel x:Name="Actions" DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,12">
+            <CheckBox x:Name="MakeRestore" IsChecked="True" Content="Criar ponto de restauração antes da primeira mudança"/>
+            <Button core:Ico.Glyph="&#xE7A7;" Content="Desfazer todos os aplicados" Click="RevertAll_Click" Margin="16,0,0,0"/>
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+            <ProgressBar x:Name="Bar" Visibility="Collapsed"/>
+            <TextBlock x:Name="Status" Style="{StaticResource Sub}" Margin="0,6,0,0"/>
+        </StackPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+            <ItemsControl x:Name="List">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource Card}" Margin="0,0,0,10" Padding="14,12">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Border Style="{StaticResource Badge}">
+                                            <TextBlock Text="{Binding RiskText}" FontSize="12" FontWeight="SemiBold" Foreground="{Binding Risk, Converter={StaticResource LevelBrush}}"/>
+                                        </Border>
+                                        <TextBlock Text="{Binding Category}" Style="{StaticResource Sub}" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                                        <TextBlock Text="{Binding StateText}" VerticalAlignment="Center" Margin="10,0,0,0" FontSize="12" FontWeight="SemiBold"/>
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="15" Margin="0,6,0,2"/>
+                                    <TextBlock TextWrapping="Wrap"><Run Text="O que faz: " Foreground="{StaticResource Muted}"/><Run Text="{Binding What, Mode=OneWay}"/></TextBlock>
+                                    <TextBlock TextWrapping="Wrap" Margin="0,2,0,0"><Run Text="Ganho: " Foreground="{StaticResource Muted}"/><Run Text="{Binding Why, Mode=OneWay}"/></TextBlock>
+                                    <TextBlock TextWrapping="Wrap" Margin="0,2,0,0" Foreground="{StaticResource Muted}" Visibility="{Binding HasNote, Converter={StaticResource BoolVis}}">
+                                        <Run Text="&#xE7BA; " FontFamily="{StaticResource Icons}" Foreground="{StaticResource Warn}"/><Run Text="{Binding Downside, Mode=OneWay}"/> <Run Text="{Binding RestartText, Mode=OneWay}" Foreground="{StaticResource Muted}"/>
+                                    </TextBlock>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="16,0,0,0">
+                                    <Button core:Ico.Glyph="&#xE73E;" Content="Aplicar" Click="Apply_Click" IsEnabled="{Binding CanApply}" Margin="0,0,0,6" MinWidth="100"/>
+                                    <Button core:Ico.Glyph="&#xE7A7;" Content="Desfazer" Click="Revert_Click" IsEnabled="{Binding CanRevert}" Margin="0" MinWidth="100"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>

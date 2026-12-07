@@ -1,0 +1,83 @@
+<UserControl x:Class="Zelo.Pages.CrashesPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:core="clr-namespace:Zelo.Core"
+             xmlns:c="clr-namespace:Zelo.Controls">
+    <DockPanel>
+        <Grid DockPanel.Dock="Top">
+            <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <c:PageHeader Glyph="&#xE7BA;" Title="Falhas" Subtitle="Por que o PC travou, reiniciou sozinho ou deu tela azul. Junta o que o Windows registrou nos últimos 90 dias e lê os arquivos das telas azuis para apontar o driver suspeito. Só lê; não muda nada."/>
+            <StackPanel x:Name="Actions" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top" Margin="24,6,0,0">
+                <Button core:Ico.Glyph="&#xE72C;" Content="Analisar" Style="{StaticResource Primary}" Click="Run_Click" Margin="0"/>
+            </StackPanel>
+        </Grid>
+        <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+            <ProgressBar x:Name="Bar" Visibility="Collapsed"/>
+            <TextBlock x:Name="Status" Style="{StaticResource Sub}" Margin="0,6,0,0"/>
+        </StackPanel>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+            <StackPanel>
+                <Border x:Name="SummaryCard" Style="{StaticResource Card}" Margin="0,0,0,14">
+                    <StackPanel>
+                        <TextBlock x:Name="SummaryTitle" Text="Nenhuma análise ainda" Style="{StaticResource H2}"/>
+                        <TextBlock x:Name="SummaryText" Style="{StaticResource Sub}" Text="Clique em &quot;Analisar&quot;. Leva poucos segundos."/>
+                        <WrapPanel x:Name="Counters" Margin="0,12,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <StackPanel x:Name="Results" Visibility="Collapsed">
+                <TextBlock Text="TELAS AZUIS" Style="{StaticResource Caps}" Margin="2,4,0,8"/>
+                <TextBlock x:Name="DumpNote" Style="{StaticResource Sub}" Margin="2,0,0,8" Visibility="Collapsed"/>
+                <ItemsControl x:Name="Dumps" Margin="0,0,0,14">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource Card}" Margin="0,0,0,10" Padding="16,14">
+                                <Grid>
+                                    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <StackPanel>
+                                        <TextBlock TextWrapping="Wrap" FontWeight="SemiBold">
+                                            <Run Text="{Binding WhenText, Mode=OneWay}" Foreground="{StaticResource Muted}"/>
+                                            <Run Text=" · " Foreground="{StaticResource Muted}"/>
+                                            <Run Text="{Binding Name, Mode=OneWay}"/>
+                                            <Run Text="{Binding CodeText, Mode=OneWay}" Foreground="{StaticResource Muted}"/>
+                                        </TextBlock>
+                                        <TextBlock Margin="0,6,0,0" TextWrapping="Wrap">
+                                            <Run Text="Driver suspeito: " Foreground="{StaticResource Muted}"/>
+                                            <Run Text="{Binding DriverText, Mode=OneWay}" FontWeight="SemiBold"/>
+                                        </TextBlock>
+                                        <TextBlock Text="{Binding StackText}" Style="{StaticResource Sub}" Margin="0,2,0,0"/>
+                                        <TextBlock Text="{Binding Meaning}" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                                    </StackPanel>
+                                    <Button Grid.Column="1" core:Ico.Glyph="&#xE8B7;" Content="Mostrar arquivo" Tag="{Binding File}" Click="Reveal_Click" VerticalAlignment="Top" Margin="12,0,0,0"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <TextBlock Text="LINHA DO TEMPO (90 DIAS)" Style="{StaticResource Caps}" Margin="2,4,0,8"/>
+                <DockPanel Margin="0,0,0,8">
+                    <CheckBox x:Name="ShowApps" Content="Incluir programas que fecharam sozinhos" IsChecked="False" Click="Filter_Click"/>
+                </DockPanel>
+                <DataGrid x:Name="Events" MaxHeight="520">
+                    <DataGrid.Columns>
+                        <DataGridTemplateColumn Width="40">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Level, Converter={StaticResource LevelGlyph}}" Style="{StaticResource Icon}" FontSize="13"
+                                               Foreground="{Binding Level, Converter={StaticResource LevelBrush}}" HorizontalAlignment="Center"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTextColumn Header="Quando" Binding="{Binding WhenText}" Width="130"/>
+                        <DataGridTextColumn Header="Tipo" Binding="{Binding Kind}" Width="110"/>
+                        <DataGridTextColumn Header="O que houve" Binding="{Binding Title}" Width="1.2*" ElementStyle="{StaticResource Wrap}"/>
+                        <DataGridTextColumn Header="Detalhe" Binding="{Binding Detail}" Width="2*" ElementStyle="{StaticResource Wrap}"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>

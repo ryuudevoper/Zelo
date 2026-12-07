@@ -1,0 +1,53 @@
+<UserControl x:Class="Zelo.Pages.HistoryPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:core="clr-namespace:Zelo.Core"
+             xmlns:c="clr-namespace:Zelo.Controls">
+    <DockPanel>
+        <c:PageHeader DockPanel.Dock="Top" Glyph="&#xE81C;" Title="Histórico e avisos" Subtitle="Temperatura e uso ao longo do tempo, para ver se o PC esquenta mais do que antes. Avisa no canto da tela se algo passar do limite. Os dados ficam só neste PC e são apagados depois de 30 dias."/>
+        <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+            <RadioButton x:Name="Day" Content="Últimas 24 horas" IsChecked="True" Click="Range_Click" Margin="0,0,16,8" GroupName="range"/>
+            <RadioButton x:Name="Week" Content="Últimos 7 dias" Click="Range_Click" Margin="0,0,16,8" GroupName="range"/>
+            <RadioButton x:Name="Month" Content="Últimos 30 dias" Click="Range_Click" Margin="0,0,16,8" GroupName="range"/>
+            <Button core:Ico.Glyph="&#xE8B7;" Content="Abrir pasta do histórico" Click="Folder_Click" Margin="8,0,0,8"/>
+        </WrapPanel>
+        <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+            <TextBlock x:Name="Status" Style="{StaticResource Sub}"/>
+        </StackPanel>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+            <StackPanel>
+                <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                    <StackPanel>
+                        <DockPanel>
+                            <TextBlock Text="Temperatura" Style="{StaticResource H2}"/>
+                            <TextBlock x:Name="TempLegend" Style="{StaticResource Sub}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                        </DockPanel>
+                        <c:HistoryChart x:Name="TempChart" Height="210" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                    <StackPanel>
+                        <DockPanel>
+                            <TextBlock Text="Uso" Style="{StaticResource H2}"/>
+                            <TextBlock x:Name="LoadLegend" Style="{StaticResource Sub}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                        </DockPanel>
+                        <c:HistoryChart x:Name="LoadChart" Height="180" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="Como o histórico é gravado" Style="{StaticResource H2}"/>
+                        <CheckBox x:Name="KeepSwitch" Style="{StaticResource Switch}" Content="Guardar uma leitura por minuto com o Zelo aberto" Click="Keep_Click"/>
+                        <CheckBox x:Name="BgSwitch" Style="{StaticResource Switch}" Content="Vigiar com o Zelo fechado (a cada 15 minutos)" Click="Bg_Click" Margin="0,14,0,0"/>
+                        <TextBlock Style="{StaticResource Sub}" Margin="52,4,0,0"
+                                   Text="Usa o Agendador de Tarefas do Windows. A cada 15 minutos o Zelo abre escondido por 1 a 2 segundos, grava uma leitura, confere os limites e fecha."/>
+                        <TextBlock Text="Quando avisa" Style="{StaticResource H2}" Margin="0,18,0,6"/>
+                        <TextBlock x:Name="Limits" Style="{StaticResource Sub}" LineHeight="22"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>

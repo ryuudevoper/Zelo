@@ -1,0 +1,43 @@
+<UserControl x:Class="Zelo.Controls.FindingList"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:core="clr-namespace:Zelo.Core">
+    <!-- Lista de itens com nível, explicação e ação (mesmo visual da página Saúde). -->
+    <ItemsControl x:Name="List" Focusable="False">
+        <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource Card}" Margin="0,0,0,10" Padding="16,14">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="70"/>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel VerticalAlignment="Top" Margin="0,1,0,0">
+                                        <Border Width="34" Height="34" CornerRadius="10" HorizontalAlignment="Left" Background="{StaticResource Panel2}"
+                                                BorderThickness="1" BorderBrush="{StaticResource Line2}">
+                                            <TextBlock Text="{Binding Level, Converter={StaticResource LevelGlyph}}" Style="{StaticResource Icon}" FontSize="15"
+                                                       HorizontalAlignment="Center" Foreground="{Binding Level, Converter={StaticResource LevelBrush}}"/>
+                                        </Border>
+                                        <TextBlock Text="{Binding LevelText}" FontSize="11" FontWeight="SemiBold" Margin="0,5,0,0"
+                                                   Foreground="{Binding Level, Converter={StaticResource LevelBrush}}"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock FontWeight="SemiBold" TextWrapping="Wrap">
+                                            <Run Text="{Binding Area, Mode=OneWay}" Foreground="{StaticResource Muted}"/>
+                                            <Run Text=" · " Foreground="{StaticResource Muted}"/>
+                                            <Run Text="{Binding Title, Mode=OneWay}"/>
+                                        </TextBlock>
+                                        <TextBlock Text="{Binding Detail}" Style="{StaticResource Sub}" Margin="0,3,0,0"/>
+                                        <TextBlock Text="{Binding Advice}" TextWrapping="Wrap" Margin="0,4,0,0"
+                                                   Visibility="{Binding HasAdvice, Converter={StaticResource BoolVis}}"/>
+                                    </StackPanel>
+                                    <Button Grid.Column="2" core:Ico.Glyph="&#xE8A7;" Content="{Binding ActionLabel}" Tag="{Binding ActionTarget}" Click="Action_Click"
+                                            VerticalAlignment="Top" Margin="12,0,0,0"
+                                            Visibility="{Binding HasAction, Converter={StaticResource BoolVis}}"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+    </ItemsControl>
+</UserControl>

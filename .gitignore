@@ -1,0 +1,12 @@
+bin/
+obj/
+out/
+dist/
+*.user
+.vs/
+TestResults/
+
+# Fica só na máquina de desenvolvimento
+tests/
+docs/NYXZ-HUB.md
+.claude/

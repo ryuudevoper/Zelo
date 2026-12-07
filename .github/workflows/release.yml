@@ -1,0 +1,77 @@
+# Gera os arquivos de distribuição e publica a Release do Zelo.
+# - Manual (aba Actions › "Run workflow"): gera os arquivos de distribuição como artefato, sem publicar.
+# - Ao enviar uma tag "v*" (ex.: v0.2.0): gera os arquivos e cria a Release no GitHub.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Versão
+        shell: pwsh
+        run: |
+          $v = if ('${{ github.ref }}'.StartsWith('refs/tags/v')) { '${{ github.ref_name }}'.TrimStart('v') } else { '0.0.${{ github.run_number }}' }
+          echo "ZELO_VERSION=$v" >> $env:GITHUB_ENV
+
+      - name: Gerar executáveis
+        if: env.ZELO_VERSION != ''
+        shell: pwsh
+        run: |
+          $v = $env:ZELO_VERSION
+          # Completo: um único .exe, não precisa instalar nada.
+          dotnet publish src/Zelo -c Release -r win-x64 --self-contained true `
+            -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true `
+            -p:EnableCompressionInSingleFile=true -p:Version=$v -o out/completo
+          # Leve: precisa do .NET 10 Desktop Runtime instalado.
+          dotnet publish src/Zelo -c Release -r win-x64 --self-contained false `
+            -p:PublishSingleFile=true -p:Version=$v -o out/leve
+          New-Item -ItemType Directory dist -Force | Out-Null
+          Copy-Item out/completo/Zelo.exe "dist/Zelo-$v-win-x64.exe"
+          Compress-Archive out/leve/* "dist/Zelo-$v-win-x64-leve.zip"
+
+      - name: Gerar instalador
+        if: env.ZELO_VERSION != ''
+        shell: pwsh
+        run: |
+          choco install innosetup -y --no-progress | Out-Null
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          & $iscc "/DAppVersion=$env:ZELO_VERSION" "/DSourceExe=$PWD\out\completo\Zelo.exe" installer\Zelo.iss
+          if ($LASTEXITCODE -ne 0) { throw "Inno Setup falhou" }
+
+      - name: Hashes
+        if: env.ZELO_VERSION != ''
+        shell: pwsh
+        run: |
+          Get-ChildItem dist | Where-Object Name -ne 'SHA256SUMS.txt' | ForEach-Object {
+            "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)"
+          } | Set-Content dist/SHA256SUMS.txt
+          Get-ChildItem dist | Format-Table Name, Length
+
+      - name: Guardar arquivos (execução manual)
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: zelo-${{ env.ZELO_VERSION }}
+          path: dist/*
+
+      - name: Criar Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Zelo ${{ env.ZELO_VERSION }}
+          files: dist/*
+          body_path: docs/versoes/v${{ env.ZELO_VERSION }}.md

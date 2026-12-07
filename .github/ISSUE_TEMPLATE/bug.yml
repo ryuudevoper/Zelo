@@ -1,0 +1,41 @@
+name: Bug
+description: Algo não funciona como deveria
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Obrigado por avisar. Quanto mais detalhe, mais rápido dá para corrigir. Não cole dados pessoais (nome do PC, e-mail, caminhos com o seu nome).
+  - type: input
+    id: versao
+    attributes:
+      label: Versão do Zelo
+      description: Aparece no canto de baixo do menu.
+      placeholder: "0.3.0"
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows
+      placeholder: "Windows 11 24H2"
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: O que você fez
+      description: Passo a passo até o problema aparecer.
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: O que esperava e o que aconteceu
+    validations:
+      required: true
+  - type: textarea
+    id: registro
+    attributes:
+      label: Registro
+      description: Se puder, cole as últimas linhas de %LOCALAPPDATA%\Zelo\zelo.log (Configurações › Abrir registro de ações).
+      render: text

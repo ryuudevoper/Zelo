@@ -1,0 +1,45 @@
+<UserControl x:Class="Zelo.Pages.DiskPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:core="clr-namespace:Zelo.Core"
+             xmlns:c="clr-namespace:Zelo.Controls">
+    <DockPanel>
+        <c:PageHeader DockPanel.Dock="Top" Glyph="&#xEDA2;" Title="Espaço em disco" Subtitle="Mostra o que ocupa espaço em blocos proporcionais ao tamanho. Clique numa pasta para entrar nela. Só lê: para apagar, use a Limpeza ou abra a pasta no Explorador."/>
+        <WrapPanel x:Name="Actions" DockPanel.Dock="Top" Margin="0,0,0,12">
+            <ComboBox x:Name="DriveBox" Width="260" Margin="0,0,8,8" AutomationProperties.Name="Unidade a analisar"/>
+            <Button core:Ico.Glyph="&#xE721;" Content="Analisar" Style="{StaticResource Primary}" Click="Scan_Click" Margin="0,0,8,8"/>
+            <Button core:Ico.Glyph="&#xE8DA;" Content="Escolher pasta…" Click="Folder_Click" Margin="0,0,8,8"/>
+            <Button x:Name="UpBtn" core:Ico.Glyph="&#xE74A;" Content="Voltar" Click="Up_Click" IsEnabled="False" Margin="0,0,8,8"/>
+            <Button x:Name="RevealBtn" core:Ico.Glyph="&#xE8B7;" Content="Abrir no Explorador" Click="Reveal_Click" IsEnabled="False" Margin="0,0,8,8"/>
+        </WrapPanel>
+        <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+            <Button x:Name="CancelBtn" core:Ico.Glyph="&#xE711;" Content="Parar" Click="Cancel_Click" Visibility="Collapsed" HorizontalAlignment="Left" Margin="0,0,0,8"/>
+            <ProgressBar x:Name="Bar" Visibility="Collapsed"/>
+            <TextBlock x:Name="Status" Style="{StaticResource Sub}" Margin="0,6,0,0"/>
+        </StackPanel>
+        <TextBlock x:Name="PathText" DockPanel.Dock="Top" FontWeight="SemiBold" Margin="2,0,0,8" TextTrimming="CharacterEllipsis"/>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="3*"/>
+                <ColumnDefinition Width="14"/>
+                <ColumnDefinition Width="2*" MinWidth="300"/>
+            </Grid.ColumnDefinitions>
+            <Border BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="10" Background="{StaticResource Panel}" Padding="2">
+                <Grid>
+                    <c:Treemap x:Name="Map" ClipToBounds="True"/>
+                    <TextBlock x:Name="Empty" Style="{StaticResource Sub}" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" Width="320"
+                               Text="Escolha a unidade e clique em &quot;Analisar&quot;. No disco do sistema leva de alguns segundos a poucos minutos."/>
+                </Grid>
+            </Border>
+            <DataGrid x:Name="List" Grid.Column="2" MouseDoubleClick="List_DoubleClick" KeyDown="List_KeyDown">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Nome" Binding="{Binding Name}" Width="2*"/>
+                    <DataGridTextColumn Header="Tamanho" Binding="{Binding SizeText}" Width="90"/>
+                    <DataGridTextColumn Header="%" Binding="{Binding Share}" Width="60"/>
+                    <DataGridTextColumn Header="Tipo" Binding="{Binding Kind}" Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+    </DockPanel>
+</UserControl>

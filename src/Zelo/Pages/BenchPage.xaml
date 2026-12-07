@@ -1,0 +1,106 @@
+<UserControl x:Class="Zelo.Pages.BenchPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:core="clr-namespace:Zelo.Core"
+             xmlns:c="clr-namespace:Zelo.Controls">
+    <DockPanel>
+        <c:PageHeader DockPanel.Dock="Top" Glyph="&#xEC4A;" Title="Benchmark e estabilidade"
+                      Subtitle="Benchmark: testes curtos para comparar o PC com ele mesmo, antes e depois de uma mudança. Estabilidade: carga pesada por vários minutos para validar overclock, undervolt e XMP/EXPO."/>
+        <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+            <ProgressBar x:Name="Bar" Visibility="Collapsed"/>
+            <TextBlock x:Name="Status" Style="{StaticResource Sub}" Margin="0,6,0,0"/>
+        </StackPanel>
+
+        <TabControl>
+            <TabItem Header="Benchmark">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+                        <Button core:Ico.Glyph="&#xE711;" DockPanel.Dock="Right" Content="Cancelar" Click="Cancel_Click" Margin="0"/>
+                        <WrapPanel x:Name="Actions">
+                            <Button core:Ico.Glyph="&#xE768;" Content="Rodar tudo" Style="{StaticResource Primary}" Click="All_Click"/>
+                            <Button core:Ico.Glyph="&#xE950;" Content="Processador" Click="Cpu_Click"/>
+                            <Button core:Ico.Glyph="&#xE964;" Content="Memória" Click="Mem_Click"/>
+                            <Button core:Ico.Glyph="&#xEDA2;" Content="Disco" Click="Disk_Click"/>
+                            <TextBlock Text="Pasta do teste de disco:" VerticalAlignment="Center" Margin="8,0,6,0"/>
+                            <TextBox x:Name="DiskFolder" Width="220" AutomationProperties.Name="Pasta para o teste de disco"/>
+                        </WrapPanel>
+                    </DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Style="{StaticResource Sub}" Margin="0,0,0,8"
+                               Text="Os pontos servem para comparar o PC com ele mesmo, não com outros programas. Feche jogos e downloads antes."/>
+                    <DataGrid x:Name="HistoryGrid">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Quando" Binding="{Binding WhenText}" Width="140" SortMemberPath="When"/>
+                            <DataGridTextColumn Header="Teste" Binding="{Binding Test}" Width="1.5*"/>
+                            <DataGridTextColumn Header="Resultado" Binding="{Binding ScoreText}" Width="1.2*" SortMemberPath="Score"/>
+                            <DataGridTextColumn Header="Detalhes" Binding="{Binding Detail}" Width="2*" ElementStyle="{StaticResource Wrap}"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+
+            <TabItem Header="Estabilidade">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+                    <StackPanel>
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <WrapPanel x:Name="StressOptions">
+                                    <CheckBox x:Name="StressCpu" Content="Processador" IsChecked="True" Margin="0,0,20,8"/>
+                                    <CheckBox x:Name="StressRam" Content="Memória RAM (70% da livre)" IsChecked="True" Margin="0,0,24,8"/>
+                                    <TextBlock Text="Duração" VerticalAlignment="Center" Margin="0,0,6,8"/>
+                                    <TextBox x:Name="StressMin" Text="10" Width="50" Margin="0,0,6,8" AutomationProperties.Name="Duração em minutos"/>
+                                    <TextBlock Text="min" VerticalAlignment="Center" Margin="0,0,20,8"/>
+                                    <TextBlock Text="Parar se a CPU passar de" VerticalAlignment="Center" Margin="0,0,6,8"/>
+                                    <TextBox x:Name="StressTemp" Text="95" Width="50" Margin="0,0,6,8" AutomationProperties.Name="Temperatura limite"/>
+                                    <TextBlock Text="°C" VerticalAlignment="Center" Margin="0,0,0,8"/>
+                                </WrapPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                                    <Button x:Name="StressStart" core:Ico.Glyph="&#xE768;" Content="Começar" Style="{StaticResource Primary}" Click="StressStart_Click"/>
+                                    <Button x:Name="StressStop" core:Ico.Glyph="&#xE711;" Content="Parar" Click="StressStop_Click" IsEnabled="False"/>
+                                </StackPanel>
+                                <TextBlock Style="{StaticResource Sub}" FontSize="12" Margin="0,12,0,0"
+                                           Text="O PC fica lento e as ventoinhas aceleram durante o teste; é normal. Para validar XMP/EXPO, 30 minutos com RAM marcada é um bom começo. Sem a leitura da temperatura da CPU (driver PawnIO, página Sensores) o teste fica limitado a 10 minutos."/>
+                            </StackPanel>
+                        </Border>
+
+                        <UniformGrid Columns="4" Margin="0,0,-12,0">
+                            <Border Style="{StaticResource Card}">
+                                <StackPanel>
+                                    <TextBlock Text="TEMPO" Style="{StaticResource Caps}"/>
+                                    <TextBlock x:Name="StElapsed" Style="{StaticResource Big}" Margin="0,8,0,0" Text="—"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource Card}">
+                                <StackPanel>
+                                    <TextBlock Text="CPU AGORA · MÁXIMA" Style="{StaticResource Caps}"/>
+                                    <TextBlock x:Name="StTemp" Style="{StaticResource Big}" Margin="0,8,0,0" Text="—"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource Card}">
+                                <StackPanel>
+                                    <TextBlock Text="RAM TESTADA" Style="{StaticResource Caps}"/>
+                                    <TextBlock x:Name="StRam" Style="{StaticResource Big}" Margin="0,8,0,0" Text="—"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource Card}">
+                                <StackPanel>
+                                    <TextBlock Text="ERROS" Style="{StaticResource Caps}"/>
+                                    <TextBlock x:Name="StErrors" Style="{StaticResource Big}" Margin="0,8,0,0" Text="—"/>
+                                </StackPanel>
+                            </Border>
+                        </UniformGrid>
+
+                        <Border x:Name="StResultCard" Style="{StaticResource Card}" Visibility="Collapsed">
+                            <DockPanel>
+                                <TextBlock x:Name="StResultIcon" Style="{StaticResource Icon}" FontSize="18" Margin="0,0,14,0" VerticalAlignment="Top"/>
+                                <StackPanel>
+                                    <TextBlock Text="Resultado" Style="{StaticResource H2}"/>
+                                    <TextBlock x:Name="StResult" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</UserControl>

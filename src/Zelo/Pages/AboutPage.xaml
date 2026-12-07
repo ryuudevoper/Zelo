@@ -1,0 +1,99 @@
+<UserControl x:Class="Zelo.Pages.AboutPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:core="clr-namespace:Zelo.Core"
+             xmlns:c="clr-namespace:Zelo.Controls">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+        <StackPanel MaxWidth="880" HorizontalAlignment="Left">
+            <c:PageHeader x:Name="Header" Glyph="&#xE713;" Title="Configurações" Subtitle="Preferências do app, privacidade e informações sobre o Zelo."/>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="Aparência" Style="{StaticResource H2}"/>
+                    <CheckBox x:Name="AnimSwitch" Style="{StaticResource Switch}" Content="Animações" Click="Anim_Click"/>
+                    <TextBlock x:Name="AnimNote" Style="{StaticResource Sub}" Margin="52,4,0,0"/>
+                    <Button core:Ico.Glyph="&#xE7A7;" Content="Seguir o Windows" Click="AnimDefault_Click" HorizontalAlignment="Left" Margin="52,10,0,0"/>
+                    <CheckBox x:Name="IntroSwitch" Style="{StaticResource Switch}" Content="Abertura completa toda vez" Click="Intro_Click" Margin="0,18,0,0"/>
+                    <TextBlock Style="{StaticResource Sub}" Margin="52,4,0,0" Text="Desligado: a abertura completa (cerca de 3 s) aparece só na primeira vez; depois, uma versão curta. Dá para pular com clique ou Esc."/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="Atualizações" Style="{StaticResource H2}"/>
+                    <CheckBox x:Name="UpdSwitch" Style="{StaticResource Switch}" Content="Procurar versão nova ao abrir (uma vez por dia)" Click="UpdSwitch_Click"/>
+                    <TextBlock Style="{StaticResource Sub}" Margin="52,4,0,12"
+                               Text="Consulta só a página de versões do Zelo no GitHub; nenhum dado seu é enviado. O arquivo baixado é conferido pelo SHA-256 publicado antes de trocar."/>
+                    <StackPanel Orientation="Horizontal" Margin="52,0,0,0">
+                        <Button x:Name="UpdBtn" core:Ico.Glyph="&#xE896;" Content="Procurar agora" Click="UpdCheck_Click"/>
+                        <TextBlock x:Name="UpdStatus" Style="{StaticResource Sub}" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="Manutenção agendada" Style="{StaticResource H2}"/>
+                    <CheckBox x:Name="MaintSwitch" Style="{StaticResource Switch}" Content="Uma vez por semana" Click="Maint_Click"/>
+                    <TextBlock Style="{StaticResource Sub}" Margin="52,4,0,12"
+                               Text="Faz só a limpeza marcada como &quot;Seguro&quot; e a verificação de saúde (que não muda nada), e mostra um aviso no canto da tela com o resumo. Usa o Agendador de Tarefas do Windows, então funciona mesmo com o Zelo fechado."/>
+                    <WrapPanel x:Name="DayButtons" Margin="52,0,0,0"/>
+                    <StackPanel Orientation="Horizontal" Margin="52,8,0,0">
+                        <TextBlock Text="Horário" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                        <TextBox x:Name="MaintTime" Text="12:00" Width="70" LostFocus="MaintTime_LostFocus" AutomationProperties.Name="Horário da manutenção"/>
+                        <Button Content="Rodar agora" Click="MaintNow_Click" Margin="12,0,0,0"/>
+                    </StackPanel>
+                    <TextBlock x:Name="MaintLast" Style="{StaticResource Sub}" Margin="52,10,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="Privacidade" Style="{StaticResource H2}"/>
+                    <TextBlock TextWrapping="Wrap" LineHeight="21">
+                        O Zelo não tem conta e não coleta dados. Ele só se conecta quando você pede:
+                        ao procurar drivers (Windows Update da Microsoft), ao instalar ou atualizar programas (winget, que baixa do fabricante),
+                        ao testar a rede, ao procurar versão nova do Zelo (GitHub) e ao enviar um feedback (só o que você escreveu e anexou,
+                        mais a versão do Zelo e do Windows).
+                        Tudo o que ele grava fica nesta pasta do seu PC: o registro de ações, a cópia dos valores originais dos ajustes,
+                        o histórico de benchmarks e o histórico de temperaturas (apagado depois de 30 dias).
+                    </TextBlock>
+                    <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                        <Button core:Ico.Glyph="&#xE8B7;" Content="Abrir pasta de dados" Click="Data_Click"/>
+                        <Button core:Ico.Glyph="&#xE8A5;" Content="Abrir registro de ações" Click="Log_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="Como o Zelo decide o que é seguro" Style="{StaticResource H2}"/>
+                    <TextBlock TextWrapping="Wrap" LineHeight="21">
+                        Seguro: não tem efeito colateral relevante e dá para desfazer.<LineBreak/>
+                        Moderado: funciona, mas tem um custo (algo fica mais lento, um recurso deixa de existir). O custo aparece antes de aplicar.<LineBreak/>
+                        Arriscado: reduz proteção ou pode causar problema. Só roda depois de uma confirmação extra.<LineBreak/><LineBreak/>
+                        Ficaram de fora de propósito: limpador de registro (não melhora nada e pode quebrar programas), "liberar RAM" (o Windows já gerencia memória melhor sozinho),
+                        desligar antivírus, firewall, UAC ou Windows Update, e ajustes de rede famosos sem efeito medido.
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="Código aberto e créditos" Style="{StaticResource H2}"/>
+                    <TextBlock TextWrapping="Wrap" LineHeight="21">
+                        Zelo é software livre sob a licença MIT.<LineBreak/>
+                        Sensores: LibreHardwareMonitorLib (licença MPL-2.0).<LineBreak/>
+                        Driver de acesso ao hardware, opcional: PawnIO, de namazso (instalado à parte, pelo winget).<LineBreak/>
+                        Programas: winget, da Microsoft.
+                    </TextBlock>
+                    <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                        <Button core:Ico.Glyph="&#xE774;" Content="LibreHardwareMonitor" Tag="https://github.com/LibreHardwareMonitor/LibreHardwareMonitor" Click="Link_Click"/>
+                        <Button core:Ico.Glyph="&#xE774;" Content="PawnIO" Tag="https://github.com/namazso/PawnIO" Click="Link_Click"/>
+                        <Button core:Ico.Glyph="&#xE774;" Content="winget" Tag="https://github.com/microsoft/winget-cli" Click="Link_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

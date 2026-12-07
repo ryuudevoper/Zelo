@@ -1,0 +1,77 @@
+<UserControl x:Class="Zelo.Pages.AppsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:core="clr-namespace:Zelo.Core"
+             xmlns:c="clr-namespace:Zelo.Controls">
+    <DockPanel>
+        <c:PageHeader DockPanel.Dock="Top" Glyph="&#xE74C;" Title="Programas" Subtitle="Atualize, instale e desinstale programas. Instalação e atualização usam o winget, o gerenciador oficial da Microsoft, que baixa direto dos fabricantes e confere o arquivo."/>
+        <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+            <ProgressBar x:Name="Bar" Visibility="Collapsed"/>
+            <TextBlock x:Name="Status" Style="{StaticResource Sub}" Margin="0,6,0,0"/>
+        </StackPanel>
+
+        <TabControl x:Name="Tabs">
+            <TabItem Header="Atualizações">
+                <DockPanel>
+                    <StackPanel x:Name="UpActions" DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10">
+                        <Button core:Ico.Glyph="&#xE721;" Content="Procurar atualizações" Style="{StaticResource Primary}" Click="FindUpgrades_Click"/>
+                        <Button core:Ico.Glyph="&#xE777;" Content="Atualizar marcados" Click="Upgrade_Click"/>
+                        <Button core:Ico.Glyph="&#xE8B3;" Content="Marcar todos" Click="MarkAll_Click"/>
+                    </StackPanel>
+                    <DataGrid x:Name="UpGrid">
+                        <DataGrid.Columns>
+                            <DataGridTemplateColumn Width="40" CellTemplate="{StaticResource PickCell}"/>
+                            <DataGridTextColumn Header="Programa" Binding="{Binding Name}" Width="2*"/>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="2*"/>
+                            <DataGridTextColumn Header="Instalada" Binding="{Binding Version}" Width="*"/>
+                            <DataGridTextColumn Header="Nova" Binding="{Binding Available}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+
+            <TabItem Header="Instalar">
+                <DockPanel>
+                    <StackPanel x:Name="InActions" DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10">
+                        <TextBox x:Name="Query" Width="300" KeyDown="Query_KeyDown" AutomationProperties.Name="Nome do programa"/>
+                        <Button core:Ico.Glyph="&#xE721;" Content="Buscar" Style="{StaticResource Primary}" Click="Search_Click" Margin="8,0,8,0"/>
+                        <Button core:Ico.Glyph="&#xE896;" Content="Instalar marcados" Click="Install_Click"/>
+                    </StackPanel>
+                    <DataGrid x:Name="SearchGrid">
+                        <DataGrid.Columns>
+                            <DataGridTemplateColumn Width="40" CellTemplate="{StaticResource PickCell}"/>
+                            <DataGridTextColumn Header="Programa" Binding="{Binding Name}" Width="2*"/>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="2*"/>
+                            <DataGridTextColumn Header="Versão" Binding="{Binding Version}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+
+            <TabItem Header="Instalados e sem uso">
+                <DockPanel>
+                    <StackPanel x:Name="InstActions" DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10">
+                        <Button Content="Carregar lista" Style="{StaticResource Primary}" Click="LoadInstalled_Click"/>
+                        <CheckBox x:Name="UnusedOnly" Content="Só os sem uso há mais de" Click="UnusedFilter_Changed" Margin="8,0,6,0"/>
+                        <TextBox x:Name="UnusedDays" Text="90" Width="50" TextChanged="UnusedFilter_Changed" AutomationProperties.Name="Dias sem uso"/>
+                        <TextBlock Text="dias" VerticalAlignment="Center" Margin="6,0,16,0"/>
+                        <Button core:Ico.Glyph="&#xE74D;" Content="Desinstalar selecionado" Click="Uninstall_Click"/>
+                        <Button core:Ico.Glyph="&#xE8B7;" Content="Abrir pasta" Click="OpenFolder_Click"/>
+                    </StackPanel>
+                    <TextBlock DockPanel.Dock="Top" Style="{StaticResource Sub}" Margin="0,0,0,8"
+                               Text="&quot;Último uso&quot; vem do histórico de execução do Windows (Prefetch), que guarda cerca dos últimos 1.024 programas abertos. &quot;Sem registro&quot; quer dizer que não foi aberto recentemente ou que é um programa sem janela (driver, serviço, biblioteca)."/>
+                    <DataGrid x:Name="InstGrid" SelectionMode="Single">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Programa" Binding="{Binding Name}" Width="2.5*"/>
+                            <DataGridTextColumn Header="Fabricante" Binding="{Binding Publisher}" Width="1.5*"/>
+                            <DataGridTextColumn Header="Versão" Binding="{Binding Version}" Width="*"/>
+                            <DataGridTextColumn Header="Instalado em" Binding="{Binding InstalledText}" Width="100" SortMemberPath="Installed"/>
+                            <DataGridTextColumn Header="Tamanho" Binding="{Binding SizeText}" Width="90" SortMemberPath="Size"/>
+                            <DataGridTextColumn Header="Último uso" Binding="{Binding LastUsedText}" Width="110" SortMemberPath="DaysUnused"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</UserControl>

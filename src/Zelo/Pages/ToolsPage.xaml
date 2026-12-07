@@ -1,0 +1,60 @@
+<UserControl x:Class="Zelo.Pages.ToolsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:core="clr-namespace:Zelo.Core"
+             xmlns:c="clr-namespace:Zelo.Controls">
+    <DockPanel>
+        <c:PageHeader DockPanel.Dock="Top" Glyph="&#xE90F;" Title="Ferramentas" Subtitle="Reparo do Windows com as ferramentas oficiais, cópia de segurança dos drivers e testes de tela, teclado, mouse, som e microfone."/>
+        <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+            <Button x:Name="StopBtn" core:Ico.Glyph="&#xE711;" Content="Parar" Click="Stop_Click" Visibility="Collapsed" HorizontalAlignment="Left" Margin="0,0,0,8"/>
+            <ProgressBar x:Name="Bar" Visibility="Collapsed" Maximum="100"/>
+            <TextBlock x:Name="Status" Style="{StaticResource Sub}" Margin="0,6,0,0"/>
+        </StackPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+            <StackPanel x:Name="Actions" MaxWidth="900" HorizontalAlignment="Left">
+                <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="Reparar o Windows" Style="{StaticResource H2}"/>
+                        <TextBlock Style="{StaticResource Sub}" Margin="0,0,0,12" Text="O DISM conserta a cópia de reserva do Windows (baixa do Windows Update o que faltar). O SFC usa essa cópia para consertar os arquivos do sistema. Se for rodar os dois, comece pelo DISM. Cada um leva de 5 a 30 minutos e precisa de administrador."/>
+                        <WrapPanel>
+                            <Button core:Ico.Glyph="&#xE90F;" Content="1. Reparar imagem (DISM)" Click="Dism_Click" Margin="0,0,8,8"/>
+                            <Button core:Ico.Glyph="&#xE90F;" Content="2. Reparar arquivos (SFC)" Click="Sfc_Click" Margin="0,0,8,8"/>
+                        </WrapPanel>
+                        <TextBlock x:Name="RepairResult" TextWrapping="Wrap" FontWeight="SemiBold" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="Cópia de segurança dos drivers" Style="{StaticResource H2}"/>
+                        <TextBlock Style="{StaticResource Sub}" Margin="0,0,0,12" Text="Copia os drivers instalados que não vêm com o Windows (vídeo, rede, som, chipset...) para uma pasta. Útil antes de atualizar drivers ou formatar: depois da formatação, restaure a partir da pasta."/>
+                        <WrapPanel>
+                            <Button core:Ico.Glyph="&#xE896;" Content="Fazer cópia" Click="Backup_Click" Margin="0,0,8,8"/>
+                            <Button core:Ico.Glyph="&#xE777;" Content="Restaurar de uma pasta…" Click="Restore_Click" Margin="0,0,8,8"/>
+                        </WrapPanel>
+                        <TextBlock x:Name="DriverResult" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="Testes de periféricos" Style="{StaticResource H2}"/>
+                        <TextBlock Style="{StaticResource Sub}" Margin="0,0,0,12" Text="Para conferir um aparelho novo, usado ou com defeito. Nada é gravado."/>
+                        <WrapPanel>
+                            <Button core:Ico.Glyph="&#xE7F4;" Content="Tela: pixels mortos" Click="Screen_Click" Margin="0,0,8,8"/>
+                            <Button core:Ico.Glyph="&#xE765;" Content="Teclado" Click="Keyboard_Click" Margin="0,0,8,8"/>
+                            <Button core:Ico.Glyph="&#xE962;" Content="Mouse: taxa e botões" Click="Mouse_Click" Margin="0,0,8,8"/>
+                            <Button core:Ico.Glyph="&#xE720;" Content="Microfone" Click="Mic_Click" Margin="0,0,8,8"/>
+                        </WrapPanel>
+                        <TextBlock Text="Som: toque em cada lado para conferir se os canais estão certos" Margin="0,8,0,8"/>
+                        <WrapPanel>
+                            <Button core:Ico.Glyph="&#xE767;" Content="Esquerdo" Tag="-1" Click="Tone_Click" Margin="0,0,8,8"/>
+                            <Button core:Ico.Glyph="&#xE767;" Content="Os dois" Tag="0" Click="Tone_Click" Margin="0,0,8,8"/>
+                            <Button core:Ico.Glyph="&#xE767;" Content="Direito" Tag="1" Click="Tone_Click" Margin="0,0,8,8"/>
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>

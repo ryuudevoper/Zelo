@@ -1,0 +1,188 @@
+<UserControl x:Class="Zelo.Pages.CleanPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:core="clr-namespace:Zelo.Core"
+             xmlns:c="clr-namespace:Zelo.Controls">
+    <DockPanel>
+        <c:PageHeader DockPanel.Dock="Top" Glyph="&#xE74D;" Title="Limpeza" Subtitle="Nada é apagado sem você escolher. Caches e temporários são apagados direto; sobras de programas e arquivos pessoais vão para a Lixeira, para dar para voltar."/>
+        <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+            <ProgressBar x:Name="Bar" Visibility="Collapsed"/>
+            <TextBlock x:Name="Status" Style="{StaticResource Sub}" Margin="0,6,0,0"/>
+        </StackPanel>
+
+        <TabControl x:Name="Tabs">
+            <TabItem Header="Limpeza rápida">
+                <DockPanel>
+                    <StackPanel x:Name="JunkActions" DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10">
+                        <Button core:Ico.Glyph="&#xE721;" Content="Analisar" Style="{StaticResource Primary}" Click="ScanJunk_Click"/>
+                        <Button core:Ico.Glyph="&#xE74D;" Content="Limpar marcados" Click="CleanJunk_Click"/>
+                        <TextBlock x:Name="JunkTotal" VerticalAlignment="Center" FontWeight="SemiBold" Margin="8,0,0,0" Foreground="{StaticResource Text}"/>
+                    </StackPanel>
+                    <DataGrid x:Name="JunkGrid">
+                        <DataGrid.Columns>
+                            <DataGridTemplateColumn Width="40" CellTemplate="{StaticResource PickCell}"/>
+                            <DataGridTextColumn Header="Categoria" Binding="{Binding Name}" Width="1.6*" ElementStyle="{StaticResource Wrap}"/>
+                            <DataGridTemplateColumn Header="Risco" Width="100" SortMemberPath="Risk">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border Style="{StaticResource Badge}">
+                                            <TextBlock Text="{Binding RiskText}" FontSize="12" Foreground="{Binding Risk, Converter={StaticResource LevelBrush}}"/>
+                                        </Border>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn Header="Tamanho" Binding="{Binding SizeText}" Width="90" SortMemberPath="Size"/>
+                            <DataGridTextColumn Header="O que é e por que limpar" Binding="{Binding Description}" Width="4*" ElementStyle="{StaticResource Wrap}"/>
+                        </DataGrid.Columns>
+                        <DataGrid.RowDetailsTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Where}" Style="{StaticResource Sub}" Margin="48,0,8,8" FontFamily="Consolas" FontSize="12"/>
+                            </DataTemplate>
+                        </DataGrid.RowDetailsTemplate>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+
+            <TabItem Header="Sobras de programas">
+                <DockPanel>
+                    <StackPanel x:Name="LeftActions" DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10">
+                        <Button core:Ico.Glyph="&#xE721;" Content="Procurar sobras" Style="{StaticResource Primary}" Click="ScanLeft_Click"/>
+                        <Button core:Ico.Glyph="&#xE74D;" Content="Mover marcadas para a Lixeira" Click="RemoveLeft_Click"/>
+                        <Button core:Ico.Glyph="&#xE8B7;" Content="Abrir local" Click="RevealLeft_Click"/>
+                    </StackPanel>
+                    <TextBlock DockPanel.Dock="Top" Style="{StaticResource Sub}" Margin="0,0,0,8"
+                               Text="Pastas em Arquivos de Programas, ProgramData e AppData que não pertencem a nenhum programa instalado. A comparação é feita pelo nome do programa, do fabricante e da pasta de instalação; na dúvida, a pasta não aparece. Mesmo assim, confira o caminho antes de remover."/>
+                    <DataGrid x:Name="LeftGrid" SelectionMode="Single">
+                        <DataGrid.Columns>
+                            <DataGridTemplateColumn Width="40" CellTemplate="{StaticResource PickCell}"/>
+                            <DataGridTextColumn Header="Pasta" Binding="{Binding Name}" Width="1.2*"/>
+                            <DataGridTextColumn Header="Caminho" Binding="{Binding Path}" Width="2*" ElementStyle="{StaticResource Wrap}"/>
+                            <DataGridTextColumn Header="Tamanho" Binding="{Binding SizeText}" Width="85" SortMemberPath="Size"/>
+                            <DataGridTextColumn Header="Sem mudar há" Binding="{Binding AgeText}" Width="105" SortMemberPath="LastWrite"/>
+                            <DataGridTextColumn Header="Certeza" Binding="{Binding Confidence}" Width="70"/>
+                            <DataGridTextColumn Header="Por que recomendamos tirar" Binding="{Binding Reason}" Width="3*" ElementStyle="{StaticResource Wrap}"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+
+            <TabItem Header="Arquivos grandes e esquecidos">
+                <DockPanel>
+                    <WrapPanel x:Name="OldActions" DockPanel.Dock="Top" Margin="0,0,0,10">
+                        <TextBlock Text="Pasta:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <TextBox x:Name="OldRoot" Width="260" AutomationProperties.Name="Pasta para analisar"/>
+                        <Button Content="…" Click="PickOldRoot_Click" Margin="6,0,12,0" ToolTip="Escolher pasta" AutomationProperties.Name="Escolher pasta"/>
+                        <TextBlock Text="Maiores que" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <TextBox x:Name="OldMb" Text="100" Width="55" AutomationProperties.Name="Tamanho mínimo em MB"/>
+                        <TextBlock Text="MB, sem uso há" VerticalAlignment="Center" Margin="6,0,6,0"/>
+                        <TextBox x:Name="OldDays" Text="180" Width="55" AutomationProperties.Name="Dias sem uso"/>
+                        <TextBlock Text="dias" VerticalAlignment="Center" Margin="6,0,12,0"/>
+                        <Button core:Ico.Glyph="&#xE721;" Content="Procurar" Style="{StaticResource Primary}" Click="ScanOld_Click"/>
+                        <Button core:Ico.Glyph="&#xE74D;" Content="Mover marcados para a Lixeira" Click="RemoveOld_Click"/>
+                        <Button core:Ico.Glyph="&#xE8B7;" Content="Abrir local" Click="RevealOld_Click"/>
+                    </WrapPanel>
+                    <DataGrid x:Name="OldGrid" SelectionMode="Single">
+                        <DataGrid.Columns>
+                            <DataGridTemplateColumn Width="40" CellTemplate="{StaticResource PickCell}"/>
+                            <DataGridTextColumn Header="Arquivo" Binding="{Binding Name}" Width="1.5*"/>
+                            <DataGridTextColumn Header="Pasta" Binding="{Binding Folder}" Width="2*"/>
+                            <DataGridTextColumn Header="Tamanho" Binding="{Binding SizeText}" Width="85" SortMemberPath="Size"/>
+                            <DataGridTextColumn Header="Último uso" Binding="{Binding AgeText}" Width="95" SortMemberPath="LastUse"/>
+                            <DataGridTextColumn Header="Por que recomendamos tirar" Binding="{Binding Reason}" Width="2.5*" ElementStyle="{StaticResource Wrap}"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+
+            <TabItem Header="Duplicados">
+                <DockPanel>
+                    <WrapPanel x:Name="DupActions" DockPanel.Dock="Top" Margin="0,0,0,10">
+                        <TextBlock Text="Pasta:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <TextBox x:Name="DupRoot" Width="260" AutomationProperties.Name="Pasta para procurar duplicados"/>
+                        <Button Content="…" Click="PickDupRoot_Click" Margin="6,0,12,0" ToolTip="Escolher pasta" AutomationProperties.Name="Escolher pasta"/>
+                        <TextBlock Text="A partir de" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <TextBox x:Name="DupMb" Text="1" Width="50" AutomationProperties.Name="Tamanho mínimo em MB"/>
+                        <TextBlock Text="MB" VerticalAlignment="Center" Margin="6,0,12,0"/>
+                        <Button core:Ico.Glyph="&#xE721;" Content="Procurar" Style="{StaticResource Primary}" Click="ScanDup_Click"/>
+                        <Button core:Ico.Glyph="&#xE8B3;" Content="Marcar cópias" Click="MarkDup_Click" ToolTip="Marca tudo menos o arquivo mais antigo de cada grupo"/>
+                        <Button core:Ico.Glyph="&#xE74D;" Content="Mover marcados para a Lixeira" Click="RemoveDup_Click"/>
+                        <Button core:Ico.Glyph="&#xE8B7;" Content="Abrir local" Click="RevealDup_Click"/>
+                    </WrapPanel>
+                    <TextBlock DockPanel.Dock="Top" Style="{StaticResource Sub}" Margin="0,0,0,8"
+                               Text="Só aparecem arquivos idênticos byte a byte (o nome não importa). &quot;Marcar cópias&quot; deixa o mais antigo de cada grupo, que costuma ser o original. Nada vem marcado."/>
+                    <DataGrid x:Name="DupGrid" SelectionMode="Single">
+                        <DataGrid.GroupStyle>
+                            <GroupStyle>
+                                <GroupStyle.HeaderTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Margin="10,12,0,4" Foreground="{StaticResource Muted}"/>
+                                    </DataTemplate>
+                                </GroupStyle.HeaderTemplate>
+                            </GroupStyle>
+                        </DataGrid.GroupStyle>
+                        <DataGrid.Columns>
+                            <DataGridTemplateColumn Width="40" CellTemplate="{StaticResource PickCell}"/>
+                            <DataGridTextColumn Header="Arquivo" Binding="{Binding Name}" Width="1.5*"/>
+                            <DataGridTextColumn Header="Pasta" Binding="{Binding Folder}" Width="2.5*"/>
+                            <DataGridTextColumn Header="Tamanho" Binding="{Binding SizeText}" Width="90"/>
+                            <DataGridTextColumn Header="Alterado em" Binding="{Binding ModifiedText}" Width="110"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+
+            <TabItem Header="Pontos de restauração">
+                <DockPanel>
+                    <WrapPanel x:Name="RpActions" DockPanel.Dock="Top" Margin="0,0,0,10">
+                        <Button core:Ico.Glyph="&#xE72C;" Content="Atualizar" Click="LoadRp_Click"/>
+                        <Button core:Ico.Glyph="&#xE710;" Content="Criar agora" Style="{StaticResource Primary}" Click="CreateRp_Click"/>
+                        <Button core:Ico.Glyph="&#xE74D;" Content="Apagar marcados" Click="DeleteRp_Click"/>
+                        <Button core:Ico.Glyph="&#xE713;" Content="Proteção do Sistema" Click="RpSettings_Click" ToolTip="Ligar, desligar e mudar o espaço máximo"/>
+                    </WrapPanel>
+                    <TextBlock x:Name="RpStorage" DockPanel.Dock="Top" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                    <TextBlock DockPanel.Dock="Top" Style="{StaticResource Sub}" Margin="0,0,0,8"
+                               Text="Pontos de restauração voltam o Windows (drivers, programas, registro) para como estava, sem mexer nos seus arquivos. Vale manter pelo menos o mais recente. Para limitar o espaço que eles usam, abra &quot;Proteção do Sistema&quot; › Configurar."/>
+                    <DataGrid x:Name="RpGrid">
+                        <DataGrid.Columns>
+                            <DataGridTemplateColumn Width="40" CellTemplate="{StaticResource PickCell}"/>
+                            <DataGridTextColumn Header="Criado em" Binding="{Binding CreatedText}" Width="140" SortMemberPath="Created"/>
+                            <DataGridTextColumn Header="Há" Binding="{Binding AgeText}" Width="100" SortMemberPath="Created"/>
+                            <DataGridTextColumn Header="Descrição" Binding="{Binding Description}" Width="2*"/>
+                            <DataGridTextColumn Header="Tipo" Binding="{Binding TypeText}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+
+            <TabItem Header="Onde está o espaço">
+                <DockPanel>
+                    <StackPanel x:Name="SizeActions" DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10">
+                        <Button core:Ico.Glyph="&#xE74A;" Content="Subir" Click="Up_Click" AutomationProperties.Name="Pasta de cima"/>
+                        <TextBox x:Name="SizeRoot" Width="360" KeyDown="SizeRoot_KeyDown" AutomationProperties.Name="Pasta atual"/>
+                        <Button core:Ico.Glyph="&#xE9D2;" Content="Medir" Style="{StaticResource Primary}" Click="Measure_Click" Margin="8,0,8,0"/>
+                        <Button core:Ico.Glyph="&#xE8B7;" Content="Abrir no Explorador" Click="OpenSize_Click"/>
+                    </StackPanel>
+                    <TextBlock DockPanel.Dock="Top" Style="{StaticResource Sub}" Margin="0,0,0,8" Text="Dê dois cliques (ou Enter) numa pasta para entrar nela."/>
+                    <DataGrid x:Name="SizeGrid" SelectionMode="Single" MouseDoubleClick="SizeGrid_DoubleClick" KeyDown="SizeGrid_KeyDown">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Nome" Binding="{Binding Name}" Width="2*"/>
+                            <DataGridTextColumn Header="Tipo" Binding="{Binding Kind}" Width="110"/>
+                            <DataGridTextColumn Header="Tamanho" Binding="{Binding SizeText}" Width="100" SortMemberPath="Size"/>
+                            <DataGridTemplateColumn Header="Parte do total" Width="1.5*" SortMemberPath="Share">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Grid>
+                                            <ProgressBar Value="{Binding Share, Mode=OneWay}" Maximum="1" Height="8" VerticalAlignment="Center"/>
+                                            <TextBlock Text="{Binding ShareText}" HorizontalAlignment="Right" Margin="0,0,4,0" FontSize="11"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn Header="Arquivos" Binding="{Binding Files, StringFormat=N0}" Width="90"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</UserControl>
