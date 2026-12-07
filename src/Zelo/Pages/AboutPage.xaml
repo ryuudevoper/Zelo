@@ -20,6 +20,21 @@
 
             <Border Style="{StaticResource Card}">
                 <StackPanel>
+                    <TextBlock Text="Idioma e bandeja" Style="{StaticResource H2}"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                        <TextBlock Text="Idioma" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                        <ComboBox x:Name="LangBox" Width="220" SelectionChanged="Lang_Changed" AutomationProperties.Name="Idioma"/>
+                        <TextBlock x:Name="LangNote" Style="{StaticResource Sub}" VerticalAlignment="Center" Margin="12,0,0,0"/>
+                    </StackPanel>
+                    <CheckBox x:Name="TraySwitch" Style="{StaticResource Switch}" Content="Ícone ao lado do relógio" Click="Tray_Click" Margin="0,16,0,0"/>
+                    <TextBlock Style="{StaticResource Sub}" Margin="52,4,0,0" Text="Mostra as temperaturas ao passar o mouse e dá acesso rápido ao overlay de FPS e ao histórico. Vale ao abrir o Zelo de novo."/>
+                    <CheckBox x:Name="CloseTraySwitch" Style="{StaticResource Switch}" Content="Fechar para a bandeja" Click="CloseTray_Click" Margin="0,14,0,0"/>
+                    <TextBlock Style="{StaticResource Sub}" Margin="52,4,0,0" Text="Fechar a janela só esconde o Zelo: o histórico e os avisos continuam. Para sair de vez, use Sair no ícone ao lado do relógio."/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
                     <TextBlock Text="Atualizações" Style="{StaticResource H2}"/>
                     <CheckBox x:Name="UpdSwitch" Style="{StaticResource Switch}" Content="Procurar versão nova ao abrir (uma vez por dia)" Click="UpdSwitch_Click"/>
                     <TextBlock Style="{StaticResource Sub}" Margin="52,4,0,12"

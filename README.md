@@ -34,7 +34,7 @@
 
 O Zelo mostra o que tem dentro do PC, confere a saúde de cada peça, descobre por que ele travou, mede FPS em jogos, atualiza drivers e programas, limpa o que sobra e aplica ajustes que podem ser desfeitos. Cada item diz o que foi visto, por que importa e o que fazer.
 
-Código aberto (MIT), sem conta, sem anúncio e sem coleta de dados.
+Código aberto (MIT), sem conta, sem anúncio e sem coleta de dados. Em português, inglês e espanhol, com ícone ao lado do relógio que mostra as temperaturas.
 
 <table>
 <tr>
@@ -58,7 +58,7 @@ Código aberto (MIT), sem conta, sem anúncio e sem coleta de dados.
 | Página | O que tem |
 |---|---|
 | **Visão geral** | Processador, placa-mãe, BIOS, RAM pente por pente, placa de vídeo, monitores, discos, partições e rede. Exporta relatório em HTML. |
-| **Saúde** | Discos (SMART, desgaste, temperatura, erros), espaço livre, bateria, antivírus, desligamentos inesperados, telas azuis, erros de hardware (WHEA), temperaturas, RAM sem XMP/EXPO, monitor abaixo da taxa máxima, dispositivos com defeito, TRIM e Windows desatualizado. |
+| **Saúde** | Discos (SMART, desgaste, temperatura, erros), espaço livre, bateria, antivírus, desligamentos inesperados, telas azuis, erros de hardware (WHEA), temperaturas, RAM sem XMP/EXPO, monitor abaixo da taxa máxima, dispositivos com defeito, TRIM, Windows desatualizado, vida útil do SSD (quanto da escrita prevista já foi usada e quanto falta no mesmo ritmo) e driver de vídeo antigo, com o link oficial do fabricante. |
 | **Falhas** | Linha do tempo de 90 dias com telas azuis, desligamentos, erros de hardware, de disco e quedas do driver de vídeo. Lê os arquivos das telas azuis (minidumps) e aponta o driver suspeito, com o código explicado em português. |
 | **Sensores** | Temperatura, uso, clock, ventoinhas e consumo em tempo real, com mínimo e máximo. |
 | **Histórico** | Temperatura e uso das últimas 24 horas, dos últimos 7 ou 30 dias. Avisa no canto da tela quando o processador ou a placa de vídeo esquentam demais, quando o disco do sistema enche ou quando o Windows marca um disco como em risco. Pode vigiar com o Zelo fechado. |
@@ -66,6 +66,7 @@ Código aberto (MIT), sem conta, sem anúncio e sem coleta de dados.
 | **Benchmark** | Processador, memória e disco com histórico, e teste de estabilidade que para sozinho pela temperatura. |
 | **Rede** | Ping, variação e perda até o roteador, a internet e um servidor escolhido, com diagnóstico de onde está o problema. Mostra quanto cada programa está baixando e enviando. Compara servidores DNS. |
 | **Segurança** | Defender, proteção contra adulteração, firewall, Inicialização Segura, TPM, BitLocker, UAC, integridade de memória, SmartScreen, Área de Trabalho Remota, SMB 1.0 e contas de administrador. Lista quais programas usaram câmera, microfone e localização. |
+| **Programas suspeitos** | Tarefas agendadas, serviços, programas da inicialização e abertos e extensões dos navegadores, com o motivo de cada alerta: sem assinatura digital, rodando de pasta temporária, comando escondido, extensão com acesso a todos os sites. Consulta no VirusTotal só pelo código do arquivo, sem enviar o arquivo. |
 | **Energia e bateria** | Desgaste, ciclos, autonomia e capacidade ao longo do tempo. O que acordou o PC, quais aparelhos podem acordá-lo (com opção de bloquear e liberar) e o que está impedindo a suspensão. |
 
 ### Manutenção e otimização
@@ -76,10 +77,11 @@ Código aberto (MIT), sem conta, sem anúncio e sem coleta de dados.
 | **Programas** | Atualizar e instalar pelo winget, lista de instalados com data do último uso e desinstalação. |
 | **Limpeza** | Temporários, caches, cache dos navegadores (sem tocar em senha ou histórico), instaladores esquecidos, Windows Update, shaders, Lixeira, sobras de programas, arquivos grandes parados e duplicados. |
 | **Espaço em disco** | Mapa em blocos do que ocupa espaço, pasta por pasta, com lista navegável pelo teclado. |
-| **Ferramentas** | SFC e DISM com progresso e resultado explicado, cópia e restauração de drivers, testes de tela (pixels mortos), teclado, mouse (taxa real em Hz e botões), som (canal esquerdo e direito) e microfone. |
+| **Ferramentas** | SFC e DISM com progresso e resultado explicado, cópia e restauração de drivers, testes de tela (pixels mortos), teclado, mouse (taxa real em Hz e botões), som (canal esquerdo e direito) e microfone. Kit de formatação: guarda a lista de programas do winget, os drivers, os ajustes e as preferências numa pasta e reinstala tudo depois de formatar. |
 | **Otimizações** | 22 ajustes separados em Seguro, Moderado e Arriscado, cada um com ganho e efeito colateral. Tudo pode ser desfeito. |
 | **Inicialização** | O que abre com o Windows e entradas quebradas de programas já removidos. |
 | **Ventoinhas** | Curva por temperatura com travas de segurança e volta ao automático ao fechar. |
+| **Central de mudanças** | Tudo o que o Zelo alterou e ainda vale (ajustes, inicialização, tarefas, aparelhos que não acordam o PC, agendamentos), com desfazer item por item ou tudo de uma vez. |
 
 ## O que ele não faz, de propósito
 
@@ -168,6 +170,10 @@ Bugs e sugestões são bem-vindos pela página **Enviar feedback** dentro do app
 - [winget](https://github.com/microsoft/winget-cli): instalação e atualização de programas.
 - [TraceEvent](https://github.com/microsoft/perfview) (MIT): eventos do Windows para medir FPS e uso de rede.
 - Ideias de projetos como [ResetExplode](https://github.com/GustavoReset/ResetExplode), [BlueScreenView](https://www.nirsoft.net/utils/blue_screen_view.html), [WizTree](https://diskanalyzer.com), [Bulk Crap Uninstaller](https://github.com/Klocman/Bulk-Crap-Uninstaller), [BleachBit](https://github.com/bleachbit/bleachbit) e [WinUtil](https://github.com/ChrisTitusTech/winutil). Nenhum código deles foi copiado.
+
+## Assinatura de código
+
+Assinatura gratuita fornecida por [SignPath.io](https://about.signpath.io), certificado da [SignPath Foundation](https://signpath.org). Só são assinados arquivos compilados pelo GitHub Actions a partir deste repositório, com aprovação do mantenedor. O Zelo não transfere informações para outros sistemas da rede, a não ser quando a pessoa pede. Detalhes em [docs/ASSINATURA.md](docs/ASSINATURA.md).
 
 ## Licença
 

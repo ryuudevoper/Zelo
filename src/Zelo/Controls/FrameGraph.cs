@@ -36,7 +36,7 @@ public class FrameGraph : FrameworkElement
             if (ms > scale) continue;
             double y = Math.Round(Y(ms)) + 0.5;
             dc.DrawLine(new Pen(Grid, 1) { DashStyle = DashStyles.Dash }, new Point(0, y), new Point(w, y));
-            dc.DrawText(new FormattedText(text, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, Face, 11, Label, dpi),
+            dc.DrawText(new FormattedText(Zelo.Core.Loc.T(text), CultureInfo.CurrentCulture, FlowDirection.LeftToRight, Face, 11, Label, dpi),
                 new Point(6, y - 15));
         }
         if (_values.Length < 2) return;

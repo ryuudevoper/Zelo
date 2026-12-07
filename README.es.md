@@ -32,9 +32,7 @@
 
 Zelo muestra lo que hay dentro del PC, revisa la salud de cada pieza, descubre por qué se colgó, mide los FPS en juegos, actualiza controladores y programas, limpia lo que sobra y aplica ajustes que se pueden deshacer. Cada elemento dice qué se encontró, por qué importa y qué hacer.
 
-Código abierto (MIT), sin cuenta, sin anuncios y sin recopilar datos.
-
-> Por ahora la aplicación está en portugués de Brasil.
+Código abierto (MIT), sin cuenta, sin anuncios y sin recopilar datos. En español, inglés y portugués, con un icono junto al reloj que muestra las temperaturas.
 
 <table>
 <tr>
@@ -54,7 +52,7 @@ Código abierto (MIT), sin cuenta, sin anuncios y sin recopilar datos.
 | Página | Qué incluye |
 |---|---|
 | **Visión general** | Procesador, placa base, BIOS, RAM módulo por módulo, tarjeta gráfica, monitores, discos, particiones y red. Exporta un informe en HTML. |
-| **Salud** | Discos (SMART, desgaste, temperatura, errores), espacio libre, batería, antivirus, apagados inesperados, pantallas azules, errores de hardware (WHEA), temperaturas, RAM sin XMP/EXPO, monitores por debajo de su frecuencia máxima, dispositivos con fallos, TRIM y Windows desactualizado. |
+| **Salud** | Discos (SMART, desgaste, temperatura, errores), espacio libre, batería, antivirus, apagados inesperados, pantallas azules, errores de hardware (WHEA), temperaturas, RAM sin XMP/EXPO, monitores por debajo de su frecuencia máxima, dispositivos con fallos, TRIM, Windows desactualizado, vida útil del SSD (cuánto de la escritura prevista ya se usó y cuánto queda al mismo ritmo) y controlador de vídeo antiguo, con el enlace oficial del fabricante. |
 | **Fallos** | Línea de tiempo de 90 días con pantallas azules, apagados, errores de hardware y de disco y reinicios del controlador de vídeo. Lee los minidumps de las pantallas azules y señala el controlador sospechoso, con el código explicado. |
 | **Sensores** | Temperatura, uso, frecuencias, ventiladores y consumo en tiempo real, con mínimo y máximo. |
 | **Historial** | Temperatura y uso de las últimas 24 horas, 7 o 30 días. Avisa cuando el procesador o la tarjeta gráfica se calientan demasiado, cuando el disco del sistema se llena o cuando Windows marca un disco en riesgo. Puede vigilar con Zelo cerrado. |
@@ -62,6 +60,7 @@ Código abierto (MIT), sin cuenta, sin anuncios y sin recopilar datos.
 | **Benchmark** | Procesador, memoria y disco con historial, y prueba de estabilidad que se detiene sola por temperatura. |
 | **Red** | Ping, variación y pérdida hasta el router, internet y un servidor elegido, con diagnóstico de dónde está el problema. Muestra cuánto descarga y envía cada programa. Compara servidores DNS. |
 | **Seguridad** | Defender, protección contra alteraciones, firewall, Arranque seguro, TPM, BitLocker, UAC, integridad de memoria, SmartScreen, Escritorio remoto, SMB 1.0 y cuentas de administrador. Lista qué programas usaron la cámara, el micrófono y la ubicación. |
+| **Programas sospechosos** | Tareas programadas, servicios, programas de inicio y abiertos, y extensiones de los navegadores, con el motivo de cada alerta: sin firma digital, ejecutándose desde una carpeta temporal, comando oculto, extensión con acceso a todos los sitios. La consulta en VirusTotal envía solo el código del archivo, nunca el archivo. |
 | **Energía y batería** | Desgaste, ciclos, autonomía y capacidad a lo largo del tiempo. Qué despertó el PC, qué dispositivos pueden despertarlo (con opción de bloquear y permitir) y qué impide la suspensión. |
 
 ### Mantenimiento y optimización
@@ -72,10 +71,11 @@ Código abierto (MIT), sin cuenta, sin anuncios y sin recopilar datos.
 | **Programas** | Actualizar e instalar con winget, lista de instalados con fecha de último uso y desinstalación. |
 | **Limpieza** | Temporales, cachés, caché de navegadores (sin tocar contraseñas ni historial), instaladores olvidados, Windows Update, shaders, Papelera, restos de programas, archivos grandes sin uso y duplicados. |
 | **Espacio en disco** | Mapa en bloques de lo que ocupa espacio, carpeta por carpeta, con lista navegable por teclado. |
-| **Herramientas** | SFC y DISM con progreso y resultado explicado, copia y restauración de controladores, y pruebas de pantalla (píxeles muertos), teclado, ratón (frecuencia real en Hz y botones), sonido (izquierda y derecha) y micrófono. |
+| **Herramientas** | SFC y DISM con progreso y resultado explicado, copia y restauración de controladores, y pruebas de pantalla (píxeles muertos), teclado, ratón (frecuencia real en Hz y botones), sonido (izquierda y derecha) y micrófono. Kit de formateo: guarda en una carpeta la lista de programas de winget, los controladores, los ajustes y las preferencias, y reinstala todo después de formatear. |
 | **Optimizaciones** | 22 ajustes separados en Seguro, Moderado y Arriesgado, cada uno con su beneficio y efecto secundario. Todos se pueden deshacer. |
 | **Inicio** | Lo que se abre con Windows y entradas rotas de programas ya eliminados. |
 | **Ventiladores** | Curvas por temperatura con límites de seguridad y vuelta al modo automático al cerrar. |
+| **Centro de cambios** | Todo lo que Zelo cambió y sigue vigente (ajustes, inicio, tareas, dispositivos que ya no despiertan el PC, programaciones), con deshacer uno por uno o todo a la vez. |
 
 ## Lo que no hace, a propósito
 
@@ -141,6 +141,10 @@ dotnet run --project src/Zelo
 ## Contribuir
 
 Los errores y las ideas son bienvenidos desde la página **Enviar feedback** dentro de la aplicación o en las [issues](https://github.com/ryuudevoper/Zelo/issues). Lee [CONTRIBUTING.md](CONTRIBUTING.md) antes de abrir un pull request y [SECURITY.md](SECURITY.md) para problemas de seguridad.
+
+## Firma de código
+
+Firma gratuita proporcionada por [SignPath.io](https://about.signpath.io), certificado de [SignPath Foundation](https://signpath.org). Solo se firman archivos compilados por GitHub Actions a partir de este repositorio, con aprobación del mantenedor. Zelo no transfiere información a otros sistemas de la red salvo cuando la persona lo pide. Detalles en [docs/ASSINATURA.md](docs/ASSINATURA.md).
 
 ## Licencia
 

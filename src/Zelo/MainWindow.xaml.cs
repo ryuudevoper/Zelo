@@ -36,6 +36,7 @@ public partial class MainWindow : Window
             Go("overview");
             GameProfiles.StartWatching();
             StartHistory();
+            if (!Snapshot.On) Tray.Init(this);
             if (AppSettings.Current.AutoUpdateCheck && Updater.ManagedBy == null && (DateTime.Now - AppSettings.Current.LastUpdateCheck).TotalHours > 24 && !Snapshot.On)
                 _ = AboutPage.CheckUpdates(null);
         };
@@ -57,6 +58,7 @@ public partial class MainWindow : Window
             try
             {
                 var s = await Watch.TakeAsync();
+                Tray.Update(s.CpuTemp, s.GpuTemp);
                 await Task.Run(() => Watch.Append(s));
                 foreach (var (title, body) in await Task.Run(() => Watch.Check(s, includeDiskHealth: false)))
                     new NoticeWindow(title, body).Show();
@@ -120,6 +122,8 @@ public partial class MainWindow : Window
                 "disk" => new DiskPage(),
                 "tools" => new ToolsPage(),
                 "feedback" => new FeedbackPage(),
+                "suspects" => new SuspectsPage(),
+                "changes" => new ChangesPage(),
                 _ => new AboutPage(),
             };
             _pages[tag] = page;

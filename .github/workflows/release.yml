@@ -14,6 +14,8 @@ permissions:
 jobs:
   build:
     runs-on: windows-latest
+    env:
+      SIGNPATH_API_TOKEN: ${{ secrets.SIGNPATH_API_TOKEN }}
     steps:
       - uses: actions/checkout@v5
 
@@ -28,7 +30,6 @@ jobs:
           echo "ZELO_VERSION=$v" >> $env:GITHUB_ENV
 
       - name: Gerar executáveis
-        if: env.ZELO_VERSION != ''
         shell: pwsh
         run: |
           $v = $env:ZELO_VERSION
@@ -39,12 +40,51 @@ jobs:
           # Leve: precisa do .NET 10 Desktop Runtime instalado.
           dotnet publish src/Zelo -c Release -r win-x64 --self-contained false `
             -p:PublishSingleFile=true -p:Version=$v -o out/leve
+          Remove-Item out/completo/*.pdb, out/leve/*.pdb -ErrorAction SilentlyContinue
+
+      # Assinatura de código pela SignPath Foundation (gratuita para código aberto).
+      # Só roda quando o segredo SIGNPATH_API_TOKEN e a variável SIGNPATH_ORGANIZATION_ID existem no repositório.
+      # Sem eles a Release sai como antes, sem assinatura. Passo a passo em docs/ASSINATURA.md.
+      - name: Enviar executáveis para assinar
+        id: exe-unsigned
+        if: env.SIGNPATH_API_TOKEN != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: zelo-executaveis-nao-assinados
+          path: |
+            out/completo/Zelo.exe
+            out/leve/Zelo.exe
+
+      - name: Assinar executáveis
+        if: env.SIGNPATH_API_TOKEN != ''
+        uses: signpath/github-action-submit-signing-request@v1
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: zelo
+          signing-policy-slug: release-signing
+          artifact-configuration-slug: executaveis
+          github-artifact-id: ${{ steps.exe-unsigned.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: out/assinado
+
+      - name: Usar os executáveis assinados
+        if: env.SIGNPATH_API_TOKEN != ''
+        shell: pwsh
+        run: |
+          Copy-Item out/assinado/completo/Zelo.exe out/completo/Zelo.exe -Force
+          Copy-Item out/assinado/leve/Zelo.exe out/leve/Zelo.exe -Force
+          Get-AuthenticodeSignature out/completo/Zelo.exe | Format-List Status, SignerCertificate
+
+      - name: Montar arquivos
+        shell: pwsh
+        run: |
+          $v = $env:ZELO_VERSION
           New-Item -ItemType Directory dist -Force | Out-Null
           Copy-Item out/completo/Zelo.exe "dist/Zelo-$v-win-x64.exe"
           Compress-Archive out/leve/* "dist/Zelo-$v-win-x64-leve.zip"
 
       - name: Gerar instalador
-        if: env.ZELO_VERSION != ''
         shell: pwsh
         run: |
           choco install innosetup -y --no-progress | Out-Null
@@ -52,8 +92,28 @@ jobs:
           & $iscc "/DAppVersion=$env:ZELO_VERSION" "/DSourceExe=$PWD\out\completo\Zelo.exe" installer\Zelo.iss
           if ($LASTEXITCODE -ne 0) { throw "Inno Setup falhou" }
 
+      - name: Enviar instalador para assinar
+        id: setup-unsigned
+        if: env.SIGNPATH_API_TOKEN != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: zelo-instalador-nao-assinado
+          path: dist/Zelo-${{ env.ZELO_VERSION }}-setup.exe
+
+      - name: Assinar instalador
+        if: env.SIGNPATH_API_TOKEN != ''
+        uses: signpath/github-action-submit-signing-request@v1
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: zelo
+          signing-policy-slug: release-signing
+          artifact-configuration-slug: instalador
+          github-artifact-id: ${{ steps.setup-unsigned.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: dist
+
       - name: Hashes
-        if: env.ZELO_VERSION != ''
         shell: pwsh
         run: |
           Get-ChildItem dist | Where-Object Name -ne 'SHA256SUMS.txt' | ForEach-Object {

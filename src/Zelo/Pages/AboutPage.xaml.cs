@@ -12,6 +12,36 @@ public partial class AboutPage : UserControl
         Header.Subtitle = $"Preferências do app, privacidade e informações. Versão {Ui.Version}, Windows 10 e 11 (64 bits).";
         ShowAnim();
         Loaded += async (_, _) => await ShowMaintenance();
+        TraySwitch.IsChecked = AppSettings.Current.TrayIcon;
+        CloseTraySwitch.IsChecked = AppSettings.Current.CloseToTray;
+        _langLoading = true;
+        LangBox.ItemsSource = Loc.Choices.Select(c => c.Name).ToList();
+        LangBox.SelectedIndex = Math.Max(0, Array.FindIndex(Loc.Choices, c => c.Code == AppSettings.Current.Language));
+        _langLoading = false;
+    }
+
+    bool _langLoading;
+
+    void Lang_Changed(object sender, SelectionChangedEventArgs e)
+    {
+        if (_langLoading || LangBox.SelectedIndex < 0) return;
+        AppSettings.Current.Language = Loc.Choices[LangBox.SelectedIndex].Code;
+        AppSettings.Current.Save();
+        LangNote.Text = "Vale ao abrir o Zelo de novo.";
+    }
+
+    void Tray_Click(object sender, RoutedEventArgs e)
+    {
+        AppSettings.Current.TrayIcon = TraySwitch.IsChecked == true;
+        AppSettings.Current.Save();
+        if (!AppSettings.Current.TrayIcon) Tray.Remove();
+        else if (Window.GetWindow(this) is { } w) Tray.Init(w);
+    }
+
+    void CloseTray_Click(object sender, RoutedEventArgs e)
+    {
+        AppSettings.Current.CloseToTray = CloseTraySwitch.IsChecked == true;
+        AppSettings.Current.Save();
     }
 
     // ---------- Atualizações ----------

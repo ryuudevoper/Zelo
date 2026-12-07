@@ -32,9 +32,7 @@
 
 Zelo shows what is inside your PC, checks the health of each part, finds out why it crashed, measures FPS in games, updates drivers and apps, cleans up leftovers and applies tweaks that can be undone. Every item tells you what was found, why it matters and what to do about it.
 
-Open source (MIT), no account, no ads, no data collection.
-
-> The app itself is in Brazilian Portuguese for now.
+Open source (MIT), no account, no ads, no data collection. In English, Portuguese and Spanish, with a tray icon next to the clock that shows temperatures.
 
 <table>
 <tr>
@@ -54,7 +52,7 @@ Open source (MIT), no account, no ads, no data collection.
 | Page | What it covers |
 |---|---|
 | **Overview** | CPU, motherboard, BIOS, RAM stick by stick, GPU, monitors, disks, partitions and network. Exports an HTML report. |
-| **Health** | Disks (SMART, wear, temperature, errors), free space, battery, antivirus, unexpected shutdowns, blue screens, hardware errors (WHEA), temperatures, RAM without XMP/EXPO, monitors below their maximum refresh rate, faulty devices, TRIM and outdated Windows. |
+| **Health** | Disks (SMART, wear, temperature, errors), free space, battery, antivirus, unexpected shutdowns, blue screens, hardware errors (WHEA), temperatures, RAM without XMP/EXPO, monitors below their maximum refresh rate, faulty devices, TRIM, outdated Windows, SSD lifespan (how much of the rated writes is used and how much is left at the same pace) and old graphics drivers, with the vendor's official link. |
 | **Crashes** | A 90-day timeline of blue screens, shutdowns, hardware and disk errors and GPU driver resets. Reads the blue screen minidumps and points to the likely driver, with the stop code explained. |
 | **Sensors** | Live temperature, load, clocks, fans and power, with minimum and maximum. |
 | **History** | Temperature and load for the last 24 hours, 7 or 30 days. Shows a notification when the CPU or GPU runs too hot, the system drive fills up or Windows flags a disk at risk. Can keep watching with Zelo closed. |
@@ -62,6 +60,7 @@ Open source (MIT), no account, no ads, no data collection.
 | **Benchmark** | CPU, memory and disk with history, plus a stability test that stops on its own if temperatures get too high. |
 | **Network** | Ping, jitter and packet loss to the router, the internet and a server of your choice, with a diagnosis of where the problem is. Shows how much each app is downloading and uploading. Compares DNS servers. |
 | **Security** | Defender, tamper protection, firewall, Secure Boot, TPM, BitLocker, UAC, memory integrity, SmartScreen, Remote Desktop, SMB 1.0 and administrator accounts. Lists which apps used the camera, microphone and location. |
+| **Suspicious programs** | Scheduled tasks, services, startup and running programs, and browser extensions, with the reason for each alert: no digital signature, running from a temp folder, hidden command, extension with access to every website. VirusTotal lookups send only the file hash, never the file. |
 | **Power and battery** | Wear, cycles, runtime and capacity over time. What woke the PC, which devices can wake it (with block and allow) and what is preventing sleep. |
 
 ### Maintenance and tuning
@@ -72,10 +71,11 @@ Open source (MIT), no account, no ads, no data collection.
 | **Apps** | Update and install through winget, installed apps with last-used date, and uninstall. |
 | **Cleanup** | Temp files, caches, browser caches (passwords and history untouched), leftover installers, Windows Update files, shader caches, Recycle Bin, app leftovers, large stale files and duplicates. |
 | **Disk space** | A treemap of what takes up space, folder by folder, with a keyboard-friendly list. |
-| **Tools** | SFC and DISM with progress and an explained result, driver backup and restore, and tests for the screen (dead pixels), keyboard, mouse (real polling rate and buttons), speakers (left and right) and microphone. |
+| **Tools** | SFC and DISM with progress and an explained result, driver backup and restore, and tests for the screen (dead pixels), keyboard, mouse (real polling rate and buttons), speakers (left and right) and microphone. Reinstall kit: saves the winget app list, drivers, tweaks and preferences to a folder and reinstalls everything after a clean install. |
 | **Tweaks** | 22 tweaks grouped as Safe, Moderate and Risky, each with its benefit and side effect. All of them can be undone. |
 | **Startup** | What starts with Windows, and broken entries left by removed apps. |
 | **Fans** | Temperature curves with safety limits, back to automatic on exit. |
+| **Change center** | Everything Zelo changed that is still in effect (tweaks, startup, tasks, devices that no longer wake the PC, schedules), with undo one by one or all at once. |
 
 ## What it does not do, on purpose
 
@@ -141,6 +141,10 @@ dotnet run --project src/Zelo
 ## Contributing
 
 Bug reports and ideas are welcome through the **Enviar feedback** page inside the app or through [issues](https://github.com/ryuudevoper/Zelo/issues). Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request, and [SECURITY.md](SECURITY.md) for security issues.
+
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org). Only files built by GitHub Actions from this repository are signed, after approval by the maintainer. Zelo does not transfer any information to other networked systems unless specifically requested by the user. Details in [docs/ASSINATURA.md](docs/ASSINATURA.md).
 
 ## License
 

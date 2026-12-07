@@ -10,11 +10,16 @@ public partial class App : Application
 {
     protected override void OnStartup(StartupEventArgs e)
     {
-        var pt = new CultureInfo("pt-BR");
-        CultureInfo.DefaultThreadCurrentCulture = pt;
-        CultureInfo.DefaultThreadCurrentUICulture = pt;
+        // Idioma: o das Configurações (padrão: o do Windows). Em inglês ou espanhol, Loc troca os textos na tela.
+        Loc.Init(AppSettings.Current.Language);
+        var culture = Loc.Culture;
+        CultureInfo.DefaultThreadCurrentCulture = culture;
+        CultureInfo.DefaultThreadCurrentUICulture = culture;
+        Thread.CurrentThread.CurrentCulture = culture;
+        Thread.CurrentThread.CurrentUICulture = culture;
         FrameworkElement.LanguageProperty.OverrideMetadata(typeof(FrameworkElement),
-            new FrameworkPropertyMetadata(System.Windows.Markup.XmlLanguage.GetLanguage(pt.IetfLanguageTag)));
+            new FrameworkPropertyMetadata(System.Windows.Markup.XmlLanguage.GetLanguage(culture.IetfLanguageTag)));
+        Loc.Install();
 
         DispatcherUnhandledException += OnUiError;
         TaskScheduler.UnobservedTaskException += (_, a) => { Log.Write("Erro em tarefa: " + a.Exception); a.SetObserved(); };
@@ -151,7 +156,7 @@ public partial class App : Application
     /// <summary>Modo de capturas: passa por todas as páginas, salva cada uma e fecha o app.</summary>
     async Task CapturePages(MainWindow main)
     {
-        foreach (var page in new[] { "overview", "health", "crashes", "sensors", "history", "games", "network", "security", "power", "fans", "drivers", "apps", "clean", "disk", "tools", "tweaks", "startup", "bench", "feedback", "settings" })
+        foreach (var page in new[] { "overview", "health", "crashes", "sensors", "history", "games", "network", "security", "suspects", "power", "fans", "drivers", "apps", "clean", "disk", "tools", "tweaks", "startup", "bench", "changes", "feedback", "settings" })
         {
             Zelo.MainWindow.Go(page);
             await Task.Delay(page is "overview" or "sensors" or "tweaks" or "startup" or "drivers" or "security" or "power" ? 5000 : 1500);
@@ -172,13 +177,16 @@ public partial class App : Application
         FanControl.ReleaseAll(); // ventoinhas de volta ao automático
         FrameMonitor.Shared.Stop();
         SensorHub.Close();
+        Tray.Remove();
         base.OnExit(e);
     }
 
     static void OnUiError(object sender, DispatcherUnhandledExceptionEventArgs e)
     {
         Log.Write("Erro não tratado: " + e.Exception);
-        MessageBox.Show("Algo deu errado:\n\n" + e.Exception.Message + "\n\nOs detalhes ficaram no arquivo de registro (página Sobre).",
+        e.Handled = true;
+        if (Snapshot.On) return; // capturas de teste rodam fora da tela: só registra, sem janela de erro
+        MessageBox.Show(Loc.T("Algo deu errado:") + "\n\n" + e.Exception.Message + "\n\n" + Loc.T("Os detalhes ficaram no arquivo de registro (página Configurações)."),
             "Zelo", MessageBoxButton.OK, MessageBoxImage.Error);
         e.Handled = true;
     }

@@ -158,10 +158,10 @@ public static class Cleaner
         new()
         {
             Name = "Despejos de memória (telas azuis)", Risk = Risk.Moderado,
-            Description = "Arquivos gravados quando o Windows dá tela azul. Servem para descobrir a causa; apague se o problema já foi resolvido.",
+            Description = "Arquivos gravados quando o Windows dá tela azul. Apaga o despejo grande (MEMORY.DMP) e os pequenos com mais de 90 dias; os recentes ficam, porque a página Falhas usa para apontar o driver culpado.",
             Targets =
             [
-                new(Path.Combine(Win, "Minidump")),
+                new(Path.Combine(Win, "Minidump"), "*", true, 90),
                 new(Win, "MEMORY.DMP", false),
                 new(Path.Combine(Win, "LiveKernelReports"), "*.dmp"),
             ],

@@ -69,7 +69,7 @@ public partial class HealthPage : UserControl
         var glyph = (string)new LevelGlyphConverter().Convert(level, typeof(string), null!, null!);
         var row = new StackPanel { Orientation = Orientation.Horizontal };
         row.Children.Add(new TextBlock { Text = glyph, Style = (Style)FindResource("Icon"), FontSize = 13, Foreground = brush, Margin = new Thickness(0, 0, 7, 0) });
-        row.Children.Add(new TextBlock { Text = $"{n} {label}", FontWeight = FontWeights.SemiBold, FontSize = 13 });
+        row.Children.Add(new TextBlock { Text = $"{n} {Loc.T(label)}", FontWeight = FontWeights.SemiBold, FontSize = 13 });
         Counters.Children.Add(new Border
         {
             Child = row, Padding = new Thickness(10, 6, 12, 6), Margin = new Thickness(0, 0, 8, 0),

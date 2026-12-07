@@ -212,15 +212,15 @@ public static class Ui
         typeof(Ui).Assembly.GetName().Version?.ToString(3) ?? "0.0.0";
 
     public static bool Confirm(string text, string title = "Confirmar") =>
-        MessageBox.Show(text, title, MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) == MessageBoxResult.Yes;
+        MessageBox.Show(Loc.T(text), Loc.T(title), MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) == MessageBoxResult.Yes;
 
     public static void Info(string text, string title = "Zelo") =>
-        MessageBox.Show(text, title, MessageBoxButton.OK, MessageBoxImage.Information);
+        MessageBox.Show(Loc.T(text), title, MessageBoxButton.OK, MessageBoxImage.Information);
 
     public static void Error(string what, Exception e)
     {
         Log.Write($"{what}: {e}");
-        MessageBox.Show($"{what}\n\n{e.Message}", "Zelo", MessageBoxButton.OK, MessageBoxImage.Error);
+        MessageBox.Show($"{Loc.T(what)}\n\n{e.Message}", "Zelo", MessageBoxButton.OK, MessageBoxImage.Error);
     }
 
     /// <summary>Mostra "trabalhando" na página e trava os botões até o using terminar.</summary>

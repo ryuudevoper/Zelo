@@ -4,6 +4,8 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
+    <!-- Só para o ícone da bandeja (NotifyIcon); os tipos do Windows Forms não entram nos usings globais. -->
+    <UseWindowsForms>true</UseWindowsForms>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
@@ -14,7 +16,7 @@
     <DefineConstants Condition="'$(SemAdmin)' == 'true'">$(DefineConstants);SEM_ADMIN</DefineConstants>
     <AssemblyName>Zelo</AssemblyName>
     <RootNamespace>Zelo</RootNamespace>
-    <Version>0.3.1</Version>
+    <Version>0.4.0</Version>
     <Product>Zelo</Product>
     <Description>Diagnóstico, saúde, limpeza e otimização do PC com Windows.</Description>
     <Copyright>Contribuidores do Zelo · Licença MIT</Copyright>
@@ -30,7 +32,13 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Resource Include="Assets/zelo.ico" />
+    <EmbeddedResource Include="Lang\*.json" />
   </ItemGroup>
 
 </Project>

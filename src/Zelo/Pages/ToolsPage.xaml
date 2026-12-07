@@ -38,6 +38,25 @@
 
                 <Border Style="{StaticResource Card}" Margin="0,0,0,12">
                     <StackPanel>
+                        <TextBlock Text="Kit de formatação" Style="{StaticResource H2}"/>
+                        <TextBlock Style="{StaticResource Sub}" Margin="0,0,0,12" Text="Antes de formatar, guarde numa pasta (de preferência num pendrive ou em outro disco) o que dá trabalho refazer. Depois de formatar, instale o Zelo e restaure a partir da mesma pasta. Os programas voltam pelo winget, direto do site de cada fabricante; programas que o winget não conhece ficam de fora."/>
+                        <WrapPanel Margin="0,0,0,10">
+                            <CheckBox x:Name="KitApps" Content="Lista de programas" IsChecked="True" Margin="0,0,18,6"/>
+                            <CheckBox x:Name="KitDrivers" Content="Drivers" IsChecked="True" Margin="0,0,18,6"/>
+                            <CheckBox x:Name="KitTweaks" Content="Ajustes aplicados" IsChecked="True" Margin="0,0,18,6"/>
+                            <CheckBox x:Name="KitSettings" Content="Preferências do Zelo" IsChecked="True" Margin="0,0,18,6"/>
+                        </WrapPanel>
+                        <WrapPanel>
+                            <Button core:Ico.Glyph="&#xE74E;" Content="Guardar kit…" Click="KitExport_Click" Margin="0,0,8,8"/>
+                            <Button core:Ico.Glyph="&#xE777;" Content="Restaurar kit…" Click="KitImport_Click" Margin="0,0,8,8"/>
+                        </WrapPanel>
+                        <TextBlock Style="{StaticResource Sub}" FontSize="12" Text="Ao guardar e restaurar, o winget usa as fontes e instala os pacotes aceitando os termos de cada um, como faria se você instalasse um por um."/>
+                        <TextBlock x:Name="KitResult" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                    <StackPanel>
                         <TextBlock Text="Testes de periféricos" Style="{StaticResource H2}"/>
                         <TextBlock Style="{StaticResource Sub}" Margin="0,0,0,12" Text="Para conferir um aparelho novo, usado ou com defeito. Nada é gravado."/>
                         <WrapPanel>

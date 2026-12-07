@@ -35,6 +35,8 @@ public static class Health
             ("Windows", WindowsVersion),
             ("reinicialização", Restart),
             ("discos", Disks),
+            ("vida útil do SSD", SsdLife),
+            ("driver de vídeo", GpuDriver),
             ("espaço livre", Space),
             ("bateria", Battery),
             ("antivírus", Antivirus),
@@ -159,6 +161,80 @@ public static class Health
                     Level = Severity.Ok, Area = "Discos",
                     Title = $"{name} saudável" + (d.Wear is int ww ? $" (desgaste {ww}%)" : "") + (d.Temperature is int tt ? $", {tt} °C" : ""),
                 });
+        }
+        return Task.CompletedTask;
+    }
+
+    /// <summary>
+    /// Quanto da escrita prevista pelo fabricante o SSD já usou (o próprio SSD informa) e quanto falta no mesmo ritmo.
+    /// O total gravado vem dos sensores, quando o disco informa.
+    /// </summary>
+    static async Task SsdLife(List<Finding> f)
+    {
+        var ssds = HardwareInfo.Disks().Where(d => d.Media == "SSD" && d.Wear is int).ToList();
+        if (ssds.Count == 0) return;
+        Dictionary<string, float> written = [];
+        try
+        {
+            var pc = await SensorHub.UpdateAsync();
+            foreach (var hw in pc.Hardware.Where(h => h.HardwareType == HardwareType.Storage))
+                if (hw.Sensors.FirstOrDefault(s => s.SensorType == SensorType.Data && s.Name.Contains("Written", StringComparison.OrdinalIgnoreCase))?.Value is float gb)
+                    written[hw.Name] = gb;
+        }
+        catch { }
+        foreach (var d in ssds)
+        {
+            int w = d.Wear!.Value;
+            var gb = written.FirstOrDefault(x => x.Key.Contains(d.Name, StringComparison.OrdinalIgnoreCase) || d.Name.Contains(x.Key, StringComparison.OrdinalIgnoreCase)).Value;
+            string wrote = gb > 0 ? $", {Fmt.Bytes(gb * 1024d * 1024 * 1024)} gravados" : "";
+            string rest = "";
+            if (w >= 1 && d.PowerOnHours is long h && h > 100)
+            {
+                double remaining = h * (100.0 - w) / w;
+                rest = $"Usou {w}% em {h:N0} horas ligado. No mesmo ritmo, aguenta mais umas {remaining:N0} horas ligado " +
+                       $"(perto de {remaining / 2920:0} anos usando 8 horas por dia).";
+            }
+            else if (w == 0) rest = "Ainda não usou nem 1% da escrita prevista pelo fabricante.";
+            if (w >= 80) continue; // a verificação de discos já avisa nesse caso
+            f.Add(new Finding
+            {
+                Level = Severity.Ok, Area = "Discos", Title = $"{d.Name}: {w}% da vida útil usada{wrote}",
+                Detail = rest + " A vida útil do SSD é medida pelo total que dá para gravar (TBW); ler não gasta.",
+            });
+        }
+    }
+
+    /// <summary>Driver de vídeo muito antigo: avisa e leva à página oficial do fabricante.</summary>
+    static Task GpuDriver(List<Finding> f)
+    {
+        foreach (var g in HardwareInfo.Gpus())
+        {
+            if (g.DriverDate == DateTime.MinValue || g.Name.Contains("Basic Display", StringComparison.OrdinalIgnoreCase)) continue;
+            var age = DateTime.Now - g.DriverDate;
+            var (url, who) = g.Vendor switch
+            {
+                "NVIDIA" => ("https://www.nvidia.com/pt-br/drivers/", "NVIDIA"),
+                "AMD" => ("https://www.amd.com/pt/support/download/drivers.html", "AMD"),
+                "Intel" => ("https://www.intel.com.br/content/www/br/pt/support/detect.html", "Intel"),
+                _ => ("", ""),
+            };
+            if (age.TotalDays > 365)
+                f.Add(new Finding
+                {
+                    Level = Severity.Atencao, Area = "Drivers", Title = $"Driver de vídeo com {Fmt.Ago(g.DriverDate)} ({g.Name})",
+                    Detail = $"Versão {g.DriverVersion}, de {Fmt.Date(g.DriverDate)}. Drivers novos corrigem travamentos e melhoram o desempenho em jogos recentes.",
+                    Advice = who.Length > 0 ? $"Baixe o mais recente no site da {who}. O Windows Update costuma oferecer uma versão mais antiga." : "Procure o driver mais recente no site do fabricante do PC ou da placa.",
+                    ActionTarget = url.Length > 0 ? url : null, ActionLabel = $"Abrir site da {who}",
+                });
+            else if (age.TotalDays > 180)
+                f.Add(new Finding
+                {
+                    Level = Severity.Dica, Area = "Drivers", Title = $"Driver de vídeo com {Fmt.Ago(g.DriverDate)} ({g.Name})",
+                    Detail = $"Versão {g.DriverVersion}. Se você joga lançamentos, vale conferir se há versão nova.",
+                    ActionTarget = url.Length > 0 ? url : null, ActionLabel = $"Abrir site da {who}",
+                });
+            else
+                f.Add(new Finding { Level = Severity.Ok, Area = "Drivers", Title = $"Driver de vídeo recente ({g.Name}, {Fmt.Date(g.DriverDate)})" });
         }
         return Task.CompletedTask;
     }

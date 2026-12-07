@@ -1,0 +1,42 @@
+<UserControl x:Class="Zelo.Pages.ChangesPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:core="clr-namespace:Zelo.Core"
+             xmlns:c="clr-namespace:Zelo.Controls">
+    <DockPanel>
+        <c:PageHeader DockPanel.Dock="Top" Glyph="&#xE7A7;" Title="Central de mudanças" Subtitle="Tudo o que o Zelo alterou no PC e ainda está valendo, num lugar só. Marque o que quer voltar ao original, ou desfaça tudo de uma vez."/>
+        <WrapPanel x:Name="Actions" DockPanel.Dock="Top" Margin="0,0,0,12">
+            <Button core:Ico.Glyph="&#xE72C;" Content="Atualizar" Click="Refresh_Click" Margin="0,0,8,8"/>
+            <Button core:Ico.Glyph="&#xE7A7;" Content="Desfazer os marcados" Style="{StaticResource Primary}" Click="UndoSel_Click" Margin="0,0,8,8"/>
+            <Button core:Ico.Glyph="&#xE7A7;" Content="Desfazer tudo" Click="UndoAll_Click" Margin="0,0,8,8"/>
+            <Button core:Ico.Glyph="&#xE81C;" Content="Pontos de restauração" Tag="rstrui.exe" Click="Open_Click" Margin="0,0,8,8"/>
+            <Button core:Ico.Glyph="&#xE74D;" Content="Abrir Lixeira" Tag="shell:RecycleBinFolder" Click="Open_Click" Margin="0,0,8,8"/>
+            <Button core:Ico.Glyph="&#xE8A5;" Content="Registro completo" Click="Log_Click" Margin="0,0,8,8"/>
+        </WrapPanel>
+        <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+            <ProgressBar x:Name="Bar" Visibility="Collapsed"/>
+            <TextBlock x:Name="Status" Style="{StaticResource Sub}" Margin="0,6,0,0"/>
+        </StackPanel>
+        <Grid>
+            <TextBlock x:Name="Empty" Style="{StaticResource Sub}" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" Width="460" Visibility="Collapsed"
+                       Text="Nenhuma mudança do Zelo valendo agora. O PC está como o Windows deixou (ou como você mesmo configurou)."/>
+            <DataGrid x:Name="List">
+                <DataGrid.GroupStyle>
+                    <GroupStyle>
+                        <GroupStyle.HeaderTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Margin="8,12,0,4" Foreground="{StaticResource Text}"/>
+                            </DataTemplate>
+                        </GroupStyle.HeaderTemplate>
+                    </GroupStyle>
+                </DataGrid.GroupStyle>
+                <DataGrid.Columns>
+                    <DataGridTemplateColumn Width="40" CellTemplate="{StaticResource PickCell}"/>
+                    <DataGridTextColumn Header="Mudança" Binding="{Binding Title}" Width="2*" ElementStyle="{StaticResource Wrap}"/>
+                    <DataGridTextColumn Header="Detalhe" Binding="{Binding Detail}" Width="1.4*" ElementStyle="{StaticResource Wrap}"/>
+                    <DataGridTextColumn Header="Desfazer" Binding="{Binding UndoText}" Width="150"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+    </DockPanel>
+</UserControl>

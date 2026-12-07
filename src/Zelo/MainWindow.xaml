@@ -67,6 +67,7 @@
                         <ListBoxItem Content="Benchmark" Tag="bench" core:Ico.Glyph="&#xEC4A;"/>
                         <ListBoxItem Content="Rede" Tag="network" core:Ico.Glyph="&#xE701;"/>
                         <ListBoxItem Content="Segurança" Tag="security" core:Ico.Glyph="&#xEA18;"/>
+                        <ListBoxItem Content="Programas suspeitos" Tag="suspects" core:Ico.Glyph="&#xE721;"/>
                         <ListBoxItem Content="Energia e bateria" Tag="power" core:Ico.Glyph="&#xE83F;"/>
                         <ListBoxItem Content="MANUTENÇÃO" Style="{StaticResource NavHeader}"/>
                         <ListBoxItem Content="Drivers" Tag="drivers" core:Ico.Glyph="&#xE964;"/>
@@ -79,6 +80,7 @@
                         <ListBoxItem Content="Inicialização" Tag="startup" core:Ico.Glyph="&#xE7E8;"/>
                         <ListBoxItem Content="Ventoinhas" Tag="fans" core:Ico.Glyph="&#xE9E9;"/>
                         <ListBoxItem Content="APP" Style="{StaticResource NavHeader}"/>
+                        <ListBoxItem Content="Central de mudanças" Tag="changes" core:Ico.Glyph="&#xE7A7;"/>
                         <ListBoxItem Content="Enviar feedback" Tag="feedback" core:Ico.Glyph="&#xED15;"/>
                         <ListBoxItem Content="Configurações" Tag="settings" core:Ico.Glyph="&#xE713;"/>
                     </ListBox>

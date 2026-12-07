@@ -68,7 +68,7 @@ public class HistoryChart : FrameworkElement
         {
             double y = Math.Round(Y(lim)) + 0.5;
             dc.DrawLine(new Pen(LimitBrush, 1) { DashStyle = new DashStyle([2, 3], 0) }, new Point(left, y), new Point(w - 6, y));
-            var t = T($"limite do aviso: {lim:0}{_unit}", LimitBrush);
+            var t = T(Zelo.Core.Loc.T("limite do aviso") + $": {lim:0}{_unit}", LimitBrush);
             dc.DrawText(t, new Point(w - 10 - t.Width, y - t.Height - 1));
         }
 

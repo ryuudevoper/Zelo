@@ -30,6 +30,12 @@ public class AppSettings
     public DateTime LastUpdateCheck { get; set; }
     /// <summary>Guardar uma leitura de sensores por minuto enquanto o Zelo está aberto (fica só no PC).</summary>
     public bool KeepHistory { get; set; } = true;
+    /// <summary>Ícone ao lado do relógio enquanto o Zelo está aberto.</summary>
+    public bool TrayIcon { get; set; } = true;
+    /// <summary>Fechar a janela só esconde o Zelo (o histórico e os avisos continuam).</summary>
+    public bool CloseToTray { get; set; }
+    /// <summary>Idioma: "auto" (o do Windows), "pt-BR", "en" ou "es".</summary>
+    public string Language { get; set; } = "auto";
 
     const string File = "settings.json";
     static AppSettings? _current;
@@ -203,7 +209,7 @@ public static class Chips
         var glyph = (string)new LevelGlyphConverter().Convert(level, typeof(string), null!, null!);
         var row = new System.Windows.Controls.StackPanel { Orientation = System.Windows.Controls.Orientation.Horizontal };
         row.Children.Add(new System.Windows.Controls.TextBlock { Text = glyph, Style = (Style)host.FindResource("Icon"), FontSize = 13, Foreground = brush, Margin = new Thickness(0, 0, 7, 0) });
-        row.Children.Add(new System.Windows.Controls.TextBlock { Text = $"{n} {label}", FontWeight = FontWeights.SemiBold, FontSize = 13 });
+        row.Children.Add(new System.Windows.Controls.TextBlock { Text = $"{n} {Loc.T(label)}", FontWeight = FontWeights.SemiBold, FontSize = 13 });
         host.Children.Add(new System.Windows.Controls.Border
         {
             Child = row, Padding = new Thickness(10, 6, 12, 6), Margin = new Thickness(0, 0, 8, 8),

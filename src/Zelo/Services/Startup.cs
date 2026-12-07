@@ -12,6 +12,8 @@ public class StartupItem : Bindable
     public string Target { get; init; } = "";
     public string Publisher { get; init; } = "";
     public bool Missing { get; init; }
+    /// <summary>Identifica a entrada entre execuções (onde está + nome do valor).</summary>
+    public string Key => $"{Source}|{ValueName}";
 
     bool _enabled;
     public bool Enabled { get => _enabled; set { Set(ref _enabled, value); Raise(nameof(StateText)); } }
@@ -108,6 +110,15 @@ public static class Startup
         catch { return lnk; }
     }
 
+    const string DisabledFile = "inicializacao-desativada.json";
+
+    /// <summary>Entradas que o Zelo desativou e que continuam desativadas.</summary>
+    public static List<StartupItem> DisabledByZelo()
+    {
+        var mine = Store.Load<List<string>>(DisabledFile);
+        return mine.Count == 0 ? [] : List().Where(i => !i.Enabled && mine.Contains(i.Key)).ToList();
+    }
+
     public static void SetEnabled(StartupItem item, bool enabled)
     {
         using var root = RegistryKey.OpenBaseKey(item.Hive, RegistryView.Registry64);
@@ -117,6 +128,11 @@ public static class Startup
         if (!enabled) BitConverter.GetBytes(DateTime.UtcNow.ToFileTimeUtc()).CopyTo(data, 4);
         k.SetValue(item.ValueName, data, RegistryValueKind.Binary);
         item.Enabled = enabled;
+        // Guarda o que o próprio Zelo desativou, para a Central de mudanças.
+        var mine = Store.Load<List<string>>(DisabledFile);
+        mine.RemoveAll(k => k == item.Key);
+        if (!enabled) mine.Add(item.Key);
+        Store.Save(DisabledFile, mine);
         Log.Write($"Inicialização: {(enabled ? "ativado" : "desativado")} \"{item.Name}\" ({item.Source})");
     }
 
