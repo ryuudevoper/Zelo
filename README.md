@@ -28,6 +28,9 @@
 
 <p><b>Português</b> &nbsp;|&nbsp; <a href="README.en.md">English</a> &nbsp;|&nbsp; <a href="README.es.md">Español</a></p>
 
+<br>
+<img src="docs/imagens/zelo-demo.gif" width="860" alt="Animação mostrando o Zelo: diagnóstico, telas e funções">
+
 </div>
 
 ---
