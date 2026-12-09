@@ -12,6 +12,32 @@
             <Button core:Ico.Glyph="&#xE8B7;" Content="Abrir local" Click="Reveal_Click"/>
             <Button core:Ico.Glyph="&#xE74D;" Content="Remover entrada quebrada" Click="Remove_Click"/>
         </StackPanel>
+        <Border DockPanel.Dock="Top" Style="{StaticResource Card}" Margin="0,0,0,12">
+            <StackPanel>
+                <TextBlock Text="Tempo para ligar" Style="{StaticResource H2}"/>
+                <TextBlock x:Name="BootText" Style="{StaticResource Sub}" Text="Lendo o registro do Windows…"/>
+                <ItemsControl x:Name="BootDelays" Margin="0,10,0,0" Focusable="False">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Margin="0,0,0,6">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="2*"/>
+                                    <ColumnDefinition Width="100"/>
+                                    <ColumnDefinition Width="250"/>
+                                    <ColumnDefinition Width="90"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}" Margin="0,0,10,0"/>
+                                <TextBlock Grid.Column="1" Text="{Binding Kind}" Foreground="{StaticResource Muted}"/>
+                                <Border Grid.Column="2" Height="8" CornerRadius="4" Background="{StaticResource Panel2}" VerticalAlignment="Center" ClipToBounds="True">
+                                    <Border HorizontalAlignment="Left" CornerRadius="4" Background="{StaticResource Warn}" Width="{Binding BarWidth}"/>
+                                </Border>
+                                <TextBlock Grid.Column="3" Text="{Binding DelayText}" TextAlignment="Right"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </Border>
         <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
             <ProgressBar x:Name="Bar" Visibility="Collapsed"/>
             <TextBlock x:Name="Status" Style="{StaticResource Sub}" Margin="0,6,0,0"/>

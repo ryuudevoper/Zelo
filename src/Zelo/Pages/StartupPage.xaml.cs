@@ -12,7 +12,23 @@ public partial class StartupPage : UserControl
     public StartupPage()
     {
         InitializeComponent();
-        Loaded += async (_, _) => { if (!_loaded) { _loaded = true; await Load(); } };
+        Loaded += async (_, _) => { if (!_loaded) { _loaded = true; await Task.WhenAll(Load(), LoadBoot()); } };
+    }
+
+    /// <summary>Tempo das últimas inicializações e o que mais atrasou (registro do próprio Windows).</summary>
+    async Task LoadBoot()
+    {
+        var r = await Task.Run(() => Boot.Read(30));
+        BootDelays.ItemsSource = r.Delays;
+        if (r.NoAccess) BootText.Text = "Abra o Zelo como administrador para ver quanto tempo cada inicialização levou.";
+        else if (r.Boots.Count == 0) BootText.Text = "O Windows não registrou nenhuma inicialização nos últimos 30 dias.";
+        else
+        {
+            var last = r.Boots[0];
+            BootText.Text = $"Última: {last.DesktopText} até a área de trabalho e {last.ReadyText} até ficar pronto para uso. " +
+                            $"Média das últimas {Math.Min(5, r.Boots.Count)}: {Fmt.Seconds(r.AverageDesktop ?? 0)}." +
+                            (r.Delays.Count > 0 ? " O que mais atrasou nos últimos 30 dias:" : " Nada atrasou de forma notável nos últimos 30 dias.");
+        }
     }
 
     async Task Load()

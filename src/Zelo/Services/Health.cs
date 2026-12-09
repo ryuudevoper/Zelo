@@ -45,6 +45,9 @@ public static class Health
             ("memória", Memory),
             ("monitores", Monitors),
             ("saída de vídeo", VideoOutput),
+            ("conexão da placa de vídeo", GpuLink),
+            ("tempo de inicialização", BootTime),
+            ("temperatura em repouso", IdleTrend),
             ("dispositivos", Devices),
             ("TRIM do SSD", Trim),
             ("Windows Update", UpdateAge),
@@ -537,6 +540,65 @@ public static class Health
         !IsDedicatedGpu(name) && System.Text.RegularExpressions.Regex.IsMatch(name,
             @"Intel.*(UHD|HD Graphics|Iris|\(R\) Graphics|Arc\(TM\) Graphics)|Radeon\s*(\(TM\)\s*)?(Vega\s*\d*\s*)?Graphics|Radeon\s*\d{3}M",
             System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+
+    /// <summary>
+    /// Placa usando menos linhas do PCI Express do que aceita. Placas com um comutador PCIe interno
+    /// (AMD Radeon recentes, Intel Arc) informam só a ligação interna, então ficam de fora para não errar.
+    /// </summary>
+    public static bool LinkProblem(Native.PciLink l) => l.Width < l.MaxWidth && !l.BehindOwnSwitch;
+
+    static Task GpuLink(List<Finding> f)
+    {
+        foreach (var g in Sys.Wmi("SELECT Name,PNPDeviceID FROM Win32_VideoController"))
+        {
+            string name = g.S("Name"), id = g.S("PNPDeviceID");
+            if (!IsDedicatedGpu(name) || !id.StartsWith(@"PCI\", StringComparison.OrdinalIgnoreCase)) continue;
+            if (Native.PciLinkOf(id) is not { } link || !LinkProblem(link)) continue;
+            bool bad = link.Width <= 4;
+            f.Add(new Finding
+            {
+                Level = bad ? Severity.Atencao : Severity.Dica, Area = "Placa de vídeo",
+                Title = $"{name} usando {link.Width} de {link.MaxWidth} linhas do PCI Express",
+                Detail = bad
+                    ? "Com 4 linhas ou menos a placa recebe dados bem mais devagar, e a perda nos jogos pode passar de 10%."
+                    : "Com menos linhas a placa recebe dados mais devagar. Com 8 linhas a perda costuma ser pequena, de poucos por cento.",
+                Advice = "Confira se a placa está no primeiro slot grande, o mais perto do processador, e bem encaixada. Algumas placas-mãe dividem as linhas quando há um SSD M.2 ou outra placa em certos slots: o manual mostra quais.",
+            });
+        }
+        return Task.CompletedTask;
+    }
+
+    /// <summary>Inicialização lenta, com o que mais atrasou. O registro só pode ser lido como administrador.</summary>
+    static Task BootTime(List<Finding> f) => Task.Run(() =>
+    {
+        var r = Boot.Read(30);
+        if (r.AverageDesktop is not double avg || avg <= 60) return;
+        var top = r.Delays.FirstOrDefault();
+        f.Add(new Finding
+        {
+            Level = Severity.Atencao, Area = "Inicialização",
+            Title = $"O PC leva em média {Fmt.Seconds(avg)} para chegar à área de trabalho",
+            Detail = top != null
+                ? $"Num PC com SSD o normal é menos de 30 s. O que mais atrasou nos últimos 30 dias: {top.Name} ({Loc.T(top.Kind).ToLowerInvariant()}), {Fmt.Seconds(top.DelaySec)} no total."
+                : "Num PC com SSD o normal é menos de 30 s.",
+            Advice = "Na página Inicialização estão o tempo de cada inicialização e o que atrasou. Desative o que não precisa abrir junto com o Windows.",
+            ActionTarget = "page:startup", ActionLabel = "Abrir Inicialização",
+        });
+    });
+
+    /// <summary>Temperatura em repouso subindo com os meses: poeira, pasta térmica seca ou ventoinha fraca.</summary>
+    static Task IdleTrend(List<Finding> f) => Task.Run(() =>
+    {
+        foreach (var (part, before, now, since) in Trend.Rises(Trend.Update(), DateTime.Today))
+            f.Add(new Finding
+            {
+                Level = Severity.Atencao, Area = "Temperatura",
+                Title = $"{Loc.T(part)} esquenta {now - before:0} °C a mais parado do que em {since.ToString("MMMM", Loc.Culture)}",
+                Detail = $"Em repouso estava perto de {before:0} °C e agora fica perto de {now:0} °C. Quando isso acontece aos poucos, a causa costuma ser poeira, pasta térmica seca ou ventoinha fraca. O calor do ambiente também pesa: no verão é normal subir alguns graus.",
+                Advice = "Limpe a poeira do gabinete, das ventoinhas e dos dissipadores com o PC desligado. Se não melhorar, troque a pasta térmica ou veja se alguma ventoinha parou na página Ventoinhas.",
+                ActionTarget = "page:history", ActionLabel = "Abrir Histórico",
+            });
+    });
 
     /// <summary>Monitor ligado na saída da placa-mãe num PC de mesa que tem placa de vídeo dedicada.</summary>
     static Task VideoOutput(List<Finding> f)

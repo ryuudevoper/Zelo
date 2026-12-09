@@ -73,7 +73,11 @@ public static class Watch
         {
             Directory.CreateDirectory(Dir);
             var file = Path.Combine(Dir, s.Time.ToString("yyyy-MM-dd") + ".csv");
-            if (!File.Exists(file)) File.WriteAllText(file, "hora;cpu_temp;gpu_temp;cpu_uso;gpu_uso;ram_uso;livre_sistema\n");
+            if (!File.Exists(file))
+            {
+                File.WriteAllText(file, "hora;cpu_temp;gpu_temp;cpu_uso;gpu_uso;ram_uso;livre_sistema\n");
+                Trend.Update(); // dia novo: guarda o resumo dos dias anteriores antes que o histórico de 30 dias os apague
+            }
             static string F(float? v) => v is float x ? x.ToString("0.#", Inv) : "";
             File.AppendAllText(file, $"{s.Time:HH:mm:ss};{F(s.CpuTemp)};{F(s.GpuTemp)};{F(s.CpuLoad)};{F(s.GpuLoad)};{F(s.RamPct)};{F(s.SysFreePct)}\n");
             foreach (var old in Directory.GetFiles(Dir, "*.csv"))

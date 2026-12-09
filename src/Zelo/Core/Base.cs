@@ -94,6 +94,13 @@ public static class Fmt
     public static string Span(TimeSpan d) =>
         d.TotalDays >= 1 ? $"{(int)d.TotalDays} d {d.Hours} h" : $"{d.Hours} h {d.Minutes} min";
 
+    /// <summary>"42 s" ou "1 min 10 s".</summary>
+    public static string Seconds(double s)
+    {
+        int t = (int)Math.Round(s);
+        return t < 60 ? $"{t} s" : t % 60 == 0 ? $"{t / 60} min" : $"{t / 60} min {t % 60} s";
+    }
+
     public static string Date(DateTime t) => t == DateTime.MinValue || t.Year < 1990 ? "—" : t.ToString("dd/MM/yyyy");
 }
 

@@ -12,7 +12,7 @@ public static class Cli
 {
     static readonly JsonSerializerOptions Json = new() { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping, WriteIndented = true };
 
-    static readonly string[] Commands = ["--ajuda", "--saude", "--falhas", "--seguranca", "--limpar-seguro", "--relatorio", "--backup-drivers"];
+    static readonly string[] Commands = ["--ajuda", "--saude", "--falhas", "--seguranca", "--limpar-seguro", "--relatorio", "--backup-drivers", "--inicializacao"];
 
     public static bool Wants(string[] args) => args.Any(a => Commands.Contains(a, StringComparer.OrdinalIgnoreCase) || a is "-h" or "/?" or "--help");
 
@@ -37,6 +37,24 @@ public static class Cli
                     if (json) Console.WriteLine(JsonSerializer.Serialize(f.Select(x => new { nivel = x.LevelText, area = x.Area, titulo = x.Title, detalhe = x.Detail, conselho = x.Advice }), Json));
                     else foreach (var x in f) Console.WriteLine($"[{x.LevelText}] {x.Area}: {x.Title}{(x.Advice.Length > 0 ? "\n    " + x.Advice : "")}");
                     return f.Any(x => x.Level == Severity.Critico) ? 2 : f.Any(x => x.Level == Severity.Atencao) ? 1 : 0;
+                }
+                case "--inicializacao":
+                {
+                    var r = Boot.Read(30);
+                    if (json) Console.WriteLine(JsonSerializer.Serialize(new
+                    {
+                        sem_acesso = r.NoAccess,
+                        inicializacoes = r.Boots.Select(b => new { quando = b.When, area_de_trabalho_s = Math.Round(b.DesktopSec, 1), pronto_s = Math.Round(b.ReadySec, 1) }),
+                        atrasos = r.Delays.Select(d => new { nome = d.Name, tipo = d.Kind, atraso_s = Math.Round(d.DelaySec, 1), vezes = d.Times }),
+                    }, Json));
+                    else if (r.NoAccess) Console.WriteLine("Precisa de administrador para ler o registro de inicialização.");
+                    else
+                    {
+                        Console.WriteLine($"{r.Boots.Count} inicialização(ões) nos últimos 30 dias.");
+                        foreach (var b in r.Boots.Take(10)) Console.WriteLine($"{b.WhenText}  área de trabalho {b.DesktopText} · pronto {b.ReadyText}");
+                        foreach (var d in r.Delays) Console.WriteLine($"Atraso: {d.Name} ({d.Kind}) {d.DelayText} em {d.Times} vez(es)");
+                    }
+                    return r.NoAccess ? 3 : 0;
                 }
                 case "--seguranca":
                 {
@@ -118,6 +136,7 @@ public static class Cli
           --limpar-seguro           Limpeza só das categorias marcadas como "Seguro".
           --relatorio [arquivo]     Relatório HTML do PC (padrão: na Área de Trabalho).
           --backup-drivers [pasta]  Cópia dos drivers de terceiros (precisa de administrador).
+          --inicializacao [--json]  Tempo das inicializações e o que atrasou (precisa de administrador).
           --ajuda                   Esta lista.
 
         Algumas leituras (temperatura, telas azuis, TPM) só aparecem num terminal de administrador.

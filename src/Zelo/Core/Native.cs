@@ -140,4 +140,55 @@ public static class Native
         }
         return list;
     }
+
+    // ---------- Conexão PCI Express de um dispositivo ----------
+
+    [StructLayout(LayoutKind.Sequential)]
+    struct DEVPROPKEY { public Guid fmtid; public uint pid; }
+
+    [DllImport("cfgmgr32.dll", CharSet = CharSet.Unicode)]
+    static extern int CM_Locate_DevNodeW(out uint devInst, string deviceId, uint flags);
+
+    [DllImport("cfgmgr32.dll", CharSet = CharSet.Unicode)]
+    static extern int CM_Get_DevNode_PropertyW(uint devInst, ref DEVPROPKEY key, out uint type, byte[]? buffer, ref uint size, uint flags);
+
+    static readonly Guid PciKeys = new("3ab22e31-8264-4b4e-9af5-a8d2d8e33e62");
+    static readonly Guid DeviceKeys = new("4340a6c5-93fa-4706-972c-7b648008a5a7");
+
+    static byte[]? Prop(uint dev, Guid fmtid, uint pid)
+    {
+        var key = new DEVPROPKEY { fmtid = fmtid, pid = pid };
+        uint size = 0;
+        CM_Get_DevNode_PropertyW(dev, ref key, out _, null, ref size, 0);
+        if (size == 0) return null;
+        var buf = new byte[size];
+        return CM_Get_DevNode_PropertyW(dev, ref key, out _, buf, ref size, 0) == 0 ? buf : null;
+    }
+
+    static int? PropInt(uint dev, Guid fmtid, uint pid) => Prop(dev, fmtid, pid) is { Length: >= 4 } b ? BitConverter.ToInt32(b, 0) : null;
+    static string PropText(uint dev, Guid fmtid, uint pid) => Prop(dev, fmtid, pid) is { } b ? System.Text.Encoding.Unicode.GetString(b).TrimEnd('\0') : "";
+
+    /// <summary>
+    /// Largura (linhas) e geração atuais e máximas do PCI Express. BehindOwnSwitch: o dispositivo logo acima é do
+    /// mesmo fabricante, ou seja, um comutador PCIe dentro da própria placa (AMD Radeon recentes, Intel Arc); aí os
+    /// números são da ligação interna, não do slot.
+    /// </summary>
+    public record PciLink(int Width, int MaxWidth, int Gen, int MaxGen, bool BehindOwnSwitch);
+
+    static string Vendor(string pnpId)
+    {
+        int i = pnpId.IndexOf("VEN_", StringComparison.OrdinalIgnoreCase);
+        return i >= 0 && pnpId.Length >= i + 8 ? pnpId.Substring(i + 4, 4).ToUpperInvariant() : "";
+    }
+
+    public static PciLink? PciLinkOf(string pnpDeviceId)
+    {
+        if (CM_Locate_DevNodeW(out uint dev, pnpDeviceId, 0) != 0) return null;
+        // DEVPKEY_PciDevice_CurrentLinkSpeed (9), CurrentLinkWidth (10), MaxLinkSpeed (11), MaxLinkWidth (12)
+        int? gen = PropInt(dev, PciKeys, 9), width = PropInt(dev, PciKeys, 10), maxGen = PropInt(dev, PciKeys, 11), maxWidth = PropInt(dev, PciKeys, 12);
+        if (width is not > 0 || maxWidth is not > 0) return null;
+        string parentId = PropText(dev, DeviceKeys, 8); // DEVPKEY_Device_Parent
+        bool own = Vendor(parentId).Length > 0 && Vendor(parentId) == Vendor(pnpDeviceId);
+        return new PciLink(width.Value, maxWidth.Value, gen ?? 0, maxGen ?? 0, own);
+    }
 }
