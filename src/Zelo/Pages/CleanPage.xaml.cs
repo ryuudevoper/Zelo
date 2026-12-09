@@ -238,6 +238,16 @@ public partial class CleanPage : UserControl
             var view = System.Windows.Data.CollectionViewSource.GetDefaultView(_dups);
             view.GroupDescriptions.Clear();
             view.GroupDescriptions.Add(new System.Windows.Data.PropertyGroupDescription(nameof(DupFile.GroupText)));
+            // o estilo de grupo entra só com resultado: definido desde o começo, a tabela vazia some com os títulos das colunas
+            if (DupGrid.GroupStyle.Count == 0)
+            {
+                var header = new FrameworkElementFactory(typeof(TextBlock));
+                header.SetBinding(TextBlock.TextProperty, new System.Windows.Data.Binding("Name"));
+                header.SetValue(TextBlock.FontWeightProperty, FontWeights.SemiBold);
+                header.SetValue(FrameworkElement.MarginProperty, new Thickness(10, 12, 0, 4));
+                header.SetResourceReference(TextBlock.ForegroundProperty, "Muted");
+                DupGrid.GroupStyle.Add(new GroupStyle { HeaderTemplate = new DataTemplate { VisualTree = header } });
+            }
             DupGrid.ItemsSource = view;
             long wasted = _dups.GroupBy(d => d.Group).Sum(g => g.First().Size * (g.Count() - 1));
             Status.Text = _dups.Count == 0 ? "Nenhum arquivo repetido." : $"{_dups.GroupBy(d => d.Group).Count()} grupos de arquivos repetidos, {Fmt.Bytes(wasted)} em cópias.";

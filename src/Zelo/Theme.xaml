@@ -527,6 +527,7 @@
 
     <!-- ============ Abas ============ -->
     <Style TargetType="TabControl">
+        <Setter Property="Foreground" Value="{StaticResource Text}"/>
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="BorderThickness" Value="0"/>
         <Setter Property="Padding" Value="0,14,0,0"/>
@@ -545,6 +546,8 @@
         </Setter>
     </Style>
     <Style TargetType="TabItem">
+        <!-- o conteúdo da aba herda a cor do TabItem; sem isto fica com o preto do tema do Windows e rótulos simples quase somem -->
+        <Setter Property="Foreground" Value="{StaticResource Text}"/>
         <Setter Property="FocusVisualStyle" Value="{StaticResource TabFocus}"/>
         <Setter Property="Template">
             <Setter.Value>

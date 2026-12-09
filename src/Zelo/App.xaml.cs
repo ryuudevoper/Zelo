@@ -153,6 +153,17 @@ public partial class App : Application
         w.ShowInTaskbar = false;
     }
 
+    static T? Find<T>(DependencyObject root) where T : DependencyObject
+    {
+        for (int i = 0; i < System.Windows.Media.VisualTreeHelper.GetChildrenCount(root); i++)
+        {
+            var c = System.Windows.Media.VisualTreeHelper.GetChild(root, i);
+            if (c is T t && (c is not UIElement u || u.IsVisible)) return t;
+            if (Find<T>(c) is { } r) return r;
+        }
+        return null;
+    }
+
     /// <summary>Modo de capturas: passa por todas as páginas, salva cada uma e fecha o app.</summary>
     async Task CapturePages(MainWindow main)
     {
@@ -161,6 +172,17 @@ public partial class App : Application
             Zelo.MainWindow.Go(page);
             await Task.Delay(page is "overview" or "sensors" or "tweaks" or "startup" or "drivers" or "security" or "power" ? 5000 : 1500);
             Snapshot.Save(main, "pagina_" + page);
+            // páginas com abas: uma captura de cada aba
+            if (Find<System.Windows.Controls.TabControl>(main) is { } tabs)
+            {
+                for (int i = 1; i < tabs.Items.Count; i++)
+                {
+                    tabs.SelectedIndex = i;
+                    await Task.Delay(800);
+                    Snapshot.Save(main, $"pagina_{page}_aba{i + 1}");
+                }
+                tabs.SelectedIndex = 0;
+            }
             if (page == "games")
             {
                 OverlayWindow.Toggle();
