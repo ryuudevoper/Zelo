@@ -29,6 +29,7 @@ OutputDir=..\dist
 OutputBaseFilename=Zelo-{#AppVersion}-setup
 SetupIconFile=..\src\Zelo\Assets\zelo.ico
 UninstallDisplayIcon={app}\Zelo.exe
+UninstallDisplayName=Zelo
 WizardStyle=modern
 Compression=lzma2
 SolidCompression=yes
@@ -58,7 +59,8 @@ Filename: "schtasks.exe"; Parameters: "/Delete /F /TN ""Zelo\Manutenção semana
 [Code]
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 begin
-  if CurUninstallStep = usPostUninstall then
+  // Na desinstalação silenciosa (winget, linha de comando) não pergunta e mantém os dados
+  if (CurUninstallStep = usPostUninstall) and not UninstallSilent then
     if MsgBox('Apagar também as configurações, o registro de ações e o histórico do Zelo (pasta %LOCALAPPDATA%\Zelo)?',
               mbConfirmation, MB_YESNO or MB_DEFBUTTON2) = IDYES then
       DelTree(ExpandConstant('{localappdata}\Zelo'), True, True, True);
