@@ -7,7 +7,7 @@ namespace Zelo.Services;
 public record InfoItem(string Label, string Value);
 public record InfoSection(string Title, List<InfoItem> Items);
 
-public record MemModule(long Capacity, int RatedSpeed, int ConfiguredSpeed, string Maker, string Part, int SmbiosType, string Slot);
+public record MemModule(long Capacity, int RatedSpeed, int ConfiguredSpeed, string Maker, string Part, int SmbiosType, string Slot, string Bank = "");
 
 public record DiskInfo(string Name, string Media, string Bus, long Size, string Health,
     int? Temperature, int? Wear, long? PowerOnHours, long? ReadErrors, bool IsSystemDisk);
@@ -131,9 +131,9 @@ public static class HardwareInfo
     }
 
     public static List<MemModule> Memory() =>
-        Sys.Wmi("SELECT Capacity,Speed,ConfiguredClockSpeed,Manufacturer,PartNumber,SMBIOSMemoryType,DeviceLocator FROM Win32_PhysicalMemory")
+        Sys.Wmi("SELECT Capacity,Speed,ConfiguredClockSpeed,Manufacturer,PartNumber,SMBIOSMemoryType,DeviceLocator,BankLabel FROM Win32_PhysicalMemory")
             .Select(m => new MemModule(m.L("Capacity"), (int)m.L("Speed"), (int)m.L("ConfiguredClockSpeed"),
-                m.S("Manufacturer"), m.S("PartNumber"), (int)m.L("SMBIOSMemoryType"), m.S("DeviceLocator")))
+                m.S("Manufacturer"), m.S("PartNumber"), (int)m.L("SMBIOSMemoryType"), m.S("DeviceLocator"), m.S("BankLabel")))
             .ToList();
 
     public static string MemType(int smbios) => smbios switch { 24 => "DDR3", 26 => "DDR4", 34 => "DDR5", 35 => "LPDDR5", 30 => "LPDDR4", _ => "" };

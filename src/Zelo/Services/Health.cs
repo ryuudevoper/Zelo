@@ -1,4 +1,4 @@
-using System.Diagnostics.Eventing.Reader;
+﻿using System.Diagnostics.Eventing.Reader;
 using LibreHardwareMonitor.Hardware;
 using Microsoft.Win32;
 using Zelo.Core;
@@ -44,6 +44,7 @@ public static class Health
             ("temperaturas", Temperatures),
             ("memória", Memory),
             ("monitores", Monitors),
+            ("saída de vídeo", VideoOutput),
             ("dispositivos", Devices),
             ("TRIM do SSD", Trim),
             ("Windows Update", UpdateAge),
@@ -415,18 +416,53 @@ public static class Health
                 Advice = "Aumentar para 16 GB costuma ser a segunda melhoria mais perceptível, depois do SSD.",
             });
 
-        // Velocidade padrão JEDEC costuma indicar que o perfil XMP/EXPO está desligado na BIOS.
+        // Velocidade: a do kit (pelo código do pente ou pelo que o pente informa) contra a que está em uso.
         var first = mods.FirstOrDefault();
-        if (first != null && !HardwareInfo.HasBattery() &&
-            (first.SmbiosType == 26 && first.ConfiguredSpeed is > 0 and <= 2666 ||
-             first.SmbiosType == 34 && first.ConfiguredSpeed is > 0 and <= 4800))
+        bool desktop = !HardwareInfo.HasBattery();
+        if (first != null && desktop && first.ConfiguredSpeed > 0)
+        {
+            int kit = Math.Max(RatedFromPart(first.Part), first.RatedSpeed);
+            string type = HardwareInfo.MemType(first.SmbiosType);
+            if (kit > first.ConfiguredSpeed + 100)
+                f.Add(new Finding
+                {
+                    Level = Severity.Atencao, Area = "Memória",
+                    Title = $"Memória rodando a {first.ConfiguredSpeed} MT/s, mas o kit é de {kit} MT/s",
+                    Detail = $"Pelo código do pente ({first.Maker} {first.Part}), ele foi feito para {kit} MT/s. Na velocidade atual, jogos e programas pesados perdem desempenho à toa.",
+                    Advice = "Ative o perfil XMP (Intel) ou EXPO (AMD) na BIOS. Se o PC ficar instável depois, volte ao padrão. Processadores mais antigos podem limitar a velocidade.",
+                });
+            else if (first.SmbiosType == 26 && first.ConfiguredSpeed <= 2666 || first.SmbiosType == 34 && first.ConfiguredSpeed <= 4800)
+                f.Add(new Finding
+                {
+                    Level = Severity.Dica, Area = "Memória",
+                    Title = $"Memória {type} rodando a {first.ConfiguredSpeed} MT/s",
+                    Detail = $"Essa é a velocidade padrão. Se o seu kit ({first.Maker} {first.Part}) é vendido como mais rápido, o perfil XMP/EXPO está desligado.",
+                    Advice = "Ative XMP (Intel) ou EXPO (AMD) na BIOS. Se o PC ficar instável depois, volte ao padrão.",
+                });
+        }
+
+        // Canais: com um pente só, ou com os dois no mesmo canal, a memória transfere metade do que poderia.
+        var sticks = mods.Where(m => m.SmbiosType is 24 or 26 or 34).ToList();
+        if (sticks.Count == 1)
             f.Add(new Finding
             {
-                Level = Severity.Dica, Area = "Memória",
-                Title = $"Memória {HardwareInfo.MemType(first.SmbiosType)} rodando a {first.ConfiguredSpeed} MT/s",
-                Detail = $"Essa é a velocidade padrão. Se o seu kit ({first.Maker} {first.Part}) é vendido como mais rápido, o perfil XMP/EXPO está desligado.",
-                Advice = "Ative XMP (Intel) ou EXPO (AMD) na BIOS. Se o PC ficar instável depois, volte ao padrão.",
+                Level = Severity.Atencao, Area = "Memória", Title = "Memória em canal único (um pente só)",
+                Detail = "Com dois pentes iguais a memória trabalha em dois canais e transfere quase o dobro. Em jogos e no vídeo integrado a diferença aparece bastante.",
+                Advice = desktop
+                    ? "Coloque um segundo pente igual (mesma capacidade e velocidade). Use os slots que o manual da placa-mãe indica para dois pentes, geralmente A2 e B2."
+                    : "Se o notebook tiver um slot livre, um segundo pente igual (mesma capacidade e velocidade) ativa os dois canais.",
             });
+        else if (sticks.Count >= 2)
+        {
+            var channels = sticks.Select(m => Channel(m.Slot) ?? Channel(m.Bank)).ToList();
+            if (channels.All(c => c != null) && channels.Distinct().Count() == 1)
+                f.Add(new Finding
+                {
+                    Level = Severity.Atencao, Area = "Memória", Title = $"Os {sticks.Count} pentes estão no mesmo canal ({channels[0]})",
+                    Detail = "Assim a memória trabalha em um canal só e transfere metade do que poderia.",
+                    Advice = "Desligue o PC da tomada e mude um dos pentes de slot. O manual da placa-mãe indica os slots para dois pentes, geralmente A2 e B2.",
+                });
+        }
 
         var os = Sys.Wmi("SELECT TotalVisibleMemorySize,FreePhysicalMemory FROM Win32_OperatingSystem").FirstOrDefault();
         if (os != null && os.L("TotalVisibleMemorySize") > 0)
@@ -454,6 +490,68 @@ public static class Health
                 Detail = "Muita gente compra monitor de taxa alta e esquece de ativar no Windows.",
                 Advice = "Em Configurações > Vídeo > Vídeo avançado, escolha a maior taxa de atualização.",
                 ActionTarget = "ms-settings:display-advanced", ActionLabel = "Abrir vídeo avançado",
+            });
+        return Task.CompletedTask;
+    }
+
+    /// <summary>
+    /// Velocidade de fábrica lida do código do pente (ex.: CMK16GX4M2B3200C16, F4-3600C16D, KF432C16BB, BLS8G4D32AESBK).
+    /// 0 quando o código não diz.
+    /// </summary>
+    public static int RatedFromPart(string part)
+    {
+        part = part.Trim().ToUpperInvariant();
+        if (part.Length == 0) return 0;
+        int[] valid = [1600, 1866, 2133, 2400, 2666, 2933, 3000, 3200, 3333, 3466, 3600, 3733, 3866, 4000, 4133, 4266, 4400, 4600, 4800,
+                       5200, 5600, 6000, 6200, 6400, 6600, 6800, 7000, 7200, 7600, 8000, 8200, 8400];
+        var m = System.Text.RegularExpressions.Regex.Match(part, @"(?<!\d)(\d{4})(?:C|CL|HC|J)\d");
+        if (m.Success && valid.Contains(int.Parse(m.Groups[1].Value))) return int.Parse(m.Groups[1].Value);
+        // Kingston Fury e HyperX: KF432C… = DDR4-3200, KF560C… = DDR5-6000
+        m = System.Text.RegularExpressions.Regex.Match(part, @"^(?:KF|HX)[345](\d{2})C");
+        if (m.Success) return FromCode(int.Parse(m.Groups[1].Value));
+        // Crucial Ballistix: BL8G32C16…, BLS8G4D32…
+        m = System.Text.RegularExpressions.Regex.Match(part, @"^BL[A-Z]?\d+G(?:[45]D)?(\d{2})[A-Z]");
+        if (m.Success) return FromCode(int.Parse(m.Groups[1].Value));
+        return 0;
+
+        // código de dois dígitos: 26 = 2666, 32 = 3200, 60 = 6000
+        int FromCode(int code) => valid.FirstOrDefault(v => v / 100 == code);
+    }
+
+    /// <summary>Letra do canal a partir do nome do slot ("ChannelA-DIMM0", "P0 CHANNEL B", "DIMM_A2", "B1"); null se não der para saber.</summary>
+    public static string? Channel(string text)
+    {
+        text = text.Trim().ToUpperInvariant();
+        var m = System.Text.RegularExpressions.Regex.Match(text, @"CHANNEL\s*-?\s*([A-H])\b|CHANNEL([A-H])");
+        if (m.Success) return m.Groups[1].Success ? m.Groups[1].Value : m.Groups[2].Value;
+        m = System.Text.RegularExpressions.Regex.Match(text, @"(?:^|DIMM[_\s-]?)([A-H])[0-3]$");
+        return m.Success ? m.Groups[1].Value : null;
+    }
+
+    public static bool IsDedicatedGpu(string name) =>
+        System.Text.RegularExpressions.Regex.IsMatch(name,
+            @"NVIDIA|GeForce|Quadro|Radeon\s*(RX|Pro|VII|R9|R7|HD\s*\d{4})|Arc\s*\(TM\)\s*[AB]\d|Arc\s*[AB]\d",
+            System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+
+    public static bool IsIntegratedGpu(string name) =>
+        !IsDedicatedGpu(name) && System.Text.RegularExpressions.Regex.IsMatch(name,
+            @"Intel.*(UHD|HD Graphics|Iris|\(R\) Graphics|Arc\(TM\) Graphics)|Radeon\s*(\(TM\)\s*)?(Vega\s*\d*\s*)?Graphics|Radeon\s*\d{3}M",
+            System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+
+    /// <summary>Monitor ligado na saída da placa-mãe num PC de mesa que tem placa de vídeo dedicada.</summary>
+    static Task VideoOutput(List<Finding> f)
+    {
+        if (HardwareInfo.HasBattery()) return Task.CompletedTask; // em notebook a tela interna passa pelo vídeo integrado de propósito
+        var gpus = Sys.Wmi("SELECT Name FROM Win32_VideoController").Select(g => g.S("Name")).ToList();
+        string? dedicated = gpus.FirstOrDefault(IsDedicatedGpu);
+        if (dedicated == null) return Task.CompletedTask;
+        foreach (var m in Native.Displays().Where(d => IsIntegratedGpu(d.Adapter)))
+            f.Add(new Finding
+            {
+                Level = Severity.Atencao, Area = "Monitor",
+                Title = $"{m.Monitor} está ligado na placa-mãe, não na placa de vídeo",
+                Detail = $"A imagem sai pelo vídeo integrado ({m.Adapter}), mais fraco que a {dedicated}. Jogos podem rodar bem pior ou com atraso.",
+                Advice = "Desligue o PC e passe o cabo do monitor para uma saída da placa de vídeo: as entradas na horizontal, mais abaixo na traseira do gabinete.",
             });
         return Task.CompletedTask;
     }

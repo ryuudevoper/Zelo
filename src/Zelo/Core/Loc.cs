@@ -138,7 +138,18 @@ public static class Loc
         {
             if (s is Window w && !(bool)w.GetValue(HookedProperty)) Apply(w, Window.TitleProperty);
         }), true);
+        // Nome lido pelo leitor de tela (Narrador, NVDA) e dica do mouse: traduzidos na primeira vez que o elemento aparece.
+        EventManager.RegisterClassHandler(typeof(FrameworkElement), FrameworkElement.SizeChangedEvent, new SizeChangedEventHandler((s, _) =>
+        {
+            if (s is not FrameworkElement fe || (bool)fe.GetValue(NamedProperty)) return;
+            fe.SetValue(NamedProperty, true);
+            Translate(fe, System.Windows.Automation.AutomationProperties.NameProperty);
+            Translate(fe, System.Windows.Automation.AutomationProperties.HelpTextProperty);
+            if (fe.ToolTip is string) Translate(fe, FrameworkElement.ToolTipProperty);
+        }), true);
     }
+
+    static readonly DependencyProperty NamedProperty = DependencyProperty.RegisterAttached("Named", typeof(bool), typeof(Loc));
 
     static void OnTextBlock(object sender)
     {

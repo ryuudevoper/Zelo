@@ -26,6 +26,7 @@ public partial class MainWindow : Window
         AdminIcon.Foreground = (Brush)FindResource(Sys.IsAdmin ? "Muted" : "Warn");
         AdminText.Text = Sys.IsAdmin ? "Administrador" : "Modo limitado";
         AdminHint.Text = Sys.IsAdmin ? "Acesso completo ao sistema" : "Clique para abrir como administrador";
+        System.Windows.Automation.AutomationProperties.SetName(AdminButton, $"{Loc.T(AdminText.Text)}. {Loc.T(AdminHint.Text)}");
         AdminButton.IsHitTestVisible = !Sys.IsAdmin;
         AdminButton.Focusable = !Sys.IsAdmin;
         Loaded += (_, _) =>

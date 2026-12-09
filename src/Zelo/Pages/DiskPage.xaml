@@ -27,7 +27,7 @@
             </Grid.ColumnDefinitions>
             <Border BorderBrush="{StaticResource Line}" BorderThickness="1" CornerRadius="10" Background="{StaticResource Panel}" Padding="2">
                 <Grid>
-                    <c:Treemap x:Name="Map" ClipToBounds="True"/>
+                    <c:Treemap x:Name="Map" ClipToBounds="True" AutomationProperties.Name="Mapa do disco"/>
                     <TextBlock x:Name="Empty" Style="{StaticResource Sub}" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center" Width="320"
                                Text="Escolha a unidade e clique em &quot;Analisar&quot;. No disco do sistema leva de alguns segundos a poucos minutos."/>
                 </Grid>

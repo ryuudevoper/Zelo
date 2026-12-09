@@ -13,7 +13,7 @@
     <SolidColorBrush x:Key="Line2" Color="#34353B"/>
     <SolidColorBrush x:Key="Text" Color="#E8E8EA"/>
     <SolidColorBrush x:Key="Muted" Color="#9A9BA2"/>
-    <SolidColorBrush x:Key="Faint" Color="#6C6D74"/>
+    <SolidColorBrush x:Key="Faint" Color="#888990"/>
     <SolidColorBrush x:Key="Accent" Color="#8CA3C7"/>
     <SolidColorBrush x:Key="AccentSoft" Color="#252A33"/>
     <SolidColorBrush x:Key="Ok" Color="#7DB592"/>
