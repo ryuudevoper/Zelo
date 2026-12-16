@@ -1,0 +1,11 @@
+<UserControl x:Class="Zelo.Controls.RestoreOption"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Focusable="False">
+    <!-- Ponto de restauração: sempre opcional e desligado por padrão. A escolha fica guardada. -->
+    <StackPanel>
+        <CheckBox x:Name="Box" Content="Criar um ponto de restauração antes (opcional)" Click="Box_Click"/>
+        <TextBlock Style="{StaticResource Sub}" FontSize="12" Margin="28,2,0,0" TextWrapping="Wrap"
+                   Text="Vem desligado: só é criado se você marcar. Ele guarda uma cópia das configurações do Windows para voltar se algo der errado, ocupa espaço no disco e leva até um minuto. Mesmo sem ele, o que o Zelo muda pode ser desfeito na Central de mudanças."/>
+    </StackPanel>
+</UserControl>

@@ -125,6 +125,10 @@ public static class Watch
         if (s.SysFreePct is float f && f < SysFreeLow)
             alerts.Add(("disk", "Disco do sistema quase cheio", $"Só {f:0.#}% livres. O Windows fica lento e atualizações podem falhar. Use a Limpeza ou o Espaço em disco do Zelo."));
 
+        // Avisar antes: o disco do sistema vai encher em até uma semana no ritmo atual.
+        if (s.SysFreePct is float fr && fr >= SysFreeLow && Trend.DiskForecast(Trend.Days(), fr, DateTime.Today) is { DaysLeft: <= 7 } fc)
+            alerts.Add(("diskfill", "O disco do sistema vai encher em breve", $"No ritmo das últimas semanas, ele enche em cerca de {Math.Max(1, fc.DaysLeft)} dia(s). Veja o que está crescendo na página Espaço em disco do Zelo."));
+
         if (includeDiskHealth)
             foreach (var d in Sys.Wmi("SELECT FriendlyName,HealthStatus FROM MSFT_PhysicalDisk", @"root\Microsoft\Windows\Storage"))
             {

@@ -4,8 +4,8 @@ using Zelo.Core;
 
 namespace Zelo.Services;
 
-/// <summary>Temperatura típica em repouso de um dia (mediana das amostras com pouco uso).</summary>
-public record DayIdle(DateTime Day, float? Cpu, float? Gpu);
+/// <summary>Resumo de um dia: temperatura típica em repouso (mediana com pouco uso) e % livre do disco do sistema.</summary>
+public record DayIdle(DateTime Day, float? Cpu, float? Gpu, float? Free = null);
 
 /// <summary>
 /// Tendência da temperatura em repouso ao longo dos meses. O histórico detalhado guarda só 30 dias,
@@ -27,7 +27,8 @@ public static class Trend
         static float? Median(List<float> v) { if (v.Count < MinSamples) return null; v.Sort(); return v[v.Count / 2]; }
         var cpu = list.Where(s => s.CpuTemp is > 0 && s.CpuLoad is < CpuIdleLoad).Select(s => s.CpuTemp!.Value).ToList();
         var gpu = list.Where(s => s.GpuTemp is > 0 && s.GpuLoad is < GpuIdleLoad).Select(s => s.GpuTemp!.Value).ToList();
-        return new DayIdle(day.Date, Median(cpu), Median(gpu));
+        var free = list.Where(s => s.SysFreePct != null).Select(s => s.SysFreePct!.Value).OrderBy(x => x).ToList();
+        return new DayIdle(day.Date, Median(cpu), Median(gpu), free.Count >= 4 ? free[free.Count / 2] : null);
     }
 
     /// <summary>Acrescenta ao resumo os dias completos do histórico que ainda não estão nele.</summary>
@@ -41,17 +42,20 @@ public static class Trend
             var added = all.Where(s => s.Time.Date < DateTime.Today && !known.Contains(s.Time.Date))
                 .GroupBy(s => s.Time.Date)
                 .Select(g => Summarize(g.Key, g))
-                .Where(d => d.Cpu != null || d.Gpu != null)
+                .Where(d => d.Cpu != null || d.Gpu != null || d.Free != null)
                 .ToList();
             if (added.Count == 0) return days;
             days = days.Concat(added).Where(d => d.Day >= DateTime.Today.AddYears(-2)).OrderBy(d => d.Day).ToList();
             static string F(float? v) => v is float x ? x.ToString("0.#", Inv) : "";
-            File.WriteAllLines(File_, new[] { "dia;cpu_repouso;gpu_repouso" }
-                .Concat(days.Select(d => $"{d.Day:yyyy-MM-dd};{F(d.Cpu)};{F(d.Gpu)}")));
+            File.WriteAllLines(File_, new[] { "dia;cpu_repouso;gpu_repouso;livre_sistema" }
+                .Concat(days.Select(d => $"{d.Day:yyyy-MM-dd};{F(d.Cpu)};{F(d.Gpu)};{F(d.Free)}")));
         }
         catch (Exception e) { Log.Write("Tendência: " + e.Message); }
         return days;
     }
+
+    /// <summary>O resumo diário guardado, sem atualizar (leitura rápida para o vigia).</summary>
+    public static List<DayIdle> Days() => Load();
 
     static List<DayIdle> Load()
     {
@@ -62,7 +66,7 @@ public static class Trend
             var p = line.Split(';');
             if (p.Length < 3 || !DateTime.TryParseExact(p[0], "yyyy-MM-dd", Inv, DateTimeStyles.None, out var day)) continue;
             static float? F(string s) => float.TryParse(s, NumberStyles.Float, Inv, out var v) ? v : null;
-            list.Add(new DayIdle(day, F(p[1]), F(p[2])));
+            list.Add(new DayIdle(day, F(p[1]), F(p[2]), p.Length > 3 ? F(p[3]) : null));
         }
         return list;
     }
@@ -86,5 +90,23 @@ public static class Trend
             if (before is float b && now is float n && n - b >= Rise) result.Add((part, b, n, first));
         }
         return result;
+    }
+
+    /// <summary>
+    /// Previsão do disco do sistema: pelo ritmo das últimas 3 semanas, em quantos dias o espaço livre chega a 2%.
+    /// Precisa de pelo menos 7 dias com medida. Null quando o disco não está enchendo ou falta histórico.
+    /// </summary>
+    public static (int DaysLeft, double PctPerDay, float From, DateTime Since)? DiskForecast(List<DayIdle> days, float freeNow, DateTime today)
+    {
+        var pts = days.Where(d => d.Free != null && d.Day > today.AddDays(-22)).OrderBy(d => d.Day).ToList();
+        if (pts.Count < 7 || (pts[^1].Day - pts[0].Day).TotalDays < 6) return null;
+        double mx = pts.Average(d => (d.Day - today).TotalDays), my = pts.Average(d => (double)d.Free!.Value);
+        double sxy = pts.Sum(d => ((d.Day - today).TotalDays - mx) * (d.Free!.Value - my));
+        double sxx = pts.Sum(d => Math.Pow((d.Day - today).TotalDays - mx, 2));
+        if (sxx == 0) return null;
+        double slope = sxy / sxx; // % livre por dia (negativo = enchendo)
+        if (slope > -0.05 || freeNow <= 2) return null;
+        int left = (int)Math.Floor((freeNow - 2) / -slope);
+        return (left, -slope, pts[0].Free!.Value, pts[0].Day);
     }
 }

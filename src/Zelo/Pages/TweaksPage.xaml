@@ -5,10 +5,10 @@
              xmlns:c="clr-namespace:Zelo.Controls">
     <DockPanel>
         <c:PageHeader DockPanel.Dock="Top" Glyph="&#xE945;" Title="Otimizações" Subtitle="Cada ajuste diz o que muda, o ganho e o efeito colateral. O valor original é guardado antes, e &quot;Desfazer&quot; devolve exatamente como estava. O Zelo não desliga antivírus, firewall, UAC nem Windows Update, e não inclui &quot;truques&quot; sem efeito comprovado."/>
-        <StackPanel x:Name="Actions" DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,12">
-            <CheckBox x:Name="MakeRestore" IsChecked="True" Content="Criar ponto de restauração antes da primeira mudança"/>
-            <Button core:Ico.Glyph="&#xE7A7;" Content="Desfazer todos os aplicados" Click="RevertAll_Click" Margin="16,0,0,0"/>
+        <StackPanel x:Name="Actions" DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10">
+            <Button core:Ico.Glyph="&#xE7A7;" Content="Desfazer todos os aplicados" Click="RevertAll_Click"/>
         </StackPanel>
+        <c:RestoreOption x:Name="MakeRestore" DockPanel.Dock="Top" Margin="0,0,0,12"/>
         <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
             <ProgressBar x:Name="Bar" Visibility="Collapsed"/>
             <TextBlock x:Name="Status" Style="{StaticResource Sub}" Margin="0,6,0,0"/>

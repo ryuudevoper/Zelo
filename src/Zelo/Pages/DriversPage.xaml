@@ -31,6 +31,7 @@
                         <Button core:Ico.Glyph="&#xE721;" Content="Procurar atualizações de driver" Style="{StaticResource Primary}" Click="Search_Click"/>
                         <Button core:Ico.Glyph="&#xE896;" Content="Instalar as marcadas" Click="Install_Click"/>
                     </StackPanel>
+                    <c:RestoreOption x:Name="DriverRestore" DockPanel.Dock="Top" Margin="0,0,0,10"/>
                     <DataGrid x:Name="WuGrid">
                         <DataGrid.Columns>
                             <DataGridTemplateColumn Width="40" CellTemplate="{StaticResource PickCell}"/>

@@ -9,7 +9,7 @@ public record StressOptions(int Minutes, bool Cpu, bool Ram, int TempLimit);
 
 public record StressLive(TimeSpan Elapsed, float? CpuTemp, float MaxTemp, float? CpuLoad, long RamTestedBytes, long RamErrors);
 
-public record StressResult(TimeSpan Ran, bool Completed, string StopReason, float MaxTemp, long RamErrors, int Whea, long RamTestedBytes)
+public record StressResult(TimeSpan Ran, bool Completed, string StopReason, float MaxTemp, long RamErrors, int Whea, long RamTestedBytes, string? ThrottleText = null)
 {
     public bool Stable => RamErrors == 0 && Whea == 0;
 
@@ -36,6 +36,7 @@ public static class StressTest
         string reason = "";
         long ramErrors = 0, ramBytes = 0;
         float maxTemp = 0;
+        var throttle = new List<ThrottleSample>();
         Log.Write($"Teste de estabilidade iniciado: {o.Minutes} min, CPU {o.Cpu}, RAM {o.Ram}, limite {o.TempLimit} °C");
 
         int cores = Environment.ProcessorCount;
@@ -67,6 +68,9 @@ public static class StressTest
                 var temp = SensorHub.Max(pc, SensorType.Temperature, HardwareType.Cpu);
                 var load = SensorHub.All(pc).FirstOrDefault(x => x.Hw.HardwareType == HardwareType.Cpu && x.S.SensorType == SensorType.Load && x.S.Name == "CPU Total").S?.Value;
                 if (temp is float t) maxTemp = Math.Max(maxTemp, t);
+                // freio do processador: a cada 3 s, depois de 20 s de aquecimento, só com a CPU em carga
+                if (o.Cpu && sw.Elapsed.TotalSeconds >= 20 && (int)sw.Elapsed.TotalSeconds % 3 == 0 && Throttle.LimitNow() is int lim)
+                    throttle.Add(new ThrottleSample(lim, temp));
                 progress.Report(new StressLive(sw.Elapsed, temp, maxTemp, load, Interlocked.Read(ref ramBytes), Interlocked.Read(ref ramErrors)));
                 if (temp >= o.TempLimit) { reason = $"a CPU chegou a {temp:0} °C (limite {o.TempLimit} °C)"; stop.Cancel(); }
                 if (Interlocked.Read(ref ramErrors) > 0) { reason = "erro de memória encontrado"; stop.Cancel(); }
@@ -78,7 +82,7 @@ public static class StressTest
         GC.Collect();
 
         int whea = await Task.Run(() => WheaSince(start));
-        var result = new StressResult(sw.Elapsed, reason == "", reason, maxTemp, ramErrors, whea, ramBytes);
+        var result = new StressResult(sw.Elapsed, reason == "", reason, maxTemp, ramErrors, whea, ramBytes, Throttle.Explain(throttle));
         Log.Write($"Teste de estabilidade: {result.Ran:mm\\:ss}, máx. {maxTemp:0} °C, RAM {ramErrors} erros, WHEA {whea}. {result.Verdict}");
         return result;
     }

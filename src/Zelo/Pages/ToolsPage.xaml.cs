@@ -93,7 +93,7 @@ public partial class ToolsPage : UserControl
         catch (Exception ex) { Ui.Error("A restauração dos drivers falhou.", ex); }
     }
 
-    FormatKit.Options KitOptions() => new(KitApps.IsChecked == true, KitDrivers.IsChecked == true, KitTweaks.IsChecked == true, KitSettings.IsChecked == true);
+    FormatKit.Options KitOptions() => new(KitApps.IsChecked == true, KitDrivers.IsChecked == true, KitTweaks.IsChecked == true, KitSettings.IsChecked == true, KitRestore.IsOn);
 
     async void KitExport_Click(object sender, RoutedEventArgs e)
     {

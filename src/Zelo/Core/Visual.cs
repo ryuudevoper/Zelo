@@ -36,6 +36,8 @@ public class AppSettings
     public bool CloseToTray { get; set; }
     /// <summary>Idioma: "auto" (o do Windows), "pt-BR", "en" ou "es".</summary>
     public string Language { get; set; } = "auto";
+    /// <summary>Criar ponto de restauração antes de mudanças. Desligado por padrão: só a pessoa liga.</summary>
+    public bool RestorePointFirst { get; set; }
 
     const string File = "settings.json";
     static AppSettings? _current;

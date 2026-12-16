@@ -115,7 +115,7 @@ public static class Native
     [DllImport("user32.dll", CharSet = CharSet.Unicode)]
     static extern bool EnumDisplaySettings(string device, int mode, ref DEVMODE dm);
 
-    public record DisplayMode(string Monitor, int Width, int Height, int Hz, int MaxHz, string Adapter = "");
+    public record DisplayMode(string Monitor, int Width, int Height, int Hz, int MaxHz, string Adapter = "", int NativeWidth = 0, int NativeHeight = 0);
 
     /// <summary>Para cada monitor ligado: taxa atual e a maior taxa disponível na mesma resolução.</summary>
     public static List<DisplayMode> Displays()
@@ -136,7 +136,11 @@ public static class Native
 
             var mon = new DISPLAY_DEVICE { cb = Marshal.SizeOf<DISPLAY_DEVICE>() };
             string name = EnumDisplayDevices(dd.DeviceName, 0, ref mon, 0) ? mon.DeviceString : dd.DeviceName;
-            list.Add(new DisplayMode(name, cur.dmPelsWidth, cur.dmPelsHeight, cur.dmDisplayFrequency, max, dd.DeviceString));
+            // caminho do monitor (EDD_GET_DEVICE_INTERFACE_NAME) para achar o EDID no registro
+            var iface = new DISPLAY_DEVICE { cb = Marshal.SizeOf<DISPLAY_DEVICE>() };
+            var native = EnumDisplayDevices(dd.DeviceName, 0, ref iface, 1) ? Edid.ForInterface(iface.DeviceID) : null;
+            list.Add(new DisplayMode(name, cur.dmPelsWidth, cur.dmPelsHeight, cur.dmDisplayFrequency, max, dd.DeviceString,
+                native?.W ?? 0, native?.H ?? 0));
         }
         return list;
     }

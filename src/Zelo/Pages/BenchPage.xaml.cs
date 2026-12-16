@@ -87,7 +87,8 @@ public partial class BenchPage : UserControl
             StResultCard.Visibility = Visibility.Visible;
             StErrors.Text = (r.RamErrors + r.Whea).ToString();
             StResult.Text = r.Verdict + $" Duração: {r.Ran:mm\\:ss}. Temperatura máxima da CPU: {(r.MaxTemp > 0 ? $"{r.MaxTemp:0} °C" : "sem leitura")}." +
-                            $" Erros de memória: {r.RamErrors}. Erros de hardware (WHEA): {r.Whea}.";
+                            $" Erros de memória: {r.RamErrors}. Erros de hardware (WHEA): {r.Whea}." +
+                            (r.ThrottleText is { } tt ? " " + tt : "");
             var level = r.Stable ? (r.Completed ? Severity.Ok : Severity.Dica) : Severity.Critico;
             StResultIcon.Text = (string)new LevelGlyphConverter().Convert(level, typeof(string), null!, null!);
             StResultIcon.Foreground = (System.Windows.Media.Brush)new LevelBrushConverter().Convert(level, typeof(System.Windows.Media.Brush), null!, null!);

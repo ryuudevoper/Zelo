@@ -42,7 +42,7 @@ public partial class HealthPage : UserControl
         int warn = r.Count(f => f.Level == Severity.Atencao);
         int tips = r.Count(f => f.Level == Severity.Dica);
         int ok = r.Count(f => f.Level == Severity.Ok);
-        int score = Math.Clamp(100 - crit * 25 - warn * 8 - tips * 2, 0, 100);
+        int score = Health.Score(r);
 
         Empty.Visibility = Visibility.Collapsed;
         ScoreCard.Visibility = Visibility.Visible;

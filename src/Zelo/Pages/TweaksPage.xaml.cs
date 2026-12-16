@@ -34,7 +34,7 @@ public partial class TweaksPage : UserControl
         {
             using (Ui.Busy(List, Bar, Status, "Aplicando…"))
             {
-                if (MakeRestore.IsChecked == true)
+                if (MakeRestore.IsOn)
                 {
                     Status.Text = "Criando ponto de restauração (pode levar um minuto)…";
                     var err = await RestorePoint.EnsureAsync("Zelo: antes de otimizações");

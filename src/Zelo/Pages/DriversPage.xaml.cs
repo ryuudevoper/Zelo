@@ -77,8 +77,11 @@ public partial class DriversPage : UserControl
         if (!Ui.Confirm($"Instalar {chosen.Count} driver(s) pelo Windows Update?\n\nSe algo der errado, dá para voltar no Gerenciador de Dispositivos > Propriedades > Driver > Reverter driver.")) return;
         try
         {
-            var err = await RestorePoint.EnsureAsync("Zelo: antes de instalar drivers");
-            if (err != null && !Ui.Confirm(err + "\n\nContinuar mesmo assim?")) return;
+            if (DriverRestore.IsOn)
+            {
+                var err = await RestorePoint.EnsureAsync("Zelo: antes de instalar drivers");
+                if (err != null && !Ui.Confirm(err + "\n\nContinuar mesmo assim?")) return;
+            }
             (bool reboot, string summary) r;
             using (Ui.Busy(WuActions, Bar, Status, "Instalando…"))
                 r = await Drivers.InstallUpdates(chosen, new Progress<string>(s => Status.Text = s));

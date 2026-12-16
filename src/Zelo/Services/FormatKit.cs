@@ -12,7 +12,7 @@ public static class FormatKit
 {
     const string Apps = "programas.json", TweaksFile = "ajustes.json", DriversDir = "drivers", SettingsDir = "zelo";
 
-    public record Options(bool Programs, bool Drivers, bool Tweaks, bool Settings);
+    public record Options(bool Programs, bool Drivers, bool Tweaks, bool Settings, bool RestorePoint = false);
 
     public static async Task<string> ExportAsync(string folder, Options o, IProgress<(double?, string)> progress, CancellationToken ct)
     {
@@ -82,7 +82,7 @@ public static class FormatKit
         {
             var ids = JsonSerializer.Deserialize<List<string>>(File.ReadAllText(Path.Combine(folder, TweaksFile))) ?? [];
             var todo = Tweaks.All().Where(t => ids.Contains(t.Id) && !t.Applied).ToList();
-            if (todo.Count > 0) await RestorePoint.EnsureAsync("Zelo: antes de reaplicar ajustes do kit de formatação");
+            if (todo.Count > 0 && o.RestorePoint) await RestorePoint.EnsureAsync("Zelo: antes de reaplicar ajustes do kit de formatação");
             int ok = 0;
             foreach (var t in todo)
             {

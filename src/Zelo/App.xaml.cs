@@ -191,6 +191,10 @@ public partial class App : Application
                 OverlayWindow.Toggle();
             }
         }
+        // check-up guiado: só a análise, sem aplicar nada
+        Zelo.MainWindow.Go("overview");
+        await Task.Delay(1500);
+        if (Find<Zelo.Pages.OverviewPage>(main) is { } ov) Snapshot.Save(await ov.SnapshotCheckup(), "checkup");
         Shutdown();
     }
 

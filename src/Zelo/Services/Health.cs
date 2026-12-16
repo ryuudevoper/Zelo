@@ -27,6 +27,14 @@ public class Finding
 /// </summary>
 public static class Health
 {
+    /// <summary>Nota de 0 a 100: começa em 100 e perde 25 por item crítico, 8 por atenção e 2 por dica.</summary>
+    public static int Score(IEnumerable<Finding> r)
+    {
+        var l = r.ToList();
+        return Math.Clamp(100 - l.Count(f => f.Level == Severity.Critico) * 25 - l.Count(f => f.Level == Severity.Atencao) * 8
+                              - l.Count(f => f.Level == Severity.Dica) * 2, 0, 100);
+    }
+
     public static async Task<List<Finding>> RunAsync(IProgress<string>? progress = null)
     {
         var list = new List<Finding>();
@@ -48,6 +56,8 @@ public static class Health
             ("conexão da placa de vídeo", GpuLink),
             ("tempo de inicialização", BootTime),
             ("temperatura em repouso", IdleTrend),
+            ("previsão de disco cheio", DiskFill),
+            ("quedas da placa de vídeo", VideoCrashes),
             ("dispositivos", Devices),
             ("TRIM do SSD", Trim),
             ("Windows Update", UpdateAge),
@@ -483,9 +493,23 @@ public static class Health
         return Task.CompletedTask;
     }
 
+    /// <summary>Monitor numa resolução menor que a do painel (imagem e texto borrados).</summary>
+    public static bool BelowNative(Native.DisplayMode m) =>
+        m.NativeWidth > 0 && m.NativeHeight > 0 && m.Width * m.Height < m.NativeWidth * m.NativeHeight;
+
     static Task Monitors(List<Finding> f)
     {
-        foreach (var m in Native.Displays().Where(m => m.MaxHz > m.Hz + 5))
+        var displays = Native.Displays();
+        foreach (var m in displays.Where(BelowNative))
+            f.Add(new Finding
+            {
+                Level = Severity.Atencao, Area = "Monitor",
+                Title = $"{m.Monitor} está em {m.Width}×{m.Height}, mas a resolução dele é {m.NativeWidth}×{m.NativeHeight}",
+                Detail = "Fora da resolução do próprio monitor, a imagem fica borrada e o texto, embaçado.",
+                Advice = "Em Configurações > Vídeo > Resolução da tela, escolha a marcada como \"(Recomendado)\". Se baixou de propósito para ganhar FPS, prefira baixar a resolução dentro do jogo: o resto do Windows continua nítido.",
+                ActionTarget = "ms-settings:display", ActionLabel = "Abrir configurações de vídeo",
+            });
+        foreach (var m in displays.Where(m => m.MaxHz > m.Hz + 5))
             f.Add(new Finding
             {
                 Level = Severity.Atencao, Area = "Monitor",
@@ -598,6 +622,40 @@ public static class Health
                 Advice = "Limpe a poeira do gabinete, das ventoinhas e dos dissipadores com o PC desligado. Se não melhorar, troque a pasta térmica ou veja se alguma ventoinha parou na página Ventoinhas.",
                 ActionTarget = "page:history", ActionLabel = "Abrir Histórico",
             });
+    });
+
+    /// <summary>Placa de vídeo travando sem tela azul (LiveKernelEvent) várias vezes no último mês.</summary>
+    static Task VideoCrashes(List<Finding> f) => Task.Run(() =>
+    {
+        var v = LiveKernel.Read(30).Where(e => e.Kind == "Vídeo").ToList();
+        if (v.Count < 3) return;
+        var codes = v.SelectMany(e => e.Code.Replace("LiveKernelEvent ", "").Split(", ")).Distinct().OrderBy(c => c);
+        f.Add(new Finding
+        {
+            Level = Severity.Atencao, Area = "Placa de vídeo",
+            Title = $"A placa de vídeo travou {v.Count} vezes nos últimos 30 dias",
+            Detail = $"O Windows reiniciou a imagem sem dar tela azul (LiveKernelEvent {string.Join(", ", codes)}). Na página Falhas estão a data e o significado de cada código.",
+            Advice = "Reinstale ou atualize o driver de vídeo, tire overclock ou undervolt da placa e confira a temperatura e a fonte. Se acontecer só num jogo, a causa pode ser o jogo.",
+            ActionTarget = "page:crashes", ActionLabel = "Abrir Falhas",
+        });
+    });
+
+    /// <summary>Avisa antes: pelo ritmo das últimas semanas, quando o disco do sistema vai encher.</summary>
+    static Task DiskFill(List<Finding> f) => Task.Run(() =>
+    {
+        var d = new System.IO.DriveInfo(System.IO.Path.GetPathRoot(Environment.SystemDirectory)!);
+        if (d.TotalSize <= 0) return;
+        float freeNow = (float)(100.0 * d.AvailableFreeSpace / d.TotalSize);
+        if (Trend.DiskForecast(Trend.Update(), freeNow, DateTime.Today) is not { } fc || fc.DaysLeft > 30) return;
+        string letter = d.Name.TrimEnd('\\');
+        f.Add(new Finding
+        {
+            Level = fc.DaysLeft <= 14 ? Severity.Atencao : Severity.Dica, Area = "Disco",
+            Title = $"No ritmo atual, o {letter} enche em cerca de {Math.Max(1, fc.DaysLeft)} dias",
+            Detail = $"Nas últimas semanas o espaço livre caiu de {fc.From:0}% para {freeNow:0}%, cerca de {Fmt.Bytes(fc.PctPerDay / 100 * d.TotalSize)} por dia. Com o disco do sistema cheio, o Windows fica lento e as atualizações falham.",
+            Advice = "Veja na página Espaço em disco o que está crescendo, como downloads, jogos e gravações. A Limpeza rápida e Arquivos grandes e esquecidos ajudam a liberar espaço.",
+            ActionTarget = "page:disk", ActionLabel = "Abrir Espaço em disco",
+        });
     });
 
     /// <summary>Monitor ligado na saída da placa-mãe num PC de mesa que tem placa de vídeo dedicada.</summary>
