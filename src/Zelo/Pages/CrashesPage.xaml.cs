@@ -10,7 +10,12 @@ public partial class CrashesPage : UserControl
 {
     List<CrashEvent> _all = [];
 
-    public CrashesPage() => InitializeComponent();
+    public CrashesPage()
+    {
+        InitializeComponent();
+        // no modo de capturas a análise roda sozinha, para a imagem mostrar o resultado
+        if (Snapshot.On) Loaded += (_, _) => Run_Click(this, new RoutedEventArgs());
+    }
 
     async void Run_Click(object sender, RoutedEventArgs e)
     {

@@ -170,7 +170,7 @@ public partial class App : Application
         foreach (var page in new[] { "overview", "health", "crashes", "sensors", "history", "games", "network", "security", "suspects", "power", "fans", "drivers", "apps", "clean", "disk", "tools", "tweaks", "startup", "bench", "changes", "feedback", "settings" })
         {
             Zelo.MainWindow.Go(page);
-            await Task.Delay(page is "overview" or "sensors" or "tweaks" or "startup" or "drivers" or "security" or "power" ? 5000 : 1500);
+            await Task.Delay(page is "overview" or "crashes" or "sensors" or "tweaks" or "startup" or "drivers" or "security" or "power" ? 5000 : 1500);
             Snapshot.Save(main, "pagina_" + page);
             // páginas com abas: uma captura de cada aba
             if (Find<System.Windows.Controls.TabControl>(main) is { } tabs)

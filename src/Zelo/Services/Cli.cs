@@ -75,7 +75,7 @@ public static class Cli
                     else
                     {
                         Console.WriteLine($"{t.Count} falha(s) do sistema em 90 dias.");
-                        foreach (var e in t.Take(30)) Console.WriteLine($"{e.WhenText}  {e.Kind,-12} {e.Title}");
+                        foreach (var e in t.Take(30)) Console.WriteLine($"{e.WhenText}  {e.Kind,-12} {e.Title}{(e.Code.Length > 0 ? $" [{e.Code}]" : "")}");
                         foreach (var d in dumps) Console.WriteLine($"Tela azul {d.WhenText}: {d.Name} ({d.CodeText}) · driver: {d.Driver ?? "não identificado"}");
                         if (note != null) Console.WriteLine(note);
                     }

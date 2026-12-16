@@ -71,7 +71,8 @@
                             </DataGridTemplateColumn.CellTemplate>
                         </DataGridTemplateColumn>
                         <DataGridTextColumn Header="Quando" Binding="{Binding WhenText}" Width="130"/>
-                        <DataGridTextColumn Header="Tipo" Binding="{Binding Kind}" Width="110"/>
+                        <DataGridTextColumn Header="Tipo" Binding="{Binding Kind}" Width="120"/>
+                        <DataGridTextColumn Header="Código" Binding="{Binding Code}" Width="140" ElementStyle="{StaticResource Wrap}"/>
                         <DataGridTextColumn Header="O que houve" Binding="{Binding Title}" Width="1.2*" ElementStyle="{StaticResource Wrap}"/>
                         <DataGridTextColumn Header="Detalhe" Binding="{Binding Detail}" Width="2*" ElementStyle="{StaticResource Wrap}"/>
                     </DataGrid.Columns>

@@ -12,6 +12,8 @@ public class CrashEvent
     public required string Kind { get; init; }
     public required string Title { get; init; }
     public string Detail { get; init; } = "";
+    /// <summary>Código para pesquisar o problema (ex.: "LiveKernelEvent 141", "Display 4101", "0x00000116").</summary>
+    public string Code { get; init; } = "";
     public string WhenText => When.ToString("dd/MM/yyyy HH:mm");
 }
 
@@ -79,6 +81,7 @@ public static class Crashes
         {
             When = e.TimeCreated ?? DateTime.MinValue, Level = Severity.Critico, Kind = "Tela azul",
             Title = "Tela azul",
+            Code = BugCheckFromText(Describe(e)) is uint bc ? $"0x{bc:X8}" : "",
             Detail = BugCheckFromText(Describe(e)) is uint c ? $"{CodeName(c)} (0x{c:X8}). {CodeMeaning(c)}" : "Veja a lista de telas azuis abaixo para o detalhe.",
         });
         Read("System", "Provider[@Name='Microsoft-Windows-WHEA-Logger']", e => new CrashEvent
@@ -96,8 +99,20 @@ public static class Crashes
         {
             When = e.TimeCreated ?? DateTime.MinValue, Level = Severity.Atencao, Kind = "Vídeo",
             Title = "O driver de vídeo parou e se recuperou",
-            Detail = "A tela piscou ou ficou preta por um instante. Comum com driver de vídeo com defeito, overclock da placa ou temperatura alta.",
+            Code = "Display 4101",
+            Detail = (FirstLine(Describe(e)) is { Length: > 0 } d ? d + " " : "") +
+                     "A tela piscou ou ficou preta por um instante. Comum com driver de vídeo com defeito, overclock da placa ou temperatura alta.",
         }, 100);
+        // Erros que o driver da NVIDIA grava no registro do sistema (o número do evento é o que se pesquisa).
+        Read("System", "Provider[@Name='nvlddmkm']", e => new CrashEvent
+        {
+            When = e.TimeCreated ?? DateTime.MinValue, Level = Severity.Atencao, Kind = "Vídeo",
+            Title = "Erro do driver da NVIDIA",
+            Code = $"nvlddmkm {e.Id}",
+            Detail = FirstLine(Describe(e)),
+        }, 100);
+        // Falhas sem tela azul (LiveKernelEvent), quase sempre da placa de vídeo.
+        list.AddRange(LiveKernel.Read(days));
         Read("Application", "Provider[@Name='Application Error'] and EventID=1000", e => new CrashEvent
         {
             When = e.TimeCreated ?? DateTime.MinValue, Level = Severity.Dica, Kind = "Programa",
