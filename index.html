@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="pt-BR" data-type="software" data-radius="soft" data-ground="sand" data-buttons="tonal" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zelo: app de saúde e manutenção do PC com Windows</title>
+<meta name="description" content="Gratuito e de código aberto: confere discos, temperaturas e falhas do PC, limpa o que sobra e explica cada item. Para Windows 10 e 11.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Zelo: app de saúde e manutenção do PC com Windows">
+<meta property="og:description" content="Confere discos, temperaturas e falhas, limpa o que sobra e explica cada item. Gratuito e de código aberto.">
+<meta property="og:image" content="https://ryuudevoper.github.io/Zelo/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#111214">
+<!-- <link rel="canonical" href="https://ryuudevoper.github.io/Zelo/"> -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #111214; --p-surface: #17181b; --p-ink: #e8e8ea; --p-muted: #9a9ba2;
+  --p-accent: #8ca3c7; --p-accent-ink: #111214; --p-action: #8ca3c7; --p-action-ink: #111214;
+  --p-inv-bg: #e8e8ea; --p-inv-surface: #d7d7d9; --p-inv-ink: #111214; --p-inv-muted: #595a5c;
+  --p-inv-accent: #111214; --p-inv-accent-ink: #e8e8ea; --p-inv-action: #111214; --p-inv-action-ink: #e8e8ea;
+  --font-display: "Instrument Sans", system-ui, sans-serif;
+  --font-text: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.028em;
+  --display-tracking-xl: -0.036em;
+  --display-stretch: 96%;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
+<style>
+  /* telas do Zelo: capturas reais, mostradas a partir do canto de cima à esquerda, como a janela abre */
+  .shot { object-position: left top; }
+  /* marcas pretas (GitHub) ficam claras no fundo escuro */
+  .ic-ink { filter: invert(1); }
+  #zelo .frame { border: 1px solid var(--line, rgb(255 255 255 / .12)); }
+  #recursos .panel { --p-h: 300px; }
+  #recursos .panel > .frame__img { object-position: var(--pos, left top); }
+  @media (min-width: 1024px) and (max-width: 1279px) { #recursos .panel { --p-h: 236px; } }
+  @media (max-width: 639px) { #recursos .panel { --p-h: 150px; } #recursos .card p { font-size: 15px; } }
+  /* a colagem do hero: peças em % da colagem, texto em unidades do contêiner */
+  .ly-collage { container-type: inline-size; }
+  .ly-collage .ly-piece { box-shadow: 0 1px 2px rgb(0 0 0 / .3), 0 22px 48px -22px rgb(0 0 0 / .7); border: 1px solid rgb(255 255 255 / .10); overflow: hidden; border-radius: 2cqw; background: #17181b; }
+  .ly-collage .ly-piece > img { width: 100%; height: 100%; object-fit: cover; object-position: left top; display: block; }
+  .ly-collage .pc-card { padding: 3.2cqw 3.6cqw; display: grid; gap: 1.4cqw; color: #e8e8ea; font: 400 max(13px, 2cqw)/1.35 "Instrument Sans", sans-serif; }
+  .pc-card .lbl { color: #9a9ba2; font-size: max(13px, 1.7cqw); }
+  .pc-card strong { font-weight: 500; font-size: max(13px, 2.4cqw); }
+  .pc-card code { font: 500 max(13px, 1.9cqw)/1.3 "DM Mono", monospace; color: #c8aa60; }
+  .pc-card .row { display: flex; align-items: center; gap: 1.6cqw; }
+  .pc-card .box { width: 3cqw; height: 3cqw; border-radius: .7cqw; border: 1.5px solid #9a9ba2; flex: none; }
+  .pc-card .box.on { background: #8ca3c7; border-color: #8ca3c7; }
+  /* celular: a colagem fica pequena demais para os cartões de texto; ficam só as telas */
+  @media (max-width: 639px) { .ly-collage .pc-card { display: none; } #perguntas .faq { margin-top: var(--s-7); } }
+  /* o comando do winget */
+  .cmd { font: 500 15px/1.5 var(--font-mono); color: var(--p-accent); overflow-wrap: anywhere; }
+  /* tablet: as duas seções com tela ficam lado a lado, cada uma numa tela só */
+  @media (min-width: 640px) and (max-width: 1023px) {
+    #ajustes .grid, #instalar .grid, #perguntas .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #ajustes .grid > *, #instalar .grid > *, #perguntas .grid > * { grid-column: auto; }
+    #ajustes .frame, #instalar .frame { aspect-ratio: auto; height: 100%; min-height: 360px; }
+  }
+  #perguntas .frame { margin-top: var(--s-6); aspect-ratio: 4 / 3; }
+  /* celular: as telas mais baixas, para caberem na seção */
+  @media (max-width: 639px) {
+    #ajustes .frame { aspect-ratio: 16 / 10; }
+    #ajustes ul { display: none; }
+    #instalar .frame { display: none; }
+    #perguntas .frame { aspect-ratio: 16 / 10; }
+  }
+  /* o nome grande do fechamento: espaço para o alto das letras */
+  .close--word .close__word { line-height: 1.04; }
+  /* o botão do fechamento no mesmo tamanho do botão do hero (64px, texto 20px) */
+  .close--word .btn { height: 64px; padding-inline: var(--s-6); font-size: var(--t-lead); }
+  @media (max-width: 1023px) { .close--word .btn { height: 56px; font-size: var(--t-body); } }
+  /* as três formas de instalar, ícone ao lado do título */
+  .way { display: grid; gap: 6px; }
+  .way h3 { margin: 0; font-size: var(--t-card); display: flex; align-items: center; gap: 12px; }
+  .way h3 > img { width: 28px; height: 28px; }
+  .way p { margin: 0; }
+  /* o momento: a imagem de cada passo mostrada inteira, sem corte nas bordas do quadro */
+  #checkup .mo-pc__visual img { object-fit: contain; background: #17181b; }
+</style>
+</head>
+<body>
+<!-- type: software (site-kind software)
+     deal: hero triptych, nav nav-centre, close close-word, footer footer-dark (footer-statement sorteado: o chão claro "sand" não dá contraste com a tinta clara do app), rhythm surface-pairs, buttons tonal,
+     mark: o logo do próprio Zelo (no lugar do "stack" sorteado), grounds: nenhum chão de efeito (cores do próprio app)
+     palette: as cores do app (brand: #111214, #17181b, #e8e8ea, acento #8ca3c7), type instrument (host passou de 3 linhas no h1: hero-lines)
+     moments: pinned-chapters em #checkup -->
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Pular para o conteúdo</a>
+    <a class="nav__logo" href="#top"><img src="img/zelo.svg" alt="" width="28" height="28">Zelo</a>
+    <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item"><a class="nav__link" href="#checkup">Check-up</a></div>
+      <div class="nav__item">
+        <a class="nav__link" href="#recursos">Recursos <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3"><p class="t-label">Diagnóstico</p><a href="#zelo">Falhas<span>O código de cada travamento</span></a><a href="#recursos">Sensores<span>Temperatura de cada peça</span></a></div>
+            <div class="menu-col span-3"><p class="t-label">Manutenção</p><a href="#recursos">Limpeza<span>Só o que é seguro apagar</span></a><a href="#ajustes">Otimizações<span>Separadas por risco</span></a></div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#perguntas">Perguntas</a></div>
+      <div class="nav__item"><a class="nav__link" href="#instalar">Instalar</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="https://github.com/ryuudevoper/Zelo/releases/latest">Baixar o Zelo</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--triptych" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="span-3">
+        <h1 id="hero-h">App de saúde do PC com Windows</h1>
+        <p class="hero__lead">Gratuito e de código aberto. Confere discos, temperaturas e falhas, limpa o que sobra e explica cada item. Para Windows 10 e 11.</p>
+      </div>
+      <div class="ly-collage span-6 start-4" role="img" aria-label="Telas do Zelo: o check-up com a nota da Saúde, os sensores, as otimizações, a Central de mudanças, a limpeza e a segurança do Windows">
+        <div class="ly-collage__set is-on">
+          <div class="ly-piece" style="left: 4%; top: 5%; width: 66%; height: 40%"><img src="img/checkup-problemas.webp" alt="" data-source="client" data-subject="check-up do Zelo" srcset="img/checkup-problemas-400.webp 400w, img/checkup-problemas-800.webp 800w, img/checkup-problemas.webp 974w" sizes="(max-width: 639px) 220px, 420px" width="974" height="470"></div>
+          <div class="ly-piece pc-card" style="left: 8%; top: 50%; width: 44%">
+            <span class="lbl">Falhas · 15/12 às 00:19</span>
+            <strong>A placa de vídeo travou e o Windows a reiniciou</strong>
+            <code>LiveKernelEvent 141</code>
+          </div>
+          <div class="ly-piece" style="left: 44%; top: 40%; width: 52%; height: 56%"><img src="img/sensores.webp" alt="" style="object-position: 34% 18%" data-source="client" data-subject="sensores do Zelo" srcset="img/sensores-400.webp 400w, img/sensores-800.webp 800w, img/sensores.webp 1304w" sizes="(max-width: 639px) 220px, 420px" width="1304" height="781"></div>
+        </div>
+        <div class="ly-collage__set" aria-hidden="true">
+          <div class="ly-piece" style="left: 4%; top: 5%; width: 60%; height: 52%"><img src="img/otimizacoes.webp" alt="" style="object-position: 34% 22%" data-source="client" data-subject="otimizações do Zelo" srcset="img/otimizacoes-400.webp 400w, img/otimizacoes-800.webp 800w, img/otimizacoes.webp 1304w" sizes="(max-width: 639px) 220px, 420px" width="1304" height="781"></div>
+          <div class="ly-piece pc-card" style="left: 66%; top: 10%; width: 30%">
+            <span class="lbl">Antes de mudar</span>
+            <div class="row"><span class="box"></span><span>Criar um ponto de restauração (opcional)</span></div>
+          </div>
+          <div class="ly-piece" style="left: 34%; top: 44%; width: 62%; height: 52%"><img src="img/mudancas.webp" alt="" style="object-position: 30% 12%" data-source="client" data-subject="central de mudanças do Zelo" srcset="img/mudancas-400.webp 400w, img/mudancas-800.webp 800w, img/mudancas.webp 1304w" sizes="(max-width: 639px) 220px, 420px" width="1304" height="781"></div>
+        </div>
+        <div class="ly-collage__set" aria-hidden="true">
+          <div class="ly-piece" style="left: 4%; top: 5%; width: 58%; height: 54%"><img src="img/limpeza.webp" alt="" style="object-position: 30% 22%" data-source="client" data-subject="limpeza do Zelo" srcset="img/limpeza-400.webp 400w, img/limpeza-800.webp 800w, img/limpeza.webp 1304w" sizes="(max-width: 639px) 220px, 420px" width="1304" height="781"></div>
+          <div class="ly-piece pc-card" style="left: 66%; top: 12%; width: 30%">
+            <span class="lbl">Limpeza rápida</span>
+            <strong>1,3 GB de temporários e caches</strong>
+            <span class="opt">Nada de Lixeira nem arquivos pessoais</span>
+          </div>
+          <div class="ly-piece" style="left: 30%; top: 46%; width: 66%; height: 50%"><img src="img/seguranca.webp" alt="" style="object-position: 30% 22%" data-source="client" data-subject="segurança do Windows no Zelo" srcset="img/seguranca-400.webp 400w, img/seguranca-800.webp 800w, img/seguranca.webp 1304w" sizes="(max-width: 639px) 220px, 420px" width="1304" height="781"></div>
+        </div>
+      </div>
+      <div class="span-3 start-10 hero__cta"><a class="btn btn--primary" href="https://github.com/ryuudevoper/Zelo/releases/latest">Baixar o Zelo</a></div>
+    </div></div>
+  </section>
+
+  <section class="section" id="zelo" aria-labelledby="zelo-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <h2 class="span-5" id="zelo-h">Cada falha do PC com o seu código</h2>
+        <div class="span-6 start-7 stack-4">
+          <p>A página Falhas junta 90 dias de telas azuis, desligamentos e quedas da placa de vídeo. Cada uma vem com o código para pesquisar e o que fazer.</p>
+          <a class="link" href="https://github.com/ryuudevoper/Zelo">Ver o código do Zelo no GitHub</a>
+        </div>
+      </div>
+      <div class="frame frame--hero fill">
+        <img class="frame__img shot" src="img/falhas.webp" alt="A página Falhas do Zelo: o aviso de que o driver de vídeo está caindo, os contadores e a linha do tempo com o código de cada falha" loading="lazy" data-source="client" data-subject="página Falhas do Zelo" srcset="img/falhas-400.webp 400w, img/falhas-800.webp 800w, img/falhas.webp 1304w" sizes="(max-width: 639px) 342px, (max-width: 1023px) 720px, 1280px" width="1304" height="781">
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2" id="recursos" style="--h: 2" aria-labelledby="recursos-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="recursos-h">Cada peça do PC, conferida. <span class="muted">Com o motivo de cada aviso.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row span-6">
+            <h3>Lê os sensores ao vivo</h3>
+            <p>Temperatura, uso, ventoinhas e potência de cada peça, com o mínimo e o máximo desde que a página abriu.</p>
+            <div class="panel panel--flush"><img class="frame__img" src="img/sensores-conteudo.webp" alt="A página Sensores com as temperaturas e o uso da placa de vídeo" loading="lazy" style="--pos: left top" data-source="client" data-subject="sensores do Zelo" srcset="img/sensores-conteudo-400.webp 400w, img/sensores-conteudo-800.webp 800w, img/sensores-conteudo.webp 1055w" sizes="(max-width: 639px) 342px, (max-width: 1023px) 672px, 640px" width="1055" height="781"></div>
+          </article>
+          <article class="card card--row span-6">
+            <h3>Limpa só o que é seguro</h3>
+            <p>Temporários, caches e sobras de instaladores de driver. A Lixeira e os seus arquivos ficam fora da limpeza rápida.</p>
+            <div class="panel panel--flush"><img class="frame__img" src="img/limpeza-conteudo.webp" alt="A Limpeza rápida com as categorias marcadas como seguras" loading="lazy" style="--pos: left top" data-source="client" data-subject="limpeza do Zelo" srcset="img/limpeza-conteudo-400.webp 400w, img/limpeza-conteudo-800.webp 800w, img/limpeza-conteudo.webp 1055w" sizes="(max-width: 639px) 342px, (max-width: 1023px) 672px, 640px" width="1055" height="781"></div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card card--row span-6">
+          <h3>Confere a segurança do Windows</h3>
+          <p>Antivírus, firewall, controle de conta, Inicialização Segura e isolamento de núcleo, cada um com o ajuste certo.</p>
+          <div class="panel panel--flush"><img class="frame__img" src="img/seguranca-conteudo.webp" alt="A página Segurança e privacidade com o estado de cada proteção" loading="lazy" style="--pos: left top" data-source="client" data-subject="segurança do Windows no Zelo" srcset="img/seguranca-conteudo-400.webp 400w, img/seguranca-conteudo-800.webp 800w, img/seguranca-conteudo.webp 1055w" sizes="(max-width: 639px) 342px, (max-width: 1023px) 672px, 640px" width="1055" height="781"></div>
+        </article>
+        <article class="card card--row span-6">
+          <h3>Controla as ventoinhas por curva</h3>
+          <p>Uma curva para a placa de vídeo e outra para o gabinete, com travas que voltam ao padrão se algo der errado.</p>
+          <div class="panel panel--flush"><img class="frame__img" src="img/ventoinhas-conteudo.webp" alt="A página Ventoinhas com as curvas da placa de vídeo e do gabinete" loading="lazy" style="--pos: left top" data-source="client" data-subject="ventoinhas do Zelo" srcset="img/ventoinhas-conteudo-400.webp 400w, img/ventoinhas-conteudo-800.webp 800w, img/ventoinhas-conteudo.webp 1055w" sizes="(max-width: 639px) 342px, (max-width: 1023px) 672px, 640px" width="1055" height="781"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="checkup" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="checkup-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="checkup-h">Como funciona o check-up do Zelo</h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>Confere a saúde do PC</h3>
+            <p>Um clique em Fazer check-up olha discos, memória, monitor, falhas e o que abre com o Windows, e dá uma nota de 0 a 100.</p>
+            <figure class="mo-pc__visual"><img src="img/checkup-problemas.webp" alt="O check-up com a nota da Saúde e os problemas para resolver" width="974" height="470" data-source="client" data-subject="check-up do Zelo" srcset="img/checkup-problemas-400.webp 400w, img/checkup-problemas-800.webp 800w, img/checkup-problemas.webp 974w" sizes="(max-width: 639px) 342px, (max-width: 1023px) 672px, 640px" loading="lazy"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Aplica só o que o Zelo marca como seguro</h3>
+            <p>Limpeza e ajustes seguros vêm marcados; o ponto de restauração fica desmarcado até você escolher. Nada muda antes de você confirmar.</p>
+            <figure class="mo-pc__visual"><img src="img/checkup-acoes.webp" alt="As opções do check-up: limpar arquivos, aplicar otimizações seguras e o ponto de restauração desmarcado" width="974" height="387" data-source="client" data-subject="check-up do Zelo" srcset="img/checkup-acoes-400.webp 400w, img/checkup-acoes-800.webp 800w, img/checkup-acoes.webp 974w" sizes="(max-width: 639px) 342px, (max-width: 1023px) 672px, 640px" loading="lazy"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Desfaz qualquer mudança do Zelo</h3>
+            <p>A Central de mudanças lista tudo o que o Zelo alterou e devolve cada item como estava, um por um ou todos juntos.</p>
+            <figure class="mo-pc__visual"><img src="img/mudancas.webp" alt="A Central de mudanças com os ajustes aplicados e o botão de desfazer" width="1304" height="781" data-source="client" data-subject="central de mudanças do Zelo" srcset="img/mudancas-400.webp 400w, img/mudancas-800.webp 800w, img/mudancas.webp 1304w" sizes="(max-width: 639px) 342px, (max-width: 1023px) 672px, 640px" loading="lazy"></figure>
+          </li>
+        </ol>
+      </div>
+      <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="ajustes" aria-labelledby="ajustes-h">
+    <div class="wrap">
+      <div class="grid grid--top fill">
+        <div class="span-5 stack-5">
+          <h2 id="ajustes-h">Otimizações com o efeito colateral escrito</h2>
+          <p class="t-lead">Cada ajuste diz o que muda, o ganho e o que pode piorar. O valor original fica guardado antes, e Desfazer devolve como estava.</p>
+          <ul class="stack-3" aria-label="Como os ajustes funcionam">
+            <li>Separadas em Seguro, Moderado e Arriscado</li>
+            <li>Ponto de restauração só quando você marca</li>
+            <li>Antivírus, firewall e Windows Update ficam ligados</li>
+          </ul>
+          <a class="link" href="https://github.com/ryuudevoper/Zelo/blob/main/src/Zelo/Services/Tweaks.cs">Ler o código de cada ajuste</a>
+        </div>
+        <div class="frame frame--split span-6 start-7">
+          <img class="frame__img shot" src="img/otimizacoes-conteudo.webp" alt="A página Otimizações com cada ajuste, seu risco, o ganho e o botão de desfazer" loading="lazy" style="object-position: left top" data-source="client" data-subject="otimizações do Zelo" srcset="img/otimizacoes-conteudo-400.webp 400w, img/otimizacoes-conteudo-800.webp 800w, img/otimizacoes-conteudo.webp 1055w" sizes="(max-width: 639px) 342px, (max-width: 1023px) 672px, 640px" width="1055" height="781">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="perguntas" aria-labelledby="perguntas-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-4">
+          <h2 id="perguntas-h">Perguntas sobre o Zelo</h2>
+          <p>O que mais aparece antes de instalar.</p>
+          <a class="link" href="https://github.com/ryuudevoper/Zelo/issues">Fazer uma pergunta no GitHub</a>
+          <div class="frame frame--photo">
+            <img class="frame__img shot" src="img/feedback-conteudo.webp" alt="A página Enviar feedback do Zelo, com o tipo, o título e a descrição" loading="lazy" style="object-position: left top" data-source="client" data-subject="página de feedback do Zelo" srcset="img/feedback-conteudo-400.webp 400w, img/feedback-conteudo-800.webp 800w, img/feedback-conteudo.webp 1055w" sizes="(max-width: 639px) 342px, (max-width: 1023px) 672px, 640px" width="1055" height="781">
+          </div>
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>O Zelo é grátis?</h3><p>Sim. É código aberto, sob a licença MIT, e não tem conta, anúncio nem versão paga.</p></div>
+          <div class="faq__item"><h3>Por que o Zelo pede administrador?</h3><p>O Windows só deixa ler os discos, os sensores, os drivers e o registro de inicialização como administrador. Sem isso, o Zelo abre em modo limitado.</p></div>
+          <div class="faq__item"><h3>Por que o Windows avisa ao abrir o instalador?</h3><p>O Zelo ainda não tem assinatura digital, e o SmartScreen avisa. Clique em Mais informações e em Executar assim mesmo.</p></div>
+          <div class="faq__item"><h3>O Zelo envia meus dados?</h3><p>Não. Nada sai do PC; o feedback só é enviado quando você mesmo manda pela página Enviar feedback.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="instalar" aria-labelledby="instalar-h">
+    <div class="wrap">
+      <div class="grid grid--top fill">
+        <div class="span-5 stack-4">
+          <h2 id="instalar-h">Três formas de instalar o Zelo</h2>
+          <p>A mesma versão nas três, para Windows 10 e 11 de 64 bits.</p>
+          <div class="way">
+            <h3><img class="ic ic-ink" src="assets/icons/github.svg" alt="" width="28" height="27" loading="lazy">O instalador do Zelo no GitHub</h3>
+            <p>Instalador de 69 MB, ou zip leve de 3,9 MB para quem tem o .NET 10.</p>
+            <a class="link" href="https://github.com/ryuudevoper/Zelo/releases">Ver as versões no GitHub</a>
+          </div>
+          <div class="way">
+            <h3><img class="ic" src="img/nyxz-hub.svg" alt="" width="28" height="28" loading="lazy">O Zelo pelo Nyxz Hub</h3>
+            <p>O Hub instala o Zelo e atualiza sozinho quando sai versão nova.</p>
+            <a class="link" href="https://hub.nyxz.vip">Abrir o Nyxz Hub</a>
+          </div>
+          <div class="way">
+            <h3><img class="ic" src="assets/icons/windows.svg" alt="" width="28" height="28" loading="lazy">O Zelo pelo winget</h3>
+            <p class="cmd">winget install --id RyuuDev.Zelo -e</p>
+            <a class="link" href="https://github.com/microsoft/winget-pkgs/pull/501646">Acompanhar a aprovação da Microsoft</a>
+          </div>
+        </div>
+        <div class="frame frame--split span-6 start-7">
+          <img class="frame__img shot" src="img/configuracoes-conteudo.webp" alt="As Configurações do Zelo: idioma, ícone ao lado do relógio e a busca por versão nova" loading="lazy" style="object-position: left top" data-source="client" data-subject="configurações do Zelo" srcset="img/configuracoes-conteudo-400.webp 400w, img/configuracoes-conteudo-800.webp 800w, img/configuracoes-conteudo.webp 1055w" sizes="(max-width: 639px) 342px, (max-width: 1023px) 672px, 640px" width="1055" height="781">
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Baixe o Zelo de graça</h2><p class="t-lead">Versão 0.7.0 para Windows 10 e 11, de código aberto.</p></div>
+        <a class="btn btn--primary" href="https://github.com/ryuudevoper/Zelo/releases/latest">Baixar o Zelo<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word" aria-hidden="true">Zelo</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-4">
+          <a class="nav__logo" href="#top"><img src="img/zelo.svg" alt="" width="28" height="28" loading="lazy">Zelo</a>
+          <p class="footer__lede">Diagnóstico e manutenção do PC com Windows.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Zelo</h3><ul><li><a href="#checkup">Check-up</a></li><li><a href="#recursos">Recursos</a></li><li><a href="#perguntas">Perguntas</a></li><li><a href="#instalar">Instalar</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Código</h3><ul><li><a href="https://github.com/ryuudevoper/Zelo">GitHub</a></li><li><a href="https://github.com/ryuudevoper/Zelo/releases/latest">Notas da versão</a></li><li><a href="https://github.com/ryuudevoper/Zelo/blob/main/LICENSE">Licença MIT</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Contato</h3><ul><li><a href="https://github.com/ryuudevoper/Zelo/issues">Abrir uma issue</a></li><li><a href="https://github.com/ryuudevoper/Zelo/blob/main/SECURITY.md">Falha de segurança</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Contribuidores do Zelo</span>
+        <div class="socials"></div>
+        <span class="t-small muted">Nomes e logos de produtos são marcas dos seus donos.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>
