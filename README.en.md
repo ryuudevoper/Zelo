@@ -31,6 +31,8 @@
 <br>
 <img src="docs/imagens/zelo-demo.gif" width="860" alt="Animation showing Zelo: diagnostics, screens and features">
 
+<p><sub>If Zelo helped you, give the repository a star: that is how more people find the project.</sub></p>
+
 </div>
 
 ---
