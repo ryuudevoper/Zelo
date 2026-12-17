@@ -21,6 +21,8 @@
 &nbsp;·&nbsp;
 <a href="https://hub.nyxz.vip"><b>Install with Nyxz Hub</b></a>
 &nbsp;·&nbsp;
+<a href="https://ryuudevoper.github.io/Zelo/">Website</a>
+&nbsp;·&nbsp;
 <a href="#building">Build</a>
 </p>
 

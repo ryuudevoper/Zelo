@@ -21,6 +21,8 @@
 &nbsp;·&nbsp;
 <a href="https://hub.nyxz.vip"><b>Instalar pelo Nyxz Hub</b></a>
 &nbsp;·&nbsp;
+<a href="https://ryuudevoper.github.io/Zelo/">Página do Zelo</a>
+&nbsp;·&nbsp;
 <a href="#compilar">Compilar</a>
 &nbsp;·&nbsp;
 <a href="docs/PESQUISA.md">Por que cada escolha</a>
