@@ -3,14 +3,14 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:c="clr-namespace:Zelo.Controls"
         Title="Zelo" Width="380" SizeToContent="Height" WindowStyle="SingleBorderWindow" ResizeMode="NoResize"
-        Background="#17181B" Topmost="True" ShowInTaskbar="False" ShowActivated="False"
+        Background="#121213" Topmost="True" ShowInTaskbar="False" ShowActivated="False"
         FontFamily="{StaticResource UiFont}" Foreground="{StaticResource Text}">
     <!-- Aviso discreto no canto da tela, com cantos e sombra do próprio Windows. Fecha sozinho. -->
     <WindowChrome.WindowChrome>
         <WindowChrome CaptionHeight="0" ResizeBorderThickness="0" GlassFrameThickness="0" UseAeroCaptionButtons="False"/>
     </WindowChrome.WindowChrome>
     <DockPanel Margin="16,14">
-        <c:LogoMark DockPanel.Dock="Left" Width="34" Height="34" VerticalAlignment="Top" Margin="0,0,12,0"/>
+        <c:LogoMark Small="True" DockPanel.Dock="Left" Width="34" Height="34" VerticalAlignment="Top" Margin="0,0,12,0"/>
         <StackPanel>
             <DockPanel>
                 <Button DockPanel.Dock="Right" Style="{StaticResource Ghost}" Content="&#xE711;" FontFamily="{StaticResource Icons}"

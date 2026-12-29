@@ -14,7 +14,7 @@
         </DataTemplate>
     </UserControl.Resources>
     <DockPanel>
-        <c:PageHeader DockPanel.Dock="Top" Glyph="&#xE9E9;" Title="Ventoinhas"
+        <c:PageHeader DockPanel.Dock="Top" Title="Ventoinhas"
                       Subtitle="Curva de velocidade por temperatura, com travas de segurança. Quando desligado ou ao fechar o Zelo, a ventoinha volta ao controle automático da placa."/>
         <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
             <ProgressBar x:Name="Bar" Visibility="Collapsed"/>
@@ -33,8 +33,8 @@
                     </DockPanel>
                 </Border>
 
-                <TextBlock Text="VENTOINHAS ENCONTRADAS" Style="{StaticResource Caps}" Margin="2,0,0,8"/>
-                <TextBlock x:Name="NoFans" Style="{StaticResource Sub}" Margin="2,0,0,12" Visibility="Collapsed"
+                <TextBlock Text="Ventoinhas encontradas" Style="{StaticResource Caps}" Margin="0,12,0,8"/>
+                <TextBlock x:Name="NoFans" Style="{StaticResource Sub}" Margin="0,0,0,12" Visibility="Collapsed"
                            Text="Nenhuma ventoinha com controle por software foi encontrada. Na placa-mãe, instale o PawnIO (página Sensores) e abra o Zelo como administrador."/>
                 <ItemsControl x:Name="FanList">
                     <ItemsControl.ItemTemplate>
@@ -49,11 +49,11 @@
                                         <TextBlock Style="{StaticResource Sub}" FontSize="12"><Run Text="{Binding Hardware, Mode=OneWay}"/><Run Text=" · "/><Run Text="{Binding CurveName, Mode=OneWay}"/></TextBlock>
                                     </StackPanel>
                                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                        <TextBlock Text="TEMPERATURA" Style="{StaticResource Caps}"/>
+                                        <TextBlock Text="Temperatura" Style="{StaticResource Caps}"/>
                                         <TextBlock Text="{Binding TempText}"/>
                                     </StackPanel>
                                     <StackPanel Grid.Column="2" VerticalAlignment="Center">
-                                        <TextBlock Text="AGORA" Style="{StaticResource Caps}"/>
+                                        <TextBlock Text="Agora" Style="{StaticResource Caps}"/>
                                         <TextBlock Text="{Binding Now}"/>
                                     </StackPanel>
                                     <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center">
@@ -88,7 +88,7 @@
                         </StackPanel>
                     </Border>
                 </UniformGrid>
-                <TextBlock Style="{StaticResource Sub}" FontSize="12" Margin="2,4,0,0"
+                <TextBlock Style="{StaticResource Sub}" FontSize="12" Margin="0,4,0,0"
                            Text="A linha clara já mostra as travas aplicadas. Edite os pontos (temperatura → velocidade) e clique fora do campo para valer."/>
             </StackPanel>
         </ScrollViewer>

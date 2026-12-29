@@ -3,29 +3,50 @@
                     xmlns:core="clr-namespace:Zelo.Core">
 
     <!-- ============ Paleta ============
-         Grafite neutro. Uma cor de destaque discreta (azul-acinzentado) só para foco e seleção.
-         Verde/amarelo/vermelho suaves aparecem só em ícones e textos de estado, sempre com palavra junto. -->
-    <SolidColorBrush x:Key="Bg" Color="#111214"/>
-    <SolidColorBrush x:Key="Panel" Color="#17181B"/>
-    <SolidColorBrush x:Key="Panel2" Color="#1E1F23"/>
-    <SolidColorBrush x:Key="Hover" Color="#26272C"/>
-    <SolidColorBrush x:Key="Line" Color="#292A2F"/>
-    <SolidColorBrush x:Key="Line2" Color="#34353B"/>
-    <SolidColorBrush x:Key="Text" Color="#E8E8EA"/>
-    <SolidColorBrush x:Key="Muted" Color="#9A9BA2"/>
-    <SolidColorBrush x:Key="Faint" Color="#888990"/>
-    <SolidColorBrush x:Key="Accent" Color="#8CA3C7"/>
-    <SolidColorBrush x:Key="AccentSoft" Color="#252A33"/>
-    <SolidColorBrush x:Key="Ok" Color="#7DB592"/>
-    <SolidColorBrush x:Key="Warn" Color="#C8AA60"/>
-    <SolidColorBrush x:Key="Bad" Color="#D07A70"/>
-    <SolidColorBrush x:Key="Info" Color="#8CA3C7"/>
+         Carvão neutro e branco-pérola, as cores da marca. A cor entra por função:
+         cada peça do PC tem a sua (processador, placa de vídeo, memória, disco), igual em todas as páginas,
+         e verde/laranja/vermelho aparecem só em estados, sempre com palavra junto. -->
+    <SolidColorBrush x:Key="Bg" Color="#0B0B0C"/>
+    <SolidColorBrush x:Key="Panel" Color="#121213"/>
+    <SolidColorBrush x:Key="Panel2" Color="#1A1A1C"/>
+    <SolidColorBrush x:Key="Hover" Color="#232326"/>
+    <SolidColorBrush x:Key="Line" Color="#212124"/>
+    <SolidColorBrush x:Key="Line2" Color="#313135"/>
+    <SolidColorBrush x:Key="Text" Color="#F3F1ED"/>
+    <SolidColorBrush x:Key="Muted" Color="#A3A19C"/>
+    <SolidColorBrush x:Key="Faint" Color="#8C8A86"/>
+    <SolidColorBrush x:Key="Accent" Color="#EFE9DD"/>
+    <SolidColorBrush x:Key="AccentSoft" Color="#1E1E20"/>
+    <SolidColorBrush x:Key="Ok" Color="#8CCB6B"/>
+    <SolidColorBrush x:Key="Warn" Color="#FF9D45"/>
+    <SolidColorBrush x:Key="Bad" Color="#FF6B5E"/>
+    <SolidColorBrush x:Key="Info" Color="#7FB0FF"/>
+    <!-- Peças do PC -->
+    <SolidColorBrush x:Key="HueCpu" Color="#7FB0FF"/>
+    <SolidColorBrush x:Key="HueGpu" Color="#BB9CF7"/>
+    <SolidColorBrush x:Key="HueRam" Color="#56D1BC"/>
+    <SolidColorBrush x:Key="HueDisk" Color="#E8CFA0"/>
     <!-- Botão principal: claro sobre fundo escuro, sem gradiente -->
-    <SolidColorBrush x:Key="PrimaryBg" Color="#E8E8EA"/>
-    <SolidColorBrush x:Key="PrimaryFg" Color="#111214"/>
+    <SolidColorBrush x:Key="PrimaryBg" Color="#F3F1ED"/>
+    <SolidColorBrush x:Key="PrimaryFg" Color="#0B0B0C"/>
     <!-- Logo: único lugar com cor de marca -->
-    <SolidColorBrush x:Key="MarkTile" Color="#1F2024"/>
-    <SolidColorBrush x:Key="MarkDot" Color="#8CA3C7"/>
+    <SolidColorBrush x:Key="MarkTile" Color="#121213"/>
+    <SolidColorBrush x:Key="MarkDot" Color="#EFE9DD"/>
+
+    <!-- Superfícies lisas: a profundidade vem do degrau de tom e do fio na borda -->
+    <SolidColorBrush x:Key="CardBg" Color="#121213"/>
+    <SolidColorBrush x:Key="CardLine" Color="#232326"/>
+
+    <!-- A marca em miniatura, para mostrar a página aberta: a estrela e o arco dela. Grade de 16×16. -->
+    <CombinedGeometry x:Key="MarkMini" GeometryCombineMode="Union">
+        <CombinedGeometry.Geometry1><EllipseGeometry Center="6.4,9.6" RadiusX="4.4" RadiusY="4.4"/></CombinedGeometry.Geometry1>
+        <CombinedGeometry.Geometry2>
+            <CombinedGeometry GeometryCombineMode="Exclude">
+                <CombinedGeometry.Geometry1><EllipseGeometry Center="8.4,7.6" RadiusX="4.5" RadiusY="4.5"/></CombinedGeometry.Geometry1>
+                <CombinedGeometry.Geometry2><EllipseGeometry Center="7.4,8.6" RadiusX="4.4" RadiusY="4.4"/></CombinedGeometry.Geometry2>
+            </CombinedGeometry>
+        </CombinedGeometry.Geometry2>
+    </CombinedGeometry>
 
     <FontFamily x:Key="Icons">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
     <FontFamily x:Key="UiFont">Segoe UI Variable Text, Segoe UI</FontFamily>
@@ -35,9 +56,7 @@
     <core:LevelBrushConverter x:Key="LevelBrush"/>
     <core:LevelGlyphConverter x:Key="LevelGlyph"/>
 
-    <!-- ============ Logo ============ -->
-    <!-- "Z" geométrico em traço único, com um ponto de destaque. Grade de 64×64. -->
-    <Geometry x:Key="LogoPulse">M20,21 L44,21 L20,43 L44,43</Geometry>
+    <!-- ============ Letreiro ============ -->
     <!-- Letreiro desenhado à mão em traço, uma figura por letra. Grade de 94×36. -->
     <Geometry x:Key="WordZ">M3,7 L23,7 L3,32 L23,32</Geometry>
     <Geometry x:Key="WordE">M31,22 L51,22 A10,10 0 1 0 48.07,29.07</Geometry>
@@ -49,7 +68,7 @@
         <Setter Property="Control.Template">
             <Setter.Value>
                 <ControlTemplate>
-                    <Rectangle Margin="-3" Stroke="#8CA3C7" StrokeThickness="2" RadiusX="9" RadiusY="9"/>
+                    <Rectangle Margin="-3" Stroke="#EFE9DD" StrokeThickness="2" RadiusX="9" RadiusY="9"/>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
@@ -60,7 +79,7 @@
         <Setter Property="Control.Template">
             <Setter.Value>
                 <ControlTemplate>
-                    <Rectangle Margin="12,1" Stroke="#8CA3C7" StrokeThickness="1.5" RadiusX="8" RadiusY="8" SnapsToDevicePixels="True"/>
+                    <Rectangle Margin="12,0" Stroke="#EFE9DD" StrokeThickness="1.5" RadiusX="8" RadiusY="8" SnapsToDevicePixels="True"/>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
@@ -69,7 +88,7 @@
         <Setter Property="Control.Template">
             <Setter.Value>
                 <ControlTemplate>
-                    <Rectangle Margin="0,0,2,0" Stroke="#8CA3C7" StrokeThickness="1.5" RadiusX="7" RadiusY="7" SnapsToDevicePixels="True"/>
+                    <Rectangle Margin="0,0,2,0" Stroke="#EFE9DD" StrokeThickness="1.5" RadiusX="7" RadiusY="7" SnapsToDevicePixels="True"/>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
@@ -83,7 +102,7 @@
 
     <Style x:Key="H1" TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{StaticResource DisplayFont}"/>
-        <Setter Property="FontSize" Value="26"/>
+        <Setter Property="FontSize" Value="28"/>
         <Setter Property="FontWeight" Value="SemiBold"/>
     </Style>
     <Style x:Key="H2" TargetType="TextBlock">
@@ -98,28 +117,23 @@
         <Setter Property="FontSize" Value="13"/>
     </Style>
     <Style x:Key="Caps" TargetType="TextBlock">
-        <Setter Property="Foreground" Value="{StaticResource Faint}"/>
-        <Setter Property="FontSize" Value="11"/>
-        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+        <Setter Property="FontSize" Value="12"/>
     </Style>
     <Style x:Key="Big" TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{StaticResource DisplayFont}"/>
-        <Setter Property="FontSize" Value="22"/>
+        <Setter Property="FontSize" Value="24"/>
         <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Typography.NumeralAlignment" Value="Tabular"/>
     </Style>
 
     <Style x:Key="Card" TargetType="Border">
-        <Setter Property="Background" Value="{StaticResource Panel}"/>
-        <Setter Property="BorderBrush" Value="{StaticResource Line}"/>
+        <Setter Property="Background" Value="{StaticResource CardBg}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource CardLine}"/>
         <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="CornerRadius" Value="10"/>
-        <Setter Property="Padding" Value="18"/>
+        <Setter Property="CornerRadius" Value="14"/>
+        <Setter Property="Padding" Value="20"/>
         <Setter Property="Margin" Value="0,0,12,12"/>
-        <Style.Triggers>
-            <Trigger Property="IsMouseOver" Value="True">
-                <Setter Property="BorderBrush" Value="{StaticResource Line2}"/>
-            </Trigger>
-        </Style.Triggers>
     </Style>
 
     <!-- Quadradinho com ícone, usado em títulos de página e cartões -->
@@ -132,15 +146,6 @@
         <Setter Property="BorderThickness" Value="1"/>
     </Style>
 
-    <Style x:Key="Badge" TargetType="Border">
-        <Setter Property="CornerRadius" Value="6"/>
-        <Setter Property="Padding" Value="7,3"/>
-        <Setter Property="HorizontalAlignment" Value="Left"/>
-        <Setter Property="VerticalAlignment" Value="Center"/>
-        <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="BorderBrush" Value="{StaticResource Line2}"/>
-        <Setter Property="Background" Value="{StaticResource Panel2}"/>
-    </Style>
 
     <!-- ============ Botões (ícone opcional via core:Ico.Glyph) ============ -->
     <Style TargetType="Button">
@@ -172,7 +177,7 @@
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="h" Property="Opacity" Value="0.06"/>
-                            <Setter TargetName="b" Property="BorderBrush" Value="#4A4B52"/>
+                            <Setter TargetName="b" Property="BorderBrush" Value="#46464B"/>
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
                             <Setter TargetName="h" Property="Opacity" Value="0.02"/>
@@ -204,7 +209,7 @@
         <Setter Property="BorderBrush" Value="{StaticResource Line2}"/>
         <Setter Property="CaretBrush" Value="{StaticResource Text}"/>
         <Setter Property="SelectionBrush" Value="{StaticResource Accent}"/>
-        <Setter Property="Padding" Value="8,6"/>
+        <Setter Property="Padding" Value="6,3"/>
         <Setter Property="MinHeight" Value="36"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Setter Property="Template">
@@ -334,7 +339,7 @@
                 <ControlTemplate TargetType="CheckBox">
                     <StackPanel Orientation="Horizontal" Background="Transparent">
                         <Border x:Name="box" Width="18" Height="18" CornerRadius="5" BorderThickness="1.5"
-                                BorderBrush="#5A5D68" Background="{StaticResource Panel2}" VerticalAlignment="Center">
+                                BorderBrush="#55555B" Background="{StaticResource Panel2}" VerticalAlignment="Center">
                             <TextBlock x:Name="tick" Text="&#xE73E;" Style="{StaticResource Icon}" FontSize="12"
                                        Foreground="{StaticResource PrimaryFg}" HorizontalAlignment="Center" Visibility="Collapsed"/>
                         </Border>
@@ -347,7 +352,7 @@
                             <Setter TargetName="tick" Property="Visibility" Value="Visible"/>
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="box" Property="BorderBrush" Value="#8A8D98"/>
+                            <Setter TargetName="box" Property="BorderBrush" Value="#8E8C88"/>
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter Property="Opacity" Value="0.45"/>
@@ -368,7 +373,7 @@
                 <ControlTemplate TargetType="RadioButton">
                     <StackPanel Orientation="Horizontal" Background="Transparent">
                         <Grid Width="18" Height="18" VerticalAlignment="Center">
-                            <Ellipse x:Name="ring" StrokeThickness="1.5" Stroke="#5A5D68" Fill="{StaticResource Panel2}"/>
+                            <Ellipse x:Name="ring" StrokeThickness="1.5" Stroke="#55555B" Fill="{StaticResource Panel2}"/>
                             <Ellipse x:Name="dot" Width="8" Height="8" Fill="{StaticResource PrimaryFg}" Visibility="Collapsed"/>
                         </Grid>
                         <ContentPresenter Margin="8,0,0,0" VerticalAlignment="Center"/>
@@ -380,7 +385,7 @@
                             <Setter TargetName="dot" Property="Visibility" Value="Visible"/>
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="ring" Property="Stroke" Value="#8A8D98"/>
+                            <Setter TargetName="ring" Property="Stroke" Value="#8E8C88"/>
                         </Trigger>
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter Property="Opacity" Value="0.45"/>
@@ -398,8 +403,8 @@
                 <ControlTemplate TargetType="CheckBox">
                     <StackPanel Orientation="Horizontal" Background="Transparent">
                         <Grid Width="42" Height="22">
-                            <Border x:Name="track" CornerRadius="11" Background="{StaticResource Panel2}" BorderBrush="#5A5D68" BorderThickness="1.5"/>
-                            <Ellipse x:Name="knob" Width="12" Height="12" Fill="#A0A3AD" HorizontalAlignment="Left" Margin="5,0,0,0"/>
+                            <Border x:Name="track" CornerRadius="11" Background="{StaticResource Panel2}" BorderBrush="#55555B" BorderThickness="1.5"/>
+                            <Ellipse x:Name="knob" Width="12" Height="12" Fill="#A8A6A1" HorizontalAlignment="Left" Margin="5,0,0,0"/>
                         </Grid>
                         <ContentPresenter Margin="10,0,0,0" VerticalAlignment="Center"/>
                     </StackPanel>
@@ -420,7 +425,7 @@
     <!-- Barra de progresso fina com gradiente; a indeterminada desliza -->
     <Style TargetType="ProgressBar">
         <Setter Property="Height" Value="3"/>
-        <Setter Property="Foreground" Value="#B9BBC2"/>
+        <Setter Property="Foreground" Value="#EFE9DD"/>
         <Setter Property="Background" Value="{StaticResource Panel2}"/>
         <Setter Property="BorderThickness" Value="0"/>
         <Setter Property="Template">
@@ -462,13 +467,13 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Thumb">
-                    <Border x:Name="t" CornerRadius="4" Background="#3D3F48"/>
+                    <Border x:Name="t" CornerRadius="4" Background="#2C2C30"/>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="t" Property="Background" Value="#565966"/>
+                            <Setter TargetName="t" Property="Background" Value="#444449"/>
                         </Trigger>
                         <Trigger Property="IsDragging" Value="True">
-                            <Setter TargetName="t" Property="Background" Value="#6A6D7A"/>
+                            <Setter TargetName="t" Property="Background" Value="#56565C"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -509,12 +514,11 @@
 
     <!-- ============ Tabelas ============ -->
     <Style TargetType="DataGrid">
-        <Setter Property="Background" Value="{StaticResource Panel}"/>
+        <Setter Property="Background" Value="{StaticResource CardBg}"/>
         <Setter Property="Foreground" Value="{StaticResource Text}"/>
-        <Setter Property="BorderBrush" Value="{StaticResource Line}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource CardLine}"/>
         <Setter Property="BorderThickness" Value="1"/>
         <Setter Property="RowBackground" Value="Transparent"/>
-        <Setter Property="AlternatingRowBackground" Value="#08FFFFFF"/>
         <Setter Property="HorizontalGridLinesBrush" Value="{StaticResource Line}"/>
         <Setter Property="GridLinesVisibility" Value="Horizontal"/>
         <Setter Property="HeadersVisibility" Value="Column"/>
@@ -566,13 +570,34 @@
         </Setter>
     </Style>
     <Style TargetType="DataGridColumnHeader">
-        <Setter Property="Background" Value="{StaticResource Panel2}"/>
+        <Setter Property="Background" Value="Transparent"/>
         <Setter Property="Foreground" Value="{StaticResource Muted}"/>
         <Setter Property="Padding" Value="10,9"/>
         <Setter Property="BorderBrush" Value="{StaticResource Line}"/>
         <Setter Property="BorderThickness" Value="0,0,0,1"/>
         <Setter Property="FontSize" Value="12"/>
-        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="FontWeight" Value="Normal"/>
+    </Style>
+    <!-- Colunas de número: alinhadas à direita, com algarismos da mesma largura -->
+    <Style x:Key="NumHeader" TargetType="DataGridColumnHeader" BasedOn="{StaticResource {x:Type DataGridColumnHeader}}">
+        <Setter Property="HorizontalContentAlignment" Value="Right"/>
+    </Style>
+    <Style x:Key="NumCell" TargetType="TextBlock">
+        <Setter Property="HorizontalAlignment" Value="Right"/>
+        <Setter Property="Typography.NumeralAlignment" Value="Tabular"/>
+    </Style>
+    <!-- Grupos sem o recuo padrão do WPF: as linhas ficam na mesma coluna do cabeçalho -->
+    <Style TargetType="GroupItem">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="GroupItem">
+                    <StackPanel>
+                        <ContentPresenter/>
+                        <ItemsPresenter x:Name="ItemsPresenter"/>
+                    </StackPanel>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
     </Style>
     <Style TargetType="DataGridRow">
         <Style.Triggers>
@@ -661,11 +686,11 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ListBoxItem">
-                    <Grid Margin="12,1" Height="36">
+                    <Grid Margin="12,0" Height="32">
                         <Border x:Name="bg" CornerRadius="8" Background="Transparent"/>
                         <StackPanel Orientation="Horizontal" Margin="16,0,8,0" VerticalAlignment="Center">
-                            <TextBlock x:Name="ico" Text="{TemplateBinding core:Ico.Glyph}" Style="{StaticResource Icon}" FontSize="17"
-                                       Width="22" Foreground="{TemplateBinding Foreground}"/>
+                            <TextBlock x:Name="ico" Text="{TemplateBinding core:Ico.Glyph}" Style="{StaticResource Icon}"
+                                       Width="20" Foreground="{TemplateBinding Foreground}"/>
                             <ContentPresenter Margin="12,0,0,0" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Grid>
@@ -675,9 +700,9 @@
                             <Setter Property="Foreground" Value="{StaticResource Text}"/>
                         </Trigger>
                         <Trigger Property="IsSelected" Value="True">
-                            <Setter TargetName="bg" Property="Background" Value="{StaticResource Hover}"/>
+                            <Setter TargetName="bg" Property="Background" Value="{StaticResource AccentSoft}"/>
                             <Setter Property="Foreground" Value="{StaticResource Text}"/>
-                            <Setter TargetName="ico" Property="Foreground" Value="{StaticResource Text}"/>
+                            <Setter TargetName="ico" Property="Foreground" Value="{StaticResource Accent}"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

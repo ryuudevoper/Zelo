@@ -22,6 +22,12 @@ public partial class TweaksPage : UserControl
         };
     }
 
+    void Toggle_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not Button { DataContext: Tweak t }) return;
+        if (t.Applied) Revert_Click(sender, e); else Apply_Click(sender, e);
+    }
+
     async void Apply_Click(object sender, RoutedEventArgs e)
     {
         if (sender is not Button { DataContext: Tweak t }) return;

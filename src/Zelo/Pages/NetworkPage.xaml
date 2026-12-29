@@ -6,7 +6,7 @@
     <DockPanel>
         <Grid DockPanel.Dock="Top">
             <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-            <c:PageHeader Glyph="&#xE701;" Title="Rede"
+            <c:PageHeader Title="Rede"
                           Subtitle="Ping, variação (jitter) e perda de pacotes até o roteador, a internet e o servidor que você quiser. Mostra se o problema é do Wi-Fi, do roteador ou do provedor."/>
             <StackPanel x:Name="Actions" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top" Margin="24,6,0,0">
                 <Button core:Ico.Glyph="&#xE768;" Content="Testar conexão" Style="{StaticResource Primary}" Click="Run_Click" Margin="0"/>
@@ -25,11 +25,11 @@
                             <ColumnDefinition Width="Auto"/><ColumnDefinition/>
                         </Grid.ColumnDefinitions>
                         <StackPanel>
-                            <TextBlock Text="CONEXÃO" Style="{StaticResource Caps}"/>
+                            <TextBlock Text="Conexão" Style="{StaticResource Caps}"/>
                             <TextBlock x:Name="LinkText" Style="{StaticResource Big}" Margin="0,6,0,0" Text="—"/>
                         </StackPanel>
                         <StackPanel Grid.Column="1" Margin="40,0,0,0">
-                            <TextBlock Text="SERVIDOR EXTRA (OPCIONAL)" Style="{StaticResource Caps}"/>
+                            <TextBlock Text="Servidor extra (opcional)" Style="{StaticResource Caps}"/>
                             <TextBox x:Name="Extra" Margin="0,6,0,0" MaxWidth="360" HorizontalAlignment="Left" Width="360"
                                      AutomationProperties.Name="Endereço de servidor extra"/>
                             <TextBlock Style="{StaticResource Sub}" FontSize="12" Margin="0,6,0,0"
@@ -48,7 +48,7 @@
                     </DockPanel>
                 </Border>
 
-                <TextBlock Text="PING" Style="{StaticResource Caps}" Margin="2,4,0,8"/>
+                <TextBlock Text="Ping" Style="{StaticResource Caps}" Margin="0,12,0,8"/>
                 <DataGrid x:Name="PingGrid" Margin="0,0,0,16">
                     <DataGrid.Columns>
                         <DataGridTemplateColumn Width="40">
@@ -68,10 +68,10 @@
                     </DataGrid.Columns>
                 </DataGrid>
 
-                <DockPanel Margin="2,4,0,8">
-                    <Button x:Name="UsageBtn" DockPanel.Dock="Right" core:Ico.Glyph="&#xE768;" Content="Medir" Click="Usage_Click"/>
+                <DockPanel Margin="0,12,0,8">
+                    <Button x:Name="UsageBtn" DockPanel.Dock="Right" core:Ico.Glyph="&#xE768;" Content="Medir" Click="Usage_Click" VerticalAlignment="Center" Margin="16,0,0,0"/>
                     <StackPanel>
-                        <TextBlock Text="QUEM ESTÁ USANDO A INTERNET" Style="{StaticResource Caps}"/>
+                        <TextBlock Text="Quem está usando a internet" Style="{StaticResource Caps}"/>
                         <TextBlock x:Name="UsageNote" Style="{StaticResource Sub}" Margin="0,4,0,0"
                                    Text="Mostra quanto cada programa baixou e enviou enquanto a medição estiver ligada. Conta só o tamanho do tráfego, sem ler nada do conteúdo. Precisa de administrador."/>
                     </StackPanel>
@@ -85,7 +85,7 @@
                     </DataGrid.Columns>
                 </DataGrid>
 
-                <TextBlock Text="DNS (TEMPO PARA ACHAR UM SITE)" Style="{StaticResource Caps}" Margin="2,4,0,8"/>
+                <TextBlock Text="DNS (tempo para achar um site)" Style="{StaticResource Caps}" Margin="0,12,0,8"/>
                 <DataGrid x:Name="DnsGrid">
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="Servidor DNS" Binding="{Binding Name}" Width="1.5*"/>
@@ -94,7 +94,7 @@
                         <DataGridTextColumn Header="" Binding="{Binding Note}" Width="*"/>
                     </DataGrid.Columns>
                 </DataGrid>
-                <TextBlock Style="{StaticResource Sub}" FontSize="12" Margin="2,8,0,0"
+                <TextBlock Style="{StaticResource Sub}" FontSize="12" Margin="0,8,0,0"
                            Text="DNS mais rápido deixa sites e lojas de jogos abrirem um pouco mais rápido; não muda o ping dentro do jogo. Para trocar: Configurações › Rede e Internet › (sua conexão) › Atribuição de servidor DNS."/>
             </StackPanel>
         </ScrollViewer>

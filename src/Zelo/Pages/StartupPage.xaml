@@ -4,7 +4,7 @@
              xmlns:core="clr-namespace:Zelo.Core"
              xmlns:c="clr-namespace:Zelo.Controls">
     <DockPanel>
-        <c:PageHeader DockPanel.Dock="Top" Glyph="&#xE7E8;" Title="Inicialização" Subtitle="Programas que abrem junto com o Windows. Desativar funciona igual ao Gerenciador de Tarefas: a entrada continua lá, só não abre, e dá para reativar quando quiser."/>
+        <c:PageHeader DockPanel.Dock="Top" Title="Inicialização" Subtitle="Programas que abrem junto com o Windows. Desativar funciona igual ao Gerenciador de Tarefas: a entrada continua lá, só não abre, e dá para reativar quando quiser."/>
         <StackPanel x:Name="Actions" DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,12">
             <Button core:Ico.Glyph="&#xE72C;" Content="Atualizar" Click="Refresh_Click"/>
             <Button core:Ico.Glyph="&#xE7E8;" Content="Desativar" Style="{StaticResource Primary}" Click="Disable_Click"/>

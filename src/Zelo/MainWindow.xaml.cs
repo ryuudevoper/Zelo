@@ -20,12 +20,13 @@ public partial class MainWindow : Window
         InitializeComponent();
         _current = this;
         SourceInitialized += (_, _) => { Chrome.DarkTitleBar(this); Hotkeys.Attach(this, OverlayWindow.Toggle, GameActions.ToggleRecording); };
-        VersionText.Text = $"Versão {Ui.Version}";
+        VersionText.Text = Ui.Version;
+        System.Windows.Automation.AutomationProperties.SetName(VersionText, Loc.T($"Versão {Ui.Version}"));
         // Cor só no ícone; o resto fica neutro.
         AdminIcon.Text = Sys.IsAdmin ? "\uEA18" : "\uE730"; // escudo / escudo com aviso
         AdminIcon.Foreground = (Brush)FindResource(Sys.IsAdmin ? "Muted" : "Warn");
         AdminText.Text = Sys.IsAdmin ? "Administrador" : "Modo limitado";
-        AdminHint.Text = Sys.IsAdmin ? "Acesso completo ao sistema" : "Clique para abrir como administrador";
+        AdminHint.Text = Sys.IsAdmin ? "Acesso completo ao sistema" : "Abrir como administrador";
         System.Windows.Automation.AutomationProperties.SetName(AdminButton, $"{Loc.T(AdminText.Text)}. {Loc.T(AdminHint.Text)}");
         AdminButton.IsHitTestVisible = !Sys.IsAdmin;
         AdminButton.Focusable = !Sys.IsAdmin;
@@ -139,9 +140,9 @@ public partial class MainWindow : Window
         if (Nav.SelectedItem is not ListBoxItem item) return;
         if (!item.IsLoaded) { Dispatcher.BeginInvoke(() => MoveIndicator(animate), System.Windows.Threading.DispatcherPriority.Loaded); return; }
         var p = item.TransformToVisual(IndicatorLayer).Transform(new Point(0, 0));
-        // Dentro do fundo do item (não em cima do canto arredondado) e em pixel inteiro, para não borrar.
+        // No fim da linha, em pixel inteiro, para não borrar.
         double y = Math.Round(p.Y + (item.ActualHeight - Indicator.Height) / 2);
-        Canvas.SetLeft(Indicator, Math.Round(p.X + 16));
+        Canvas.SetLeft(Indicator, Math.Round(p.X + item.ActualWidth - 12 - 24));
         if (animate && Indicator.Opacity > 0) Anim.Double(IndicatorY, TranslateTransform.YProperty, y, 220);
         else { IndicatorY.BeginAnimation(TranslateTransform.YProperty, null); IndicatorY.Y = y; }
         Indicator.Opacity = 1;

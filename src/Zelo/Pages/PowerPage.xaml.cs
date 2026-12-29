@@ -76,7 +76,7 @@ public partial class PowerPage : UserControl
         {
             CapacityCard.Visibility = Visibility.Visible;
             var pts = b.Capacity.Select(c => (c.Day, (float?)c.Full)).ToList();
-            CapChart.Set([new ChartSeries("Capacidade", pts, false, Color.FromRgb(0xE6, 0xE7, 0xEA))],
+            CapChart.Set([new ChartSeries("Capacidade", pts, false, Color.FromRgb(0xEF, 0xE9, 0xDD))],
                 pts.First().Day, pts.Last().Day, "", Math.Ceiling(b.Design * 1.05 / 1000) * 1000);
         }
     }

@@ -15,6 +15,26 @@ public partial class OverviewPage : UserControl
     {
         InitializeComponent();
         Loaded += async (_, _) => { if (_data.Count == 0) { ShowSinceLast(); await Load(HardwareInfo.Preload); } };
+        // Em janela estreita, o desenho sai de lado para não ficar atrás do texto.
+        Hero.SizeChanged += (_, _) => Canvas.SetLeft(Mark, 180 + Math.Max(0, 960 - Hero.ActualWidth));
+        // Uso ao vivo só com a página na tela.
+        _live.Tick += (_, _) => ReadLive();
+        IsVisibleChanged += (_, _) => { if (IsVisible) { ReadLive(); _live.Start(); } else _live.Stop(); };
+    }
+
+    // ---------- Ao vivo ----------
+
+    readonly System.Windows.Threading.DispatcherTimer _live = new() { Interval = TimeSpan.FromSeconds(2) };
+
+    void ReadLive()
+    {
+        var hw = GameLive.Hardware();
+        if (hw.CpuLoad == null && hw.GpuLoad == null) return; // os sensores ainda estão abrindo
+        Chart.Push(hw.CpuLoad, hw.GpuLoad);
+        CpuLoad.Text = hw.CpuLoad is float c ? $"{c:0}%" : "—";
+        GpuLoad.Text = hw.GpuLoad is float g ? $"{g:0}%" : "—";
+        CpuTemp.Text = hw.CpuTemp is float ct ? $"{ct:0} °C" : "";
+        GpuTemp.Text = hw.GpuTemp is float gt ? $"{gt:0} °C" : "";
     }
 
     // ---------- Check-up guiado ----------
@@ -25,6 +45,7 @@ public partial class OverviewPage : UserControl
     /// <summary>Modo de capturas: roda só a análise (não aplica nada) para fotografar o cartão.</summary>
     public async Task<FrameworkElement> SnapshotCheckup()
     {
+        Hero.Visibility = Live.Visibility = Shortcuts.Visibility = Visibility.Collapsed; // a captura começa no topo do cartão
         Checkup_Click(this, new RoutedEventArgs());
         for (int i = 0; i < 120 && PlanPanel.Visibility != Visibility.Visible; i++) await Task.Delay(1000);
         await Task.Delay(800);
@@ -38,9 +59,9 @@ public partial class OverviewPage : UserControl
         var (boot, startup) = await Task.Run(() => (Boot.Read(30), Startup.List().Count(i => i.Enabled && !i.Missing)));
         var changes = Checkup.SinceLast(last, boot, startup, Checkup.SystemFreeBytes(), scoreNow);
         if (changes.Count == 0) return;
-        SinceTitle.Text = $"DESDE O ÚLTIMO CHECK-UP ({last.When:dd/MM/yyyy})";
+        SinceTitle.Text = $"Desde o último check-up ({last.When:dd/MM/yyyy})";
         SinceList.ItemsSource = changes;
-        SincePanel.Visibility = Visibility.Visible;
+        SincePanel.Visibility = CheckCard.Visibility = Visibility.Visible;
     }
 
     async void Checkup_Click(object sender, RoutedEventArgs e)
@@ -52,6 +73,9 @@ public partial class OverviewPage : UserControl
             using (Ui.Busy(CheckBtn, Bar, Status, "Fazendo o check-up…"))
                 _plan = await Checkup.Analyze(new Progress<string>(s => Status.Text = s), _cts.Token);
             ShowPlan(_plan);
+            // o resultado abre abaixo da dobra: leva a pessoa até ele
+            _ = Dispatcher.InvokeAsync(() => Scroller.ScrollToVerticalOffset(CheckCard.TranslatePoint(new Point(0, 0), (UIElement)Scroller.Content).Y),
+                System.Windows.Threading.DispatcherPriority.Loaded);
             ShowSinceLast(_plan.Score);
             Status.Text = "Check-up pronto. Confira a lista antes de aplicar.";
         }
@@ -90,7 +114,10 @@ public partial class OverviewPage : UserControl
 
         ApplyBtn.IsEnabled = p.Junk.Count > 0 || p.Tweaks.Count > 0;
         DoneText.Visibility = Visibility.Collapsed;
-        PlanPanel.Visibility = Visibility.Visible;
+        PlanPanel.Visibility = CheckCard.Visibility = Visibility.Visible;
+        // com o check-up feito, a frase e a luz passam a falar do resultado
+        Headline.Text = p.Problems.Count switch { 0 => "Tudo em ordem no PC", 1 => "1 ponto para olhar", int n => $"{n} pontos para olhar" };
+        Mark.Show(p.Problems.Any(f => f.Level == Severity.Critico) ? 2 : p.Problems.Count > 0 ? 1 : 0);
     }
 
     async void ApplyCheckup_Click(object sender, RoutedEventArgs e)
@@ -144,33 +171,48 @@ public partial class OverviewPage : UserControl
                 .Where(c => c != null && VisualTreeHelper.GetChildrenCount(c) > 0)
                 .Select(c => (FrameworkElement)VisualTreeHelper.GetChild(c!, 0));
             Anim.Stagger(cards);
-            Anim.Stagger(HeroGrid.Children.OfType<FrameworkElement>());
+            Anim.Stagger([Hero, Live, Shortcuts, CheckCard]);
         }, System.Windows.Threading.DispatcherPriority.Loaded);
     }
 
     void ShowSummary(Summary s)
     {
         CpuName.Text = s.Cpu;
-        CpuDetail.Text = s.CpuDetail;
+        CpuName.ToolTip = s.CpuDetail;
         GpuName.Text = s.Gpu;
-        GpuDetail.Text = s.GpuDetail;
-        RamTotal.Text = Fmt.Bytes(s.RamTotal);
-        RamDetail.Text = "em uso agora";
-        RamPct.Text = $"{s.RamUsedPct:0}%";
-        RamRing.Stroke = LevelBrush(s.RamUsedPct, 85, 95);
-        RamRing.AnimateTo(s.RamUsedPct);
-        DiskName.Text = s.DiskName;
+        GpuName.ToolTip = s.GpuDetail;
+        RamDetail.Text = $"{Fmt.Bytes((long)(s.RamTotal * s.RamUsedPct / 100))} de {Fmt.Bytes(s.RamTotal)} em uso";
         DiskDetail.Text = s.DiskDetail;
-        DiskPct.Text = $"{s.DiskUsedPct:0}%";
-        DiskRing.Stroke = LevelBrush(s.DiskUsedPct, 85, 93);
-        DiskRing.AnimateTo(s.DiskUsedPct);
+        DiskDetail.ToolTip = s.DiskName;
+        int ram = Meter(RamPct, RamState, RamGauge, RamLimit, s.RamUsedPct, 85, 95);
+        int disk = Meter(DiskPct, DiskState, DiskGauge, DiskLimit, s.DiskUsedPct, 85, 93);
+        if (_plan == null) Mark.Show(Math.Max(Math.Min(ram, 1), disk)); // memória cheia passa sozinha: no máximo atenção
+        if (_plan == null) Headline.Text = (ram, disk) switch
+        {
+            (0, 0) => "Memória e disco com folga",
+            (_, 0) => ram == 2 ? "Memória no limite" : "Memória perto do limite",
+            (0, _) => disk == 2 ? "Disco do Windows no limite" : "Disco do Windows perto do limite",
+            (2, 2) => "Memória e disco no limite",
+            (2, _) => "Memória no limite, disco perto do limite",
+            (_, 2) => "Disco no limite, memória perto do limite",
+            _ => "Memória e disco perto do limite",
+        };
         Header.Subtitle = $"{s.Windows} · ligado há {s.Uptime}";
     }
 
-    /// <summary>Gradiente normal; amarelo ou vermelho quando está perto de encher.</summary>
-    static Brush? LevelBrush(double pct, double warn, double bad) =>
-        pct >= bad ? (Brush)Application.Current.Resources["Bad"] :
-        pct >= warn ? (Brush)Application.Current.Resources["Warn"] : null;
+    /// <summary>Preenche um medidor e devolve o nível: 0 com folga, 1 perto do limite, 2 no limite.</summary>
+    static int Meter(TextBlock pct, TextBlock state, Controls.Gauge gauge, TextBlock limit, double value, double warn, double bad)
+    {
+        int level = value >= bad ? 2 : value >= warn ? 1 : 0;
+        pct.Text = $"{value:0}%";
+        state.Text = level switch { 2 => "No limite", 1 => "Perto do limite", _ => "Com folga" };
+        state.Foreground = (Brush)Application.Current.Resources[level switch { 2 => "Bad", 1 => "Warn", _ => "Muted" }];
+        gauge.Limit = warn;
+        gauge.Fill = level == 0 ? gauge.Hue : state.Foreground;
+        gauge.AnimateTo(value);
+        limit.Text = $"aviso em {warn:0}%";
+        return level;
+    }
 
     async void Refresh_Click(object sender, RoutedEventArgs e) => await Load();
 

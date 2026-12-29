@@ -6,7 +6,7 @@
     <DockPanel>
         <Grid DockPanel.Dock="Top">
             <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-            <c:PageHeader Glyph="&#xE721;" Title="Programas suspeitos" Subtitle="O que roda escondido no PC: tarefas agendadas, serviços, programas da inicialização e abertos, e extensões dos navegadores. Explica por que algo chama atenção. Não substitui o antivírus e não apaga nada."/>
+            <c:PageHeader Title="Programas suspeitos" Subtitle="O que roda escondido no PC: tarefas agendadas, serviços, programas da inicialização e abertos, e extensões dos navegadores. Explica por que algo chama atenção. Não substitui o antivírus e não apaga nada."/>
             <StackPanel x:Name="Actions" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top" Margin="24,6,0,0">
                 <Button core:Ico.Glyph="&#xE721;" Content="Procurar" Style="{StaticResource Primary}" Click="Scan_Click" Margin="0"/>
             </StackPanel>

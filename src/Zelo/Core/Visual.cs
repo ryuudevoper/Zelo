@@ -149,11 +149,11 @@ public class Ring : FrameworkElement
         if (size <= 0) return;
         double r = (size - Thickness) / 2;
         var c = new Point(ActualWidth / 2, ActualHeight / 2);
-        dc.DrawEllipse(null, new Pen(new SolidColorBrush(Color.FromRgb(0x2C, 0x2E, 0x35)), Thickness), c, r, r);
+        dc.DrawEllipse(null, new Pen(new SolidColorBrush(Color.FromRgb(0x26, 0x26, 0x29)), Thickness), c, r, r);
 
         double v = Math.Clamp(Value, 0, 100);
         if (v <= 0) return;
-        var brush = Stroke ?? new SolidColorBrush(Color.FromRgb(0xD6, 0xD7, 0xDB));
+        var brush = Stroke ?? new SolidColorBrush(Color.FromRgb(0xEF, 0xE9, 0xDD));
         var pen = new Pen(brush, Thickness) { StartLineCap = PenLineCap.Round, EndLineCap = PenLineCap.Round };
         if (v >= 99.99) { dc.DrawEllipse(null, pen, c, r, r); return; }
 
@@ -182,7 +182,7 @@ public static class Chrome
         DwmSetWindowAttribute(h, 33, ref round, sizeof(int));
         int dark = 1;
         DwmSetWindowAttribute(h, 20, ref dark, sizeof(int));
-        int border = 0x00322D2C;                                     // #2C2D32
+        int border = 0x002A2828;                                     // #28282A
         DwmSetWindowAttribute(h, 34, ref border, sizeof(int));
     }
 
@@ -195,9 +195,9 @@ public static class Chrome
         var h = new WindowInteropHelper(w).EnsureHandle();
         int on = 1;
         DwmSetWindowAttribute(h, 20, ref on, sizeof(int));          // modo escuro
-        int caption = 0x00141211;                                    // #111214 em COLORREF (BGR)
+        int caption = 0x000C0B0B;                                    // #0B0B0C em COLORREF (BGR)
         DwmSetWindowAttribute(h, 35, ref caption, sizeof(int));     // cor da barra
-        int border = 0x00352E2C;                                     // #2C2E35
+        int border = 0x002A2828;                                     // #28282A
         DwmSetWindowAttribute(h, 34, ref border, sizeof(int));      // cor da borda
     }
 }

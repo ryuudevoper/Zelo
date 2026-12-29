@@ -169,7 +169,7 @@ public partial class GamesPage : UserControl
         Low1.Text = s == null ? "—" : F(s.Low1);
         Low01.Text = s == null ? "—" : F(s.Low01);
         FrameTime.Text = s == null ? "—" : $"{s.FrameTimeMs:0.0} ms";
-        AvgLabel.Text = m.Recording ? "MÉDIA GRAVAÇÃO" : "MÉDIA 10 S";
+        AvgLabel.Text = m.Recording ? "Média gravação" : "Média 10 s";
         MinMax.Text = s == null ? "" : $"mín. {F(s.Min)} · máx. {F(s.Max)} FPS";
         GraphTitle.Text = s == null ? "Tempo de quadro" : $"Tempo de quadro · {s.Name}";
         Graph.SetValues(pid is int q ? m.FrameTimes(q) : []);

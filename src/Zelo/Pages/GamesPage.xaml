@@ -14,7 +14,7 @@
     <DockPanel>
         <Grid DockPanel.Dock="Top">
             <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-            <c:PageHeader Glyph="&#xE7FC;" Title="Jogos e FPS"
+            <c:PageHeader Title="Jogos e FPS"
                           Subtitle="FPS, média, 1% e 0,1% low e tempo de quadro de jogos em DirectX, sem injetar nada no jogo."/>
             <StackPanel Grid.Column="1" VerticalAlignment="Top" Margin="24,6,0,0">
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
@@ -94,38 +94,38 @@
                         <UniformGrid Columns="5" Margin="0,0,-12,0">
                             <Border Style="{StaticResource Stat}">
                                 <StackPanel>
-                                    <TextBlock Text="FPS AGORA" Style="{StaticResource Caps}"/>
+                                    <TextBlock Text="FPS agora" Style="{StaticResource Caps}"/>
                                     <TextBlock x:Name="FpsNow" Style="{StaticResource StatValue}" FontSize="30"/>
                                 </StackPanel>
                             </Border>
                             <Border Style="{StaticResource Stat}">
                                 <StackPanel>
-                                    <TextBlock x:Name="AvgLabel" Text="MÉDIA 10 S" Style="{StaticResource Caps}"/>
+                                    <TextBlock x:Name="AvgLabel" Text="Média 10 s" Style="{StaticResource Caps}"/>
                                     <TextBlock x:Name="FpsAvg" Style="{StaticResource StatValue}"/>
                                 </StackPanel>
                             </Border>
                             <Border Style="{StaticResource Stat}">
                                 <StackPanel>
-                                    <TextBlock Text="1% LOW" Style="{StaticResource Caps}"/>
+                                    <TextBlock Text="1% low" Style="{StaticResource Caps}"/>
                                     <TextBlock x:Name="Low1" Style="{StaticResource StatValue}"/>
                                 </StackPanel>
                             </Border>
                             <Border Style="{StaticResource Stat}">
                                 <StackPanel>
-                                    <TextBlock Text="0,1% LOW" Style="{StaticResource Caps}"/>
+                                    <TextBlock Text="0,1% low" Style="{StaticResource Caps}"/>
                                     <TextBlock x:Name="Low01" Style="{StaticResource StatValue}"/>
                                 </StackPanel>
                             </Border>
                             <Border Style="{StaticResource Stat}">
                                 <StackPanel>
-                                    <TextBlock Text="QUADRO" Style="{StaticResource Caps}"/>
+                                    <TextBlock Text="Quadro" Style="{StaticResource Caps}"/>
                                     <TextBlock x:Name="FrameTime" Style="{StaticResource StatValue}"/>
                                 </StackPanel>
                             </Border>
                         </UniformGrid>
 
                         <!-- Gráfico -->
-                        <Border Style="{StaticResource Card}">
+                        <Border Style="{StaticResource Card}" Margin="0,0,0,12">
                             <StackPanel>
                                 <DockPanel Margin="0,0,0,10">
                                     <TextBlock x:Name="MinMax" DockPanel.Dock="Right" Style="{StaticResource Sub}"/>
@@ -141,28 +141,40 @@
                         <UniformGrid Columns="4" Margin="0,0,-12,0">
                             <Border Style="{StaticResource Stat}">
                                 <StackPanel>
-                                    <TextBlock Text="GPU" Style="{StaticResource Caps}"/>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Ellipse Width="8" Height="8" Fill="{StaticResource HueGpu}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                        <TextBlock Text="GPU" Style="{StaticResource Caps}"/>
+                                    </StackPanel>
                                     <TextBlock x:Name="GpuLoad" Style="{StaticResource StatValue}"/>
                                     <TextBlock x:Name="GpuMore" Style="{StaticResource Sub}"/>
                                 </StackPanel>
                             </Border>
                             <Border Style="{StaticResource Stat}">
                                 <StackPanel>
-                                    <TextBlock Text="TEMPERATURA DA GPU" Style="{StaticResource Caps}"/>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Ellipse Width="8" Height="8" Fill="{StaticResource HueGpu}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                        <TextBlock Text="Temperatura da GPU" Style="{StaticResource Caps}"/>
+                                    </StackPanel>
                                     <TextBlock x:Name="GpuTemp" Style="{StaticResource StatValue}"/>
                                     <TextBlock x:Name="GpuPower" Style="{StaticResource Sub}"/>
                                 </StackPanel>
                             </Border>
                             <Border Style="{StaticResource Stat}">
                                 <StackPanel>
-                                    <TextBlock Text="CPU" Style="{StaticResource Caps}"/>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Ellipse Width="8" Height="8" Fill="{StaticResource HueCpu}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                        <TextBlock Text="CPU" Style="{StaticResource Caps}"/>
+                                    </StackPanel>
                                     <TextBlock x:Name="CpuLoad" Style="{StaticResource StatValue}"/>
                                     <TextBlock Text="uso total" Style="{StaticResource Sub}"/>
                                 </StackPanel>
                             </Border>
                             <Border Style="{StaticResource Stat}">
                                 <StackPanel>
-                                    <TextBlock Text="TEMPERATURA DA CPU" Style="{StaticResource Caps}"/>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Ellipse Width="8" Height="8" Fill="{StaticResource HueCpu}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                        <TextBlock Text="Temperatura da CPU" Style="{StaticResource Caps}"/>
+                                    </StackPanel>
                                     <TextBlock x:Name="CpuTemp" Style="{StaticResource StatValue}"/>
                                     <TextBlock x:Name="CpuTempNote" Style="{StaticResource Sub}"/>
                                 </StackPanel>
@@ -182,7 +194,7 @@
                         <StackPanel>
                             <TextBlock Text="Overlay" Style="{StaticResource H2}"/>
                             <CheckBox x:Name="OverlaySwitch" Style="{StaticResource Switch}" Content="Mostrar por cima dos jogos e apps" Click="OverlaySwitch_Click"/>
-                            <TextBlock Text="POSIÇÃO" Style="{StaticResource Caps}" Margin="0,16,0,8"/>
+                            <TextBlock Text="Posição" Style="{StaticResource Caps}" Margin="0,16,0,8"/>
                             <WrapPanel x:Name="Corners">
                                 <Button Content="Superior esquerdo" Tag="0" Click="Corner_Click" Margin="0,0,6,6" MinHeight="30" Padding="10,5"/>
                                 <Button Content="Superior direito" Tag="1" Click="Corner_Click" Margin="0,0,6,6" MinHeight="30" Padding="10,5"/>

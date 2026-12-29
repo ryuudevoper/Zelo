@@ -11,10 +11,10 @@ public class CurveGraph : FrameworkElement
     FanCurve? _curve;
     public void Show(FanCurve c) { _curve = c; InvalidateVisual(); }
 
-    static readonly Brush Grid = new SolidColorBrush(Color.FromRgb(0x2E, 0x2F, 0x35));
-    static readonly Brush Label = new SolidColorBrush(Color.FromRgb(0x6C, 0x6D, 0x74));
-    static readonly Brush Line = new SolidColorBrush(Color.FromRgb(0xE0, 0xE1, 0xE5));
-    static readonly Brush Dot = new SolidColorBrush(Color.FromRgb(0x8C, 0xA3, 0xC7));
+    static readonly Brush Grid = new SolidColorBrush(Color.FromRgb(0x26, 0x26, 0x29));
+    static readonly Brush Label = new SolidColorBrush(Color.FromRgb(0x8C, 0x8A, 0x86));
+    static readonly Brush Line = new SolidColorBrush(Color.FromRgb(0xEF, 0xE9, 0xDD));
+    static readonly Brush Dot = new SolidColorBrush(Color.FromRgb(0xEF, 0xE9, 0xDD));
     static readonly Typeface Face = new("Segoe UI");
 
     protected override void OnRender(DrawingContext dc)

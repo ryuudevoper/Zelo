@@ -4,7 +4,7 @@
              xmlns:core="clr-namespace:Zelo.Core"
              xmlns:c="clr-namespace:Zelo.Controls">
     <DockPanel>
-        <c:PageHeader DockPanel.Dock="Top" Glyph="&#xED15;" Title="Enviar feedback" Subtitle="Encontrou um erro, tem uma ideia ou quer contar como o Zelo está indo? Escreva aqui. Só é enviado quando você clicar em Enviar."/>
+        <c:PageHeader DockPanel.Dock="Top" Title="Enviar feedback" Subtitle="Encontrou um erro, tem uma ideia ou quer contar como o Zelo está indo? Escreva aqui. Só é enviado quando você clicar em Enviar."/>
         <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
             <ProgressBar x:Name="Bar" Visibility="Collapsed"/>
             <TextBlock x:Name="Status" Style="{StaticResource Sub}" Margin="0,6,0,0"/>

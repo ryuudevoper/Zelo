@@ -5,7 +5,7 @@
     <!-- Ponto de restauração: sempre opcional e desligado por padrão. A escolha fica guardada. -->
     <StackPanel>
         <CheckBox x:Name="Box" Content="Criar um ponto de restauração antes (opcional)" Click="Box_Click"/>
-        <TextBlock Style="{StaticResource Sub}" FontSize="12" Margin="28,2,0,0" TextWrapping="Wrap"
+        <TextBlock Style="{StaticResource Sub}" FontSize="12" Margin="26,2,0,0" MaxWidth="760" HorizontalAlignment="Left" TextWrapping="Wrap"
                    Text="Vem desligado: só é criado se você marcar. Ele guarda uma cópia das configurações do Windows para voltar se algo der errado, ocupa espaço no disco e leva até um minuto. Mesmo sem ele, o que o Zelo muda pode ser desfeito na Central de mudanças."/>
     </StackPanel>
 </UserControl>

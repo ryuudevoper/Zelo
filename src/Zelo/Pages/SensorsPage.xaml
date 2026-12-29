@@ -4,7 +4,7 @@
              xmlns:core="clr-namespace:Zelo.Core"
              xmlns:c="clr-namespace:Zelo.Controls">
     <DockPanel>
-        <c:PageHeader DockPanel.Dock="Top" Glyph="&#xE9CA;" Title="Sensores" Subtitle="Temperatura, uso, clock, ventoinhas e consumo em tempo real. Mínimo e máximo contam desde que esta página abriu. Atualiza a cada 1,5 s só enquanto está visível."/>
+        <c:PageHeader DockPanel.Dock="Top" Title="Sensores" Subtitle="Temperatura, uso, clock, ventoinhas e consumo em tempo real. Mínimo e máximo contam desde que esta página abriu. Atualiza a cada 1,5 s só enquanto está visível."/>
 
         <Border x:Name="PawnBox" DockPanel.Dock="Top" Style="{StaticResource Card}" Margin="0,0,0,12" Visibility="Collapsed">
             <DockPanel>
@@ -17,7 +17,7 @@
         </Border>
 
         <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
-            <TextBlock Text="Filtrar:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+            <TextBlock Text="Filtrar" VerticalAlignment="Center" Margin="0,0,8,0"/>
             <TextBox x:Name="Filter" Width="260" TextChanged="Filter_TextChanged" AutomationProperties.Name="Filtrar sensores"/>
             <CheckBox x:Name="MainOnly" Content="Só temperatura, uso, ventoinha e potência" Margin="16,0,0,0" IsChecked="True" Click="Filter_Changed"/>
         </DockPanel>
@@ -32,17 +32,17 @@
                 <GroupStyle>
                     <GroupStyle.HeaderTemplate>
                         <DataTemplate>
-                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Margin="8,12,0,4" Foreground="{StaticResource Text}"/>
+                            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Margin="10,16,0,6" Foreground="{StaticResource Text}"/>
                         </DataTemplate>
                     </GroupStyle.HeaderTemplate>
                 </GroupStyle>
             </DataGrid.GroupStyle>
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Sensor" Binding="{Binding Name}" Width="320"/>
-                <DataGridTextColumn Header="Tipo" Binding="{Binding Kind}" Width="190"/>
-                <DataGridTextColumn Header="Agora" Binding="{Binding Value}" Width="130"/>
-                <DataGridTextColumn Header="Mínimo" Binding="{Binding Min}" Width="130"/>
-                <DataGridTextColumn Header="Máximo" Binding="{Binding Max}" Width="130"/>
+                <DataGridTextColumn Header="Sensor" Binding="{Binding Name}" Width="320" ElementStyle="{StaticResource Wrap}"/>
+                <DataGridTextColumn Header="Tipo" Binding="{Binding Kind}" Width="190" ElementStyle="{StaticResource Wrap}"/>
+                <DataGridTextColumn Header="Agora" Binding="{Binding Value}" Width="130" ElementStyle="{StaticResource NumCell}" HeaderStyle="{StaticResource NumHeader}"/>
+                <DataGridTextColumn Header="Mínimo" Binding="{Binding Min}" Width="130" ElementStyle="{StaticResource NumCell}" HeaderStyle="{StaticResource NumHeader}"/>
+                <DataGridTextColumn Header="Máximo" Binding="{Binding Max}" Width="130" ElementStyle="{StaticResource NumCell}" HeaderStyle="{StaticResource NumHeader}"/>
             </DataGrid.Columns>
         </DataGrid>
     </DockPanel>

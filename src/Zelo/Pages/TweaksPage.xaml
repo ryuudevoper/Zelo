@@ -4,7 +4,7 @@
              xmlns:core="clr-namespace:Zelo.Core"
              xmlns:c="clr-namespace:Zelo.Controls">
     <DockPanel>
-        <c:PageHeader DockPanel.Dock="Top" Glyph="&#xE945;" Title="Otimizações" Subtitle="Cada ajuste diz o que muda, o ganho e o efeito colateral. O valor original é guardado antes, e &quot;Desfazer&quot; devolve exatamente como estava. O Zelo não desliga antivírus, firewall, UAC nem Windows Update, e não inclui &quot;truques&quot; sem efeito comprovado."/>
+        <c:PageHeader DockPanel.Dock="Top" Title="Otimizações" Subtitle="Cada ajuste diz o que muda, o ganho e o efeito colateral. O valor original é guardado antes, e &quot;Desfazer&quot; devolve exatamente como estava. O Zelo não desliga antivírus, firewall, UAC nem Windows Update, e não inclui &quot;truques&quot; sem efeito comprovado."/>
         <StackPanel x:Name="Actions" DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10">
             <Button core:Ico.Glyph="&#xE7A7;" Content="Desfazer todos os aplicados" Click="RevertAll_Click"/>
         </StackPanel>
@@ -17,30 +17,42 @@
             <ItemsControl x:Name="List">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
-                        <Border Style="{StaticResource Card}" Margin="0,0,0,10" Padding="14,12">
+                        <Border BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="0,16,12,16">
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition/>
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
-                                <StackPanel>
-                                    <StackPanel Orientation="Horizontal">
-                                        <Border Style="{StaticResource Badge}">
-                                            <TextBlock Text="{Binding RiskText}" FontSize="12" FontWeight="SemiBold" Foreground="{Binding Risk, Converter={StaticResource LevelBrush}}"/>
-                                        </Border>
-                                        <TextBlock Text="{Binding Category}" Style="{StaticResource Sub}" VerticalAlignment="Center" Margin="10,0,0,0"/>
-                                        <TextBlock Text="{Binding StateText}" VerticalAlignment="Center" Margin="10,0,0,0" FontSize="12" FontWeight="SemiBold"/>
+                                <StackPanel MaxWidth="760" HorizontalAlignment="Left">
+                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="15" TextWrapping="Wrap"/>
+                                    <StackPanel Orientation="Horizontal" Margin="0,4,0,8">
+                                        <TextBlock Text="{Binding Risk, Converter={StaticResource LevelGlyph}}" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,6,0"
+                                                   Foreground="{Binding Risk, Converter={StaticResource LevelBrush}}"/>
+                                        <TextBlock Text="{Binding RiskText}" FontSize="12" Foreground="{Binding Risk, Converter={StaticResource LevelBrush}}"/>
+                                        <TextBlock Text="·" FontSize="12" Foreground="{StaticResource Muted}" Margin="6,0"/>
+                                        <TextBlock Text="{Binding Category}" FontSize="12" Foreground="{StaticResource Muted}"/>
                                     </StackPanel>
-                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="15" Margin="0,6,0,2"/>
                                     <TextBlock TextWrapping="Wrap"><Run Text="O que faz: " Foreground="{StaticResource Muted}"/><Run Text="{Binding What, Mode=OneWay}"/></TextBlock>
                                     <TextBlock TextWrapping="Wrap" Margin="0,2,0,0"><Run Text="Ganho: " Foreground="{StaticResource Muted}"/><Run Text="{Binding Why, Mode=OneWay}"/></TextBlock>
                                     <TextBlock TextWrapping="Wrap" Margin="0,2,0,0" Foreground="{StaticResource Muted}" Visibility="{Binding HasNote, Converter={StaticResource BoolVis}}">
                                         <Run Text="&#xE7BA; " FontFamily="{StaticResource Icons}" Foreground="{StaticResource Warn}"/><Run Text="{Binding Downside, Mode=OneWay}"/> <Run Text="{Binding RestartText, Mode=OneWay}" Foreground="{StaticResource Muted}"/>
                                     </TextBlock>
                                 </StackPanel>
-                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="16,0,0,0">
-                                    <Button core:Ico.Glyph="&#xE73E;" Content="Aplicar" Click="Apply_Click" IsEnabled="{Binding CanApply}" Margin="0,0,0,6" MinWidth="100"/>
-                                    <Button core:Ico.Glyph="&#xE7A7;" Content="Desfazer" Click="Revert_Click" IsEnabled="{Binding CanRevert}" Margin="0" MinWidth="100"/>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top" Margin="24,0,0,0">
+                                    <TextBlock Text="{Binding StateText}" VerticalAlignment="Center" FontSize="12" Foreground="{StaticResource Muted}" Margin="0,0,12,0"/>
+                                    <!-- um botão só: mostra a ação que faz sentido agora -->
+                                    <Button Click="Toggle_Click" Margin="0" MinWidth="104">
+                                        <Button.Style>
+                                            <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                                                <Setter Property="Content" Value="Aplicar"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Applied}" Value="True">
+                                                        <Setter Property="Content" Value="Desfazer"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Button.Style>
+                                    </Button>
                                 </StackPanel>
                             </Grid>
                         </Border>

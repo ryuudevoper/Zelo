@@ -4,7 +4,7 @@
              xmlns:core="clr-namespace:Zelo.Core"
              xmlns:c="clr-namespace:Zelo.Controls">
     <DockPanel>
-        <c:PageHeader DockPanel.Dock="Top" Glyph="&#xE74D;" Title="Limpeza" Subtitle="Nada é apagado sem você escolher. Caches e temporários são apagados direto; sobras de programas e arquivos pessoais vão para a Lixeira, para dar para voltar."/>
+        <c:PageHeader DockPanel.Dock="Top" Title="Limpeza" Subtitle="Nada é apagado sem você escolher. Caches e temporários são apagados direto; sobras de programas e arquivos pessoais vão para a Lixeira, para dar para voltar."/>
         <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
             <ProgressBar x:Name="Bar" Visibility="Collapsed"/>
             <TextBlock x:Name="Status" Style="{StaticResource Sub}" Margin="0,6,0,0"/>
@@ -25,13 +25,15 @@
                             <DataGridTemplateColumn Header="Risco" Width="100" SortMemberPath="Risk">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
-                                        <Border Style="{StaticResource Badge}">
-                                            <TextBlock Text="{Binding RiskText}" FontSize="12" Foreground="{Binding Risk, Converter={StaticResource LevelBrush}}"/>
-                                        </Border>
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Risk, Converter={StaticResource LevelGlyph}}" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,6,0"
+                                                       Foreground="{Binding Risk, Converter={StaticResource LevelBrush}}"/>
+                                            <TextBlock Text="{Binding RiskText}" FontSize="12" VerticalAlignment="Center" Foreground="{Binding Risk, Converter={StaticResource LevelBrush}}"/>
+                                        </StackPanel>
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
-                            <DataGridTextColumn Header="Tamanho" Binding="{Binding SizeText}" Width="90" SortMemberPath="Size"/>
+                            <DataGridTextColumn Header="Tamanho" Binding="{Binding SizeText}" Width="90" ElementStyle="{StaticResource NumCell}" HeaderStyle="{StaticResource NumHeader}" SortMemberPath="Size"/>
                             <DataGridTextColumn Header="O que é e por que limpar" Binding="{Binding Description}" Width="4*" ElementStyle="{StaticResource Wrap}"/>
                         </DataGrid.Columns>
                         <DataGrid.RowDetailsTemplate>
@@ -57,7 +59,7 @@
                             <DataGridTemplateColumn Width="40" CellTemplate="{StaticResource PickCell}"/>
                             <DataGridTextColumn Header="Pasta" Binding="{Binding Name}" Width="1.2*"/>
                             <DataGridTextColumn Header="Caminho" Binding="{Binding Path}" Width="2*" ElementStyle="{StaticResource Wrap}"/>
-                            <DataGridTextColumn Header="Tamanho" Binding="{Binding SizeText}" Width="85" SortMemberPath="Size"/>
+                            <DataGridTextColumn Header="Tamanho" Binding="{Binding SizeText}" Width="85" ElementStyle="{StaticResource NumCell}" HeaderStyle="{StaticResource NumHeader}" SortMemberPath="Size"/>
                             <DataGridTextColumn Header="Sem mudar há" Binding="{Binding AgeText}" Width="105" SortMemberPath="LastWrite"/>
                             <DataGridTextColumn Header="Certeza" Binding="{Binding Confidence}" Width="70"/>
                             <DataGridTextColumn Header="Por que recomendamos tirar" Binding="{Binding Reason}" Width="3*" ElementStyle="{StaticResource Wrap}"/>
@@ -86,7 +88,7 @@
                             <DataGridTemplateColumn Width="40" CellTemplate="{StaticResource PickCell}"/>
                             <DataGridTextColumn Header="Arquivo" Binding="{Binding Name}" Width="1.5*"/>
                             <DataGridTextColumn Header="Pasta" Binding="{Binding Folder}" Width="2*"/>
-                            <DataGridTextColumn Header="Tamanho" Binding="{Binding SizeText}" Width="85" SortMemberPath="Size"/>
+                            <DataGridTextColumn Header="Tamanho" Binding="{Binding SizeText}" Width="85" ElementStyle="{StaticResource NumCell}" HeaderStyle="{StaticResource NumHeader}" SortMemberPath="Size"/>
                             <DataGridTextColumn Header="Último uso" Binding="{Binding AgeText}" Width="95" SortMemberPath="LastUse"/>
                             <DataGridTextColumn Header="Por que recomendamos tirar" Binding="{Binding Reason}" Width="2.5*" ElementStyle="{StaticResource Wrap}"/>
                         </DataGrid.Columns>
@@ -115,7 +117,7 @@
                             <DataGridTemplateColumn Width="40" CellTemplate="{StaticResource PickCell}"/>
                             <DataGridTextColumn Header="Arquivo" Binding="{Binding Name}" Width="1.5*"/>
                             <DataGridTextColumn Header="Pasta" Binding="{Binding Folder}" Width="2.5*"/>
-                            <DataGridTextColumn Header="Tamanho" Binding="{Binding SizeText}" Width="90"/>
+                            <DataGridTextColumn Header="Tamanho" Binding="{Binding SizeText}" Width="90" ElementStyle="{StaticResource NumCell}" HeaderStyle="{StaticResource NumHeader}"/>
                             <DataGridTextColumn Header="Alterado em" Binding="{Binding ModifiedText}" Width="110"/>
                         </DataGrid.Columns>
                     </DataGrid>
@@ -158,7 +160,7 @@
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="Nome" Binding="{Binding Name}" Width="2*"/>
                             <DataGridTextColumn Header="Tipo" Binding="{Binding Kind}" Width="110"/>
-                            <DataGridTextColumn Header="Tamanho" Binding="{Binding SizeText}" Width="100" SortMemberPath="Size"/>
+                            <DataGridTextColumn Header="Tamanho" Binding="{Binding SizeText}" Width="100" ElementStyle="{StaticResource NumCell}" HeaderStyle="{StaticResource NumHeader}" SortMemberPath="Size"/>
                             <DataGridTemplateColumn Header="Parte do total" Width="1.5*" SortMemberPath="Share">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>

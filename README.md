@@ -21,7 +21,7 @@
 &nbsp;·&nbsp;
 <a href="https://hub.nyxz.vip"><b>Instalar pelo Nyxz Hub</b></a>
 &nbsp;·&nbsp;
-<a href="https://ryuudevoper.github.io/Zelo/">Página do Zelo</a>
+<a href="https://nyxz.vip/zelo/">Página do Zelo</a>
 &nbsp;·&nbsp;
 <a href="#compilar">Compilar</a>
 &nbsp;·&nbsp;
@@ -31,7 +31,7 @@
 <p><b>Português</b> &nbsp;|&nbsp; <a href="README.en.md">English</a> &nbsp;|&nbsp; <a href="README.es.md">Español</a></p>
 
 <br>
-<img src="docs/imagens/zelo-demo.gif" width="860" alt="Animação mostrando o Zelo: diagnóstico, telas e funções">
+<img src="docs/imagens/zelo-demo.gif" width="860" alt="Animação com a abertura do Zelo e as páginas Visão geral, Segurança, Sensores, Limpeza, Otimizações e Ferramentas">
 
 <p><sub>Se o Zelo te ajudou, deixe uma estrela no repositório: é assim que mais gente encontra o projeto.</sub></p>
 
@@ -45,7 +45,7 @@ Código aberto (MIT), sem conta, sem anúncio e sem coleta de dados. Em portugu�
 
 <table>
 <tr>
-<td width="50%"><img src="docs/imagens/health.png" alt="Página Saúde"></td>
+<td width="50%"><img src="docs/imagens/overview.png" alt="Página Visão geral, com a estrela mostrando o estado do PC"></td>
 <td width="50%"><img src="docs/imagens/security.png" alt="Página Segurança e privacidade"></td>
 </tr>
 <tr>
@@ -54,7 +54,7 @@ Código aberto (MIT), sem conta, sem anúncio e sem coleta de dados. Em portugu�
 </tr>
 <tr>
 <td><img src="docs/imagens/tools.png" alt="Página Ferramentas"></td>
-<td><img src="docs/imagens/feedback.png" alt="Página Enviar feedback"></td>
+<td><img src="docs/imagens/clean.png" alt="Página Limpeza"></td>
 </tr>
 </table>
 
@@ -118,7 +118,7 @@ Como o executável ainda não tem assinatura digital, o SmartScreen pode mostrar
 
 ## Segurança e privacidade
 
-- Antes da primeira otimização, o Zelo cria um ponto de restauração do Windows.
+- Antes de mexer no sistema, o Zelo oferece criar um ponto de restauração do Windows. A caixa vem desmarcada e explicada; quem decide é você.
 - O valor original de cada ajuste fica guardado, e "Desfazer" devolve exatamente o que estava lá.
 - Sobras de programas e arquivos pessoais vão para a Lixeira. Só cache e temporário são apagados direto.
 - Toda ação que muda algo fica registrada em `%LOCALAPPDATA%\Zelo\zelo.log`.
@@ -184,4 +184,4 @@ Assinatura gratuita fornecida por [SignPath.io](https://about.signpath.io), cert
 
 ## Licença
 
-MIT. Veja [LICENSE](LICENSE).
+MIT. Veja [LICENSE](LICENSE). Criado por RyuuDev, distribuído por [Nyxz](https://nyxz.vip).

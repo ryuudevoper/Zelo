@@ -21,7 +21,7 @@
 &nbsp;·&nbsp;
 <a href="https://hub.nyxz.vip"><b>Instalar con Nyxz Hub</b></a>
 &nbsp;·&nbsp;
-<a href="https://ryuudevoper.github.io/Zelo/">Sitio web</a>
+<a href="https://nyxz.vip/es/zelo/">Sitio web</a>
 &nbsp;·&nbsp;
 <a href="#compilar">Compilar</a>
 </p>
@@ -29,7 +29,7 @@
 <p><a href="README.md">Português</a> &nbsp;|&nbsp; <a href="README.en.md">English</a> &nbsp;|&nbsp; <b>Español</b></p>
 
 <br>
-<img src="docs/imagens/zelo-demo.gif" width="860" alt="Animación que muestra Zelo: diagnóstico, pantallas y funciones">
+<img src="docs/imagens/zelo-demo.gif" width="860" alt="Animación con la apertura de Zelo y las páginas Visión general, Seguridad, Sensores, Limpieza, Optimizaciones y Herramientas">
 
 <p><sub>Si Zelo te ayudó, deja una estrella en el repositorio: así más gente encuentra el proyecto.</sub></p>
 
@@ -43,7 +43,7 @@ Código abierto (MIT), sin cuenta, sin anuncios y sin recopilar datos. En españ
 
 <table>
 <tr>
-<td width="50%"><img src="docs/imagens/health.png" alt="Página Salud"></td>
+<td width="50%"><img src="docs/imagens/overview.png" alt="Página Visión general, con la estrella mostrando el estado del PC"></td>
 <td width="50%"><img src="docs/imagens/security.png" alt="Página Seguridad y privacidad"></td>
 </tr>
 <tr>
@@ -112,7 +112,7 @@ El ejecutable todavía no tiene firma digital, así que SmartScreen puede mostra
 
 ## Seguridad y privacidad
 
-- Antes del primer ajuste, Zelo crea un punto de restauración de Windows.
+- Antes de cambiar el sistema, Zelo ofrece crear un punto de restauración de Windows. La casilla viene desmarcada y explicada; tú decides.
 - El valor original de cada ajuste queda guardado y "Deshacer" devuelve exactamente lo que había.
 - Los restos de programas y los archivos personales van a la Papelera. Solo la caché y los temporales se borran directamente.
 - Toda acción que cambia algo queda registrada en `%LOCALAPPDATA%\Zelo\zelo.log`.
@@ -155,4 +155,4 @@ Firma gratuita proporcionada por [SignPath.io](https://about.signpath.io), certi
 
 ## Licencia
 
-MIT. Consulta [LICENSE](LICENSE).
+MIT. Consulta [LICENSE](LICENSE). Creado por RyuuDev, distribuido por [Nyxz](https://nyxz.vip/es/).

@@ -4,7 +4,7 @@
              xmlns:core="clr-namespace:Zelo.Core"
              xmlns:c="clr-namespace:Zelo.Controls">
     <DockPanel>
-        <c:PageHeader DockPanel.Dock="Top" Glyph="&#xE964;" Title="Drivers" Subtitle="Versão e data de cada driver, dispositivos com problema e atualizações oficiais pelo Windows Update. O Zelo não usa sites de &quot;atualizador de drivers&quot;: só Windows Update e páginas dos fabricantes."/>
+        <c:PageHeader DockPanel.Dock="Top" Title="Drivers" Subtitle="Versão e data de cada driver, dispositivos com problema e atualizações oficiais pelo Windows Update. O Zelo não usa sites de &quot;atualizador de drivers&quot;: só Windows Update e páginas dos fabricantes."/>
 
         <Border DockPanel.Dock="Top" Style="{StaticResource Card}" Margin="0,0,0,4">
             <DockPanel>
@@ -39,7 +39,7 @@
                             <DataGridTextColumn Header="Tipo" Binding="{Binding Class}" Width="*" IsReadOnly="True"/>
                             <DataGridTextColumn Header="Fabricante" Binding="{Binding Maker}" Width="*" IsReadOnly="True"/>
                             <DataGridTextColumn Header="Data" Binding="{Binding DateText}" Width="100" IsReadOnly="True"/>
-                            <DataGridTextColumn Header="Tamanho" Binding="{Binding SizeText}" Width="90" IsReadOnly="True"/>
+                            <DataGridTextColumn Header="Tamanho" Binding="{Binding SizeText}" Width="90" ElementStyle="{StaticResource NumCell}" HeaderStyle="{StaticResource NumHeader}" IsReadOnly="True"/>
                         </DataGrid.Columns>
                     </DataGrid>
                 </DockPanel>

@@ -3,7 +3,6 @@ using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
-using System.Windows.Shapes;
 using Zelo.Core;
 
 namespace Zelo;
@@ -11,8 +10,8 @@ namespace Zelo;
 /// <summary>
 /// Tela de abertura. Enquanto ela roda, o inventário do PC já está sendo lido, então a Visão geral abre pronta.
 ///
-/// Completa (≈3 s, na primeira vez ou se o usuário pedir "sempre"): uma linha de pulso atravessa a tela,
-/// recolhe no centro e vira o logo; o nome se escreve; a frase e a barra aparecem.
+/// Completa (≈3 s, na primeira vez ou se o usuário pedir "sempre"): a luz aparece enquanto o disco
+/// gira até o lugar, o nome se escreve; a frase e a barra aparecem.
 /// Curta (≈1,5 s): só logo e nome. Sem animações: tudo parado, fecha quando a leitura termina.
 /// Clique, Esc, Enter ou Espaço pulam.
 /// </summary>
@@ -78,16 +77,9 @@ public partial class SplashWindow : Window
         Skip.Visibility = Visibility.Visible;
         Go(Root, OpacityProperty, 1, 0, 220, 0);
 
-        // 1. A linha de pulso se desenha da esquerda para a direita.
-        Keys(Sweep, OpacityProperty, (0, 0), (120, 0), (200, 1), (1020, 1), (1340, 0));
-        Go(Sweep, Shape.StrokeDashOffsetProperty, 0, 120, 900, 330, new SineEase { EasingMode = EasingMode.EaseInOut });
-        // 2. Ela some e o logo aparece onde estava o batimento, com um anel discreto se abrindo.
-        Keys(Ring, OpacityProperty, (0, 0), (1000, 0), (1010, 0.8), (1650, 0));
-        Go(RingScale, ScaleTransform.ScaleXProperty, 1.9, 1000, 650, 0.9);
-        Go(RingScale, ScaleTransform.ScaleYProperty, 1.9, 1000, 650, 0.9);
-        Go(Logo, OpacityProperty, 1, 1000, 160, 0);
-        Logo.Play(1000);
-        // 3. O nome se escreve, a frase sobe e o rodapé aparece.
+        Go(Logo, OpacityProperty, 1, 120, 320, 0);
+        Logo.Play(160);
+        // O nome se escreve, a frase sobe e o rodapé aparece.
         Word.Play(1420);
         SlideIn(Tagline, TaglineT, 1950);
         Go(Footer, OpacityProperty, 1, 2150, 260, 0);
@@ -97,16 +89,6 @@ public partial class SplashWindow : Window
     {
         Go(e, OpacityProperty, 1, delay, 260, 0);
         Go(t, TranslateTransform.YProperty, 0, delay, 320, 8);
-    }
-
-    /// <summary>Animação por quadros-chave: (tempo em ms, valor). Útil quando o mesmo valor sobe e desce.</summary>
-    static void Keys(IAnimatable target, DependencyProperty prop, params (int Ms, double Value)[] keys)
-    {
-        var a = new DoubleAnimationUsingKeyFrames();
-        foreach (var (ms, v) in keys)
-            a.KeyFrames.Add(new EasingDoubleKeyFrame(v, KeyTime.FromTimeSpan(TimeSpan.FromMilliseconds(ms)), new CubicEase { EasingMode = EasingMode.EaseOut }));
-        ((DependencyObject)target).SetValue(prop, keys[0].Value);
-        target.BeginAnimation(prop, a);
     }
 
     static void Go(IAnimatable target, DependencyProperty prop, double to, int delay, int ms, double? from = null, IEasingFunction? ease = null)

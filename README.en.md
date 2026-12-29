@@ -21,7 +21,7 @@
 &nbsp;·&nbsp;
 <a href="https://hub.nyxz.vip"><b>Install with Nyxz Hub</b></a>
 &nbsp;·&nbsp;
-<a href="https://ryuudevoper.github.io/Zelo/">Website</a>
+<a href="https://nyxz.vip/en/zelo/">Website</a>
 &nbsp;·&nbsp;
 <a href="#building">Build</a>
 </p>
@@ -29,7 +29,7 @@
 <p><a href="README.md">Português</a> &nbsp;|&nbsp; <b>English</b> &nbsp;|&nbsp; <a href="README.es.md">Español</a></p>
 
 <br>
-<img src="docs/imagens/zelo-demo.gif" width="860" alt="Animation showing Zelo: diagnostics, screens and features">
+<img src="docs/imagens/zelo-demo.gif" width="860" alt="Animation with the Zelo opening and the Overview, Security, Sensors, Cleanup, Tweaks and Tools pages">
 
 <p><sub>If Zelo helped you, give the repository a star: that is how more people find the project.</sub></p>
 
@@ -43,7 +43,7 @@ Open source (MIT), no account, no ads, no data collection. In English, Portugues
 
 <table>
 <tr>
-<td width="50%"><img src="docs/imagens/health.png" alt="Health page"></td>
+<td width="50%"><img src="docs/imagens/overview.png" alt="Overview page, with the star showing the state of the PC"></td>
 <td width="50%"><img src="docs/imagens/security.png" alt="Security and privacy page"></td>
 </tr>
 <tr>
@@ -112,7 +112,7 @@ The executable is not code-signed yet, so SmartScreen may show "Windows protecte
 
 ## Security and privacy
 
-- Before the first tweak, Zelo creates a Windows restore point.
+- Before changing the system, Zelo offers to create a Windows restore point. The box starts unchecked and explained; you decide.
 - The original value of every tweak is saved, and "Undo" restores exactly what was there.
 - App leftovers and personal files go to the Recycle Bin. Only cache and temp files are deleted directly.
 - Every action that changes something is logged in `%LOCALAPPDATA%\Zelo\zelo.log`.
@@ -155,4 +155,4 @@ Free code signing provided by [SignPath.io](https://about.signpath.io), certific
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE). Created by RyuuDev, distributed by [Nyxz](https://nyxz.vip/en/).

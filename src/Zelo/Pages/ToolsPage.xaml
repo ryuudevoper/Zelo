@@ -4,7 +4,7 @@
              xmlns:core="clr-namespace:Zelo.Core"
              xmlns:c="clr-namespace:Zelo.Controls">
     <DockPanel>
-        <c:PageHeader DockPanel.Dock="Top" Glyph="&#xE90F;" Title="Ferramentas" Subtitle="Reparo do Windows com as ferramentas oficiais, cópia de segurança dos drivers e testes de tela, teclado, mouse, som e microfone."/>
+        <c:PageHeader DockPanel.Dock="Top" Title="Ferramentas" Subtitle="Reparo do Windows com as ferramentas oficiais, cópia de segurança dos drivers e testes de tela, teclado, mouse, som e microfone."/>
         <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
             <Button x:Name="StopBtn" core:Ico.Glyph="&#xE711;" Content="Parar" Click="Stop_Click" Visibility="Collapsed" HorizontalAlignment="Left" Margin="0,0,0,8"/>
             <ProgressBar x:Name="Bar" Visibility="Collapsed" Maximum="100"/>

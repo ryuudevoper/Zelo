@@ -4,9 +4,9 @@
         Title="Zelo overlay" WindowStyle="None" AllowsTransparency="True" Background="Transparent"
         Topmost="True" ShowInTaskbar="False" ShowActivated="False" ResizeMode="NoResize"
         SizeToContent="WidthAndHeight" Focusable="False" IsHitTestVisible="False"
-        FontFamily="{StaticResource UiFont}" Foreground="#ECECEE">
+        FontFamily="{StaticResource UiFont}" Foreground="#F3F1ED">
     <!-- Painel pequeno, translúcido e sem cor: atravessa cliques (não atrapalha o jogo). -->
-    <Border Background="#C4111214" CornerRadius="8" Padding="12,9" BorderBrush="#33FFFFFF" BorderThickness="1">
+    <Border Background="#CC0B0B0C" CornerRadius="8" Padding="12,9" BorderBrush="#33FFFFFF" BorderThickness="1">
         <Grid>
             <Grid.Resources>
                 <Style TargetType="TextBlock">
@@ -15,7 +15,7 @@
                 </Style>
                 <Style x:Key="L" TargetType="TextBlock">
                     <Setter Property="FontSize" Value="11"/>
-                    <Setter Property="Foreground" Value="#9A9BA2"/>
+                    <Setter Property="Foreground" Value="#A3A19C"/>
                     <Setter Property="Margin" Value="0,1,14,1"/>
                     <Setter Property="VerticalAlignment" Value="Center"/>
                 </Style>
@@ -28,7 +28,7 @@
                 <RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/>
             </Grid.RowDefinitions>
 
-            <TextBlock x:Name="AppName" Grid.ColumnSpan="2" FontSize="11" Foreground="#9A9BA2" Margin="0,0,0,3" MaxWidth="220" TextTrimming="CharacterEllipsis"/>
+            <TextBlock x:Name="AppName" Grid.ColumnSpan="2" FontSize="11" Foreground="#A3A19C" Margin="0,0,0,3" MaxWidth="220" TextTrimming="CharacterEllipsis"/>
             <TextBlock Grid.Row="1" Text="FPS" Style="{StaticResource L}"/>
             <TextBlock x:Name="Fps" Grid.Row="1" Grid.Column="1" FontSize="20" FontWeight="SemiBold"/>
             <TextBlock Grid.Row="2" Text="Tempo de quadro" Style="{StaticResource L}"/>
@@ -39,7 +39,7 @@
             <TextBlock x:Name="Gpu" Grid.Row="4" Grid.Column="1"/>
             <TextBlock Grid.Row="5" Text="CPU" Style="{StaticResource L}"/>
             <TextBlock x:Name="Cpu" Grid.Row="5" Grid.Column="1"/>
-            <TextBlock x:Name="Rec" Grid.Row="6" Grid.ColumnSpan="2" FontSize="11" Foreground="#D07A70" Visibility="Collapsed"
+            <TextBlock x:Name="Rec" Grid.Row="6" Grid.ColumnSpan="2" FontSize="11" Foreground="#FF6B5E" Visibility="Collapsed"
                        Text="Gravando partida"/>
         </Grid>
     </Border>

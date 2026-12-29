@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:c="clr-namespace:Zelo.Controls"
         Title="Zelo" Width="688" Height="408" WindowStyle="SingleBorderWindow" ResizeMode="NoResize"
-        Background="#121315" WindowStartupLocation="CenterScreen"
+        Background="#0B0B0C" WindowStartupLocation="CenterScreen"
         FontFamily="{StaticResource UiFont}" Foreground="{StaticResource Text}">
     <!-- Sem barra de título, mas com cantos arredondados, borda e sombra desenhados pelo próprio Windows. -->
     <WindowChrome.WindowChrome>
@@ -12,22 +12,14 @@
 
     <Grid x:Name="Root" Opacity="0" RenderTransformOrigin="0.5,0.5">
         <Grid.RenderTransform><ScaleTransform x:Name="WinScale"/></Grid.RenderTransform>
-            <Canvas>
-                <!-- linha de pulso que atravessa a tela e se recolhe no logo -->
-                <Path x:Name="Sweep" Canvas.Left="34" Canvas.Top="84" Stroke="#D8D9DD" StrokeThickness="2.4"
-                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
-                      StrokeDashArray="330 330" StrokeDashOffset="330" Opacity="0"
-                      Data="M0,60 L270,60 L288,60 L302,26 L318,96 L332,40 L344,60 L620,60"/>
-                <Ellipse x:Name="Ring" Width="96" Height="96" Canvas.Left="296" Canvas.Top="96" Stroke="#4A4B52"
-                         StrokeThickness="1.2" Opacity="0" RenderTransformOrigin="0.5,0.5">
-                    <Ellipse.RenderTransform><ScaleTransform x:Name="RingScale"/></Ellipse.RenderTransform>
-                </Ellipse>
-                <c:LogoMark x:Name="Logo" Width="96" Height="96" Canvas.Left="296" Canvas.Top="96" Opacity="0"/>
-                <c:Wordmark x:Name="Word" Width="150" Canvas.Left="269" Canvas.Top="214"/>
+            <!-- a luz aparece enquanto a estrela gira até o lugar -->
+            <Canvas Width="420" HorizontalAlignment="Center">
+                <c:LogoMark x:Name="Logo" Width="256" Height="256" Canvas.Left="82" Canvas.Top="-10" Opacity="0"/>
             </Canvas>
+            <c:Wordmark x:Name="Word" Width="124" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,248,0,0"/>
 
             <TextBlock x:Name="Tagline" Text="Saúde e manutenção do PC" FontSize="14" Foreground="{StaticResource Muted}"
-                       HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,286,0,0" Opacity="0">
+                       HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,306,0,0" Opacity="0">
                 <TextBlock.RenderTransform><TranslateTransform x:Name="TaglineT"/></TextBlock.RenderTransform>
             </TextBlock>
 

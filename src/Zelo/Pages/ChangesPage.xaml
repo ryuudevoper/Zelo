@@ -4,7 +4,7 @@
              xmlns:core="clr-namespace:Zelo.Core"
              xmlns:c="clr-namespace:Zelo.Controls">
     <DockPanel>
-        <c:PageHeader DockPanel.Dock="Top" Glyph="&#xE7A7;" Title="Central de mudanças" Subtitle="Tudo o que o Zelo alterou no PC e ainda está valendo, num lugar só. Marque o que quer voltar ao original, ou desfaça tudo de uma vez."/>
+        <c:PageHeader DockPanel.Dock="Top" Title="Central de mudanças" Subtitle="Tudo o que o Zelo alterou no PC e ainda está valendo, num lugar só. Marque o que quer voltar ao original, ou desfaça tudo de uma vez."/>
         <WrapPanel x:Name="Actions" DockPanel.Dock="Top" Margin="0,0,0,12">
             <Button core:Ico.Glyph="&#xE72C;" Content="Atualizar" Click="Refresh_Click" Margin="0,0,8,8"/>
             <Button core:Ico.Glyph="&#xE7A7;" Content="Desfazer os marcados" Style="{StaticResource Primary}" Click="UndoSel_Click" Margin="0,0,8,8"/>

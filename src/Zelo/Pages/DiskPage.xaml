@@ -4,7 +4,7 @@
              xmlns:core="clr-namespace:Zelo.Core"
              xmlns:c="clr-namespace:Zelo.Controls">
     <DockPanel>
-        <c:PageHeader DockPanel.Dock="Top" Glyph="&#xEDA2;" Title="Espaço em disco" Subtitle="Mostra o que ocupa espaço em blocos proporcionais ao tamanho. Clique numa pasta para entrar nela. Só lê: para apagar, use a Limpeza ou abra a pasta no Explorador."/>
+        <c:PageHeader DockPanel.Dock="Top" Title="Espaço em disco" Subtitle="Mostra o que ocupa espaço em blocos proporcionais ao tamanho. Clique numa pasta para entrar nela. Só lê: para apagar, use a Limpeza ou abra a pasta no Explorador."/>
         <WrapPanel x:Name="Actions" DockPanel.Dock="Top" Margin="0,0,0,12">
             <ComboBox x:Name="DriveBox" Width="260" Margin="0,0,8,8" AutomationProperties.Name="Unidade a analisar"/>
             <Button core:Ico.Glyph="&#xE721;" Content="Analisar" Style="{StaticResource Primary}" Click="Scan_Click" Margin="0,0,8,8"/>
@@ -35,7 +35,7 @@
             <DataGrid x:Name="List" Grid.Column="2" MouseDoubleClick="List_DoubleClick" KeyDown="List_KeyDown">
                 <DataGrid.Columns>
                     <DataGridTextColumn Header="Nome" Binding="{Binding Name}" Width="2*"/>
-                    <DataGridTextColumn Header="Tamanho" Binding="{Binding SizeText}" Width="90"/>
+                    <DataGridTextColumn Header="Tamanho" Binding="{Binding SizeText}" Width="90" ElementStyle="{StaticResource NumCell}" HeaderStyle="{StaticResource NumHeader}"/>
                     <DataGridTextColumn Header="%" Binding="{Binding Share}" Width="60"/>
                     <DataGridTextColumn Header="Tipo" Binding="{Binding Kind}" Width="*"/>
                 </DataGrid.Columns>

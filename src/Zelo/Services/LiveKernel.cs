@@ -49,7 +49,9 @@ public static class LiveKernel
                 }
         }
         catch (Exception ex) { Log.Write("Falhas/LiveKernel: " + ex.Message); }
-        return Group(raws);
+        // O Windows às vezes registra só agora uma falha antiga: vale a data em que ela aconteceu.
+        var since = DateTime.Now.AddDays(-days);
+        return Group(raws).Where(e => e.When >= since).ToList();
     }
 
     /// <summary>Hora real do problema, tirada do nome do arquivo (WATCHDOG-20261215-0019.dmp).</summary>

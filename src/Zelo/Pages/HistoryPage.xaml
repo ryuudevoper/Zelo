@@ -4,7 +4,7 @@
              xmlns:core="clr-namespace:Zelo.Core"
              xmlns:c="clr-namespace:Zelo.Controls">
     <DockPanel>
-        <c:PageHeader DockPanel.Dock="Top" Glyph="&#xE81C;" Title="Histórico e avisos" Subtitle="Temperatura e uso ao longo do tempo, para ver se o PC esquenta mais do que antes. Avisa no canto da tela se algo passar do limite. Os dados ficam só neste PC e são apagados depois de 30 dias."/>
+        <c:PageHeader DockPanel.Dock="Top" Title="Histórico e avisos" Subtitle="Temperatura e uso ao longo do tempo, para ver se o PC esquenta mais do que antes. Avisa no canto da tela se algo passar do limite. Os dados ficam só neste PC e são apagados depois de 30 dias."/>
         <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,12">
             <RadioButton x:Name="Day" Content="Últimas 24 horas" IsChecked="True" Click="Range_Click" Margin="0,0,16,8" GroupName="range"/>
             <RadioButton x:Name="Week" Content="Últimos 7 dias" Click="Range_Click" Margin="0,0,16,8" GroupName="range"/>

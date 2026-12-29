@@ -4,7 +4,7 @@
              xmlns:core="clr-namespace:Zelo.Core"
              xmlns:c="clr-namespace:Zelo.Controls">
     <DockPanel>
-        <c:PageHeader DockPanel.Dock="Top" Glyph="&#xEC4A;" Title="Benchmark e estabilidade"
+        <c:PageHeader DockPanel.Dock="Top" Title="Benchmark e estabilidade"
                       Subtitle="Benchmark: testes curtos para comparar o PC com ele mesmo, antes e depois de uma mudança. Estabilidade: carga pesada por vários minutos para validar overclock, undervolt e XMP/EXPO."/>
         <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
             <ProgressBar x:Name="Bar" Visibility="Collapsed"/>
@@ -65,25 +65,25 @@
                         <UniformGrid Columns="4" Margin="0,0,-12,0">
                             <Border Style="{StaticResource Card}">
                                 <StackPanel>
-                                    <TextBlock Text="TEMPO" Style="{StaticResource Caps}"/>
+                                    <TextBlock Text="Tempo" Style="{StaticResource Caps}"/>
                                     <TextBlock x:Name="StElapsed" Style="{StaticResource Big}" Margin="0,8,0,0" Text="—"/>
                                 </StackPanel>
                             </Border>
                             <Border Style="{StaticResource Card}">
                                 <StackPanel>
-                                    <TextBlock Text="CPU AGORA · MÁXIMA" Style="{StaticResource Caps}"/>
+                                    <TextBlock Text="CPU agora · máxima" Style="{StaticResource Caps}"/>
                                     <TextBlock x:Name="StTemp" Style="{StaticResource Big}" Margin="0,8,0,0" Text="—"/>
                                 </StackPanel>
                             </Border>
                             <Border Style="{StaticResource Card}">
                                 <StackPanel>
-                                    <TextBlock Text="RAM TESTADA" Style="{StaticResource Caps}"/>
+                                    <TextBlock Text="RAM testada" Style="{StaticResource Caps}"/>
                                     <TextBlock x:Name="StRam" Style="{StaticResource Big}" Margin="0,8,0,0" Text="—"/>
                                 </StackPanel>
                             </Border>
                             <Border Style="{StaticResource Card}">
                                 <StackPanel>
-                                    <TextBlock Text="ERROS" Style="{StaticResource Caps}"/>
+                                    <TextBlock Text="Erros" Style="{StaticResource Caps}"/>
                                     <TextBlock x:Name="StErrors" Style="{StaticResource Big}" Margin="0,8,0,0" Text="—"/>
                                 </StackPanel>
                             </Border>

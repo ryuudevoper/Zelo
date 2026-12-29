@@ -4,7 +4,7 @@
              xmlns:core="clr-namespace:Zelo.Core"
              xmlns:c="clr-namespace:Zelo.Controls">
     <DockPanel>
-        <c:PageHeader DockPanel.Dock="Top" Glyph="&#xE74C;" Title="Programas" Subtitle="Atualize, instale e desinstale programas. Instalação e atualização usam o winget, o gerenciador oficial da Microsoft, que baixa direto dos fabricantes e confere o arquivo."/>
+        <c:PageHeader DockPanel.Dock="Top" Title="Programas" Subtitle="Atualize, instale e desinstale programas. Instalação e atualização usam o winget, o gerenciador oficial da Microsoft, que baixa direto dos fabricantes e confere o arquivo."/>
         <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
             <ProgressBar x:Name="Bar" Visibility="Collapsed"/>
             <TextBlock x:Name="Status" Style="{StaticResource Sub}" Margin="0,6,0,0"/>
@@ -66,7 +66,7 @@
                             <DataGridTextColumn Header="Fabricante" Binding="{Binding Publisher}" Width="1.5*"/>
                             <DataGridTextColumn Header="Versão" Binding="{Binding Version}" Width="*"/>
                             <DataGridTextColumn Header="Instalado em" Binding="{Binding InstalledText}" Width="100" SortMemberPath="Installed"/>
-                            <DataGridTextColumn Header="Tamanho" Binding="{Binding SizeText}" Width="90" SortMemberPath="Size"/>
+                            <DataGridTextColumn Header="Tamanho" Binding="{Binding SizeText}" Width="90" ElementStyle="{StaticResource NumCell}" HeaderStyle="{StaticResource NumHeader}" SortMemberPath="Size"/>
                             <DataGridTextColumn Header="Último uso" Binding="{Binding LastUsedText}" Width="110" SortMemberPath="DaysUnused"/>
                         </DataGrid.Columns>
                     </DataGrid>

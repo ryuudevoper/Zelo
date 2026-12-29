@@ -9,7 +9,8 @@ namespace Zelo.Pages;
 
 public partial class HistoryPage : UserControl
 {
-    static readonly Color Light = Color.FromRgb(0xE6, 0xE7, 0xEA), Mid = Color.FromRgb(0x8E, 0x95, 0xA3), Dim = Color.FromRgb(0x6A, 0x70, 0x7C);
+    static readonly Color Cpu = Hue("HueCpu"), Gpu = Hue("HueGpu"), Ram = Hue("HueRam");
+    static Color Hue(string key) => ((SolidColorBrush)Application.Current.Resources[key]).Color;
 
     public HistoryPage()
     {
@@ -44,17 +45,17 @@ public partial class HistoryPage : UserControl
         List<(DateTime, float?)> P(Func<Sample, float?> f) => data.Select(s => (s.Time, f(s))).ToList();
 
         TempChart.Set([
-            new ChartSeries("Processador", P(s => s.CpuTemp), false, Light),
-            new ChartSeries("Placa de vídeo", P(s => s.GpuTemp), true, Mid),
+            new ChartSeries("Processador", P(s => s.CpuTemp), false, Cpu),
+            new ChartSeries("Placa de vídeo", P(s => s.GpuTemp), true, Gpu),
         ], from, to, " °C", null, Watch.CpuHot);
         LoadChart.Set([
-            new ChartSeries("Processador", P(s => s.CpuLoad), false, Light),
-            new ChartSeries("Placa de vídeo", P(s => s.GpuLoad), true, Mid),
-            new ChartSeries("Memória", P(s => s.RamPct), false, Dim),
+            new ChartSeries("Processador", P(s => s.CpuLoad), false, Cpu),
+            new ChartSeries("Placa de vídeo", P(s => s.GpuLoad), true, Gpu),
+            new ChartSeries("Memória", P(s => s.RamPct), false, Ram),
         ], from, to, "%", 100);
 
-        TempLegend.Text = Legend(data, s => s.CpuTemp, s => s.GpuTemp, " °C", "linha cheia: processador · tracejada: placa de vídeo");
-        LoadLegend.Text = "linha cheia clara: processador · tracejada: placa de vídeo · cheia escura: memória";
+        TempLegend.Text = Legend(data, s => s.CpuTemp, s => s.GpuTemp, " °C", "azul: processador · violeta tracejada: placa de vídeo");
+        LoadLegend.Text = "azul: processador · violeta tracejada: placa de vídeo · verde-água: memória";
         Status.Text = data.Count == 0
             ? (AppSettings.Current.KeepHistory ? "Ainda sem leituras. A primeira entra em até 1 minuto." : "O histórico está desligado.")
             : $"{data.Count:N0} pontos no período.";
