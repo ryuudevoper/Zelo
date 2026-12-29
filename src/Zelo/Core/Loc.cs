@@ -86,7 +86,10 @@ public static class Loc
         if (!Active || string.IsNullOrEmpty(pt)) return pt ?? "";
         if (Cache.TryGetValue(pt, out var hit)) return hit;
         var key = Norm(pt);
-        string result = Lookup(key) ?? BySentence(key) ?? pt;
+        string result = pt;
+        if ((Lookup(key) ?? BySentence(key)) is { } found)
+            // o espaço das pontas separa partes da mesma linha ("O que faz: " + texto)
+            result = pt[..(pt.Length - pt.TrimStart().Length)] + found.Trim() + pt[pt.TrimEnd().Length..];
         if (Cache.Count < 50_000) Cache[pt] = result;
         return result;
     }
